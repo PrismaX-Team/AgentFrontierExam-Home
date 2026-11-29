@@ -17,7 +17,6 @@ export function footer(lang = 'en') {
       <a href="https://github.com/PrismaX-Team/AgentFrontierExam-Home">GitHub</a>
       <a href="https://huggingface.co/">Hugging Face</a>
       <span class="footer-citation"><a data-citation href="data:application/x-bibtex;charset=utf-8,${encodeURIComponent(citation)}" download="agent-frontier-exam.bib">${zh ? '引用（.bib）' : 'Citation (.bib)'}</a><span class="visually-hidden" role="status" data-citation-status></span></span>
-      <a class="footer-contact" href="mailto:interndiscovery@pjlab.org.cn" aria-label="${zh ? '联系我们' : 'Contact us at'} interndiscovery@pjlab.org.cn">interndiscovery@pjlab.org.cn</a>
     </div>
   </div></footer>`;
 }

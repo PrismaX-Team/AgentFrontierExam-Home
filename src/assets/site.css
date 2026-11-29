@@ -185,8 +185,6 @@ h3 {font-size:clamp(1.65rem,2.15vw,2.15rem);letter-spacing:.006em}
   content:"";width:.59rem;height:.68rem;margin:0 .43rem .1rem .12rem;border:1px solid currentColor;
   border-radius:1px;box-shadow:-2px 2px 0 -1px var(--paper),-2px 2px currentColor;
 }
-.footer-resources .footer-contact {padding-inline-start:clamp(.9rem,1.65vw,1.7rem);position:relative;font-weight:400}
-.footer-contact::before {content:"";position:absolute;inset-inline-start:0;height:1rem;border-inline-start:1px solid var(--bar-divider)}
 .eyeline {font:500 .78rem/1.45 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .section-heading {display:flex;align-items:baseline;justify-content:space-between;gap:1rem 2.2rem;flex-wrap:wrap;margin-bottom:1.8rem}
 .text-link {color:var(--link);font-size:.96rem;text-decoration:underline;text-underline-offset:.27em}
@@ -339,8 +337,6 @@ h3 {font-size:clamp(1.65rem,2.15vw,2.15rem);letter-spacing:.006em}
   .footer-partners a {min-height:36px}
   .footer-resources {column-gap:.95rem}
   .footer-resources :is(a,button) {min-height:34px}
-  .footer-resources .footer-contact {padding:0}
-  .footer-contact::before {content:none}
   .page-intro p{margin-top:.8rem}
 }
 @media(prefers-reduced-motion:reduce){.card-plate img{transition:none}}

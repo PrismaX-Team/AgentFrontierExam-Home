@@ -22,7 +22,7 @@ Results 的编辑标准是可比较的实验、任务版本、分母与运行条
 
 AFE 页眉和浏览器标签共用三层金字塔标志。页脚的实验室横标取自项目论文排版素材 `paper_writing/paper/imgs/logo_lab.png`，端砚横标沿用 ReX 官网的浅底原图。两个标志分别链接到机构和平台首页。[上海人工智能实验室](https://www.shlab.org.cn/) · [端砚原始标志](https://discovery-home.intern-ai.org.cn/home/shared/assets/logos/duanyan-default.svg)
 
-GitHub 链接指向本站仓库。Hugging Face 暂链接到平台首页，待项目有公开地址后替换。Copy citation 提供官网的 BibTeX 引用，Contact 地址为 `interndiscovery@pjlab.org.cn`。[本站仓库](https://github.com/PrismaX-Team/AgentFrontierExam-Home) · [Hugging Face](https://huggingface.co/)
+GitHub 链接指向本站仓库。Hugging Face 暂链接到平台首页，待项目有公开地址后替换。Copy citation 提供官网的 BibTeX 引用。[本站仓库](https://github.com/PrismaX-Team/AgentFrontierExam-Home) · [Hugging Face](https://huggingface.co/)
 
 ## 金字塔题卡配图
 
