@@ -5,22 +5,18 @@ import {escape} from './layout.mjs';
 const label = lang => lang === 'zh' ? '博客' : 'Blogs';
 
 function indexPage(lang) {
-  const zh = lang === 'zh';
+  const dateFormat = new Intl.DateTimeFormat(lang === 'zh' ? 'zh-CN' : 'en', {
+    year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC',
+  });
   return `<section class="site-frame section-landing blog-index">
     <h1 class="section-title">${label(lang)}</h1>
     <ul class="blog-entries">${blogPosts.map(post => `<li>
       <a href="${blogHref(post)}">
-        <div class="blog-card-copy">
+        <div class="blog-entry-heading">
           <h2>${escape(post[lang].title)}</h2>
-          <p>${escape(post[lang].description)}</p>
-          <span class="blog-read">${zh ? '阅读全文' : 'Read article'} <span aria-hidden="true">↗</span></span>
+          <time datetime="${escape(post.published)}">${dateFormat.format(new Date(post.published))}</time>
         </div>
-        ${post[lang].coverLabels ? `<div class="blog-card-art" aria-hidden="true">
-          <div class="blog-package">
-            ${post[lang].coverLabels.map((text,i) => `<span class="blog-package-sheet blog-package-sheet-${i}">${escape(text)}</span>`).join('')}
-            <span class="blog-package-front"><code>task_package/</code><img src="/assets/afe-mark.svg" width="26" height="26" alt=""></span>
-          </div>
-        </div>` : ''}
+        <p>${escape(post[lang].description)}</p>
       </a></li>`).join('')}</ul>
   </section>`;
 }
