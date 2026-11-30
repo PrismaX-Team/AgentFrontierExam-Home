@@ -10,7 +10,9 @@ function indexPage(lang) {
     <h1 class="section-title">${label(lang)}</h1>
     <ul class="blog-entries">${blogPosts.map(post => `<li>
       <a href="${blogHref(post)}">
-        <div><h2>${escape(post[lang].title)}</h2><p>${escape(post[lang].description)}</p></div>
+        <span class="blog-cover" aria-hidden="true"><img src="/assets/afe-mark.svg" width="30" height="30" alt=""></span>
+        <h2>${escape(post[lang].title)}</h2>
+        <p>${escape(post[lang].description)}</p>
         <span class="blog-read">${zh ? '阅读全文' : 'Read article'} <span aria-hidden="true">→</span></span>
       </a></li>`).join('')}</ul>
   </section>`;
