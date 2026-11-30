@@ -1,9 +1,4 @@
 // Inline code and field labels here are authored text from the task package guide.
-export const contributorGuideUrls = {
-  en: 'https://aicarrier.feishu.cn/wiki/R9h7wUWkdig6N6kFVDicX8PWnqh',
-  zh: 'https://aicarrier.feishu.cn/wiki/L7dCwf0R0iGaWfkPCpWca5nCn9f',
-};
-
 export function contributionCopy(lang = 'en') {
   const t = (en, zh) => lang === 'zh' ? zh : en;
   return {

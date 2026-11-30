@@ -55,6 +55,10 @@
     for(const icon of doc.querySelectorAll('link[rel="icon"]')) {
       icon.setAttribute('href',archive.images[asset(icon.getAttribute('href'))]);
     }
+    for(const link of doc.querySelectorAll('a[download]')) {
+      const resource = archive.downloads[asset(link.getAttribute('href'))];
+      if(resource) link.setAttribute('href',resource);
+    }
     const install=doc.createElement('script');
     install.textContent='('+bridge.toString()+')('+JSON.stringify(url.pathname+url.search+url.hash).replaceAll('<','\\u003c')+','+JSON.stringify(origin)+')';
     doc.body.append(install);

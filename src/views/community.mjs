@@ -1,5 +1,6 @@
+import {blogHref, contributorGuide} from '../data/blog.mjs';
 import {areaCommittee} from '../data/contributors.mjs';
-import {contributionCopy, guideCopy, authorshipCopy, contributorGuideUrls} from '../data/community-copy.mjs';
+import {contributionCopy, guideCopy, authorshipCopy} from '../data/community-copy.mjs';
 import {packageFiles, packageTree} from '../data/package-example.mjs';
 import {escape as escapeHtml, keepEnding, levelLabels} from './layout.mjs';
 
@@ -121,7 +122,7 @@ export function contribute(lang = 'en') {
       <div>
         <h2 id="cc-submit">${c.submitTitle}</h2><p>${keepEnding(c.submitIntro, lang)}</p>
         <div class="cc-links"><a class="cc-action" href="${submitUrl}">${c.submit}</a></div>
-        <p class="cc-submission-source"><a href="${contributorGuideUrls[lang]}">${c.template}</a></p>
+        <p class="cc-submission-source"><a href="${blogHref(contributorGuide)}">${c.template}</a></p>
       </div>
       <dl class="cc-definitions">${definitions(c.details, lang)}</dl>
     </section>
@@ -144,7 +145,7 @@ export function packageGuide(lang = 'en') {
     ${contributeBreadcrumb(c.title, lang)}
     <header class="cc-hero">
       <h1>${c.title}</h1><p>${keepEnding(c.intro, lang)}</p>
-      <div class="cc-links"><a class="cc-action" href="${contributorGuideUrls[lang]}">${c.template}</a><a href="/contribute/#submit">${c.submit}</a></div>
+      <div class="cc-links"><a class="cc-action" href="${blogHref(contributorGuide)}">${c.template}</a><a href="/contribute/#submit">${c.submit}</a></div>
     </header>
     <div class="cc-article-layout">
       <aside class="cc-index" aria-labelledby="cc-files-index">
@@ -206,7 +207,7 @@ export function authorship(lang = 'en') {
         </section>
         <section class="cc-prose" id="paper">
           <h2>${c.paper}</h2><p>${keepEnding(c.paperIntro, lang)}</p><p>${keepEnding(c.order, lang)}</p>
-          <p class="cc-text-link"><a href="${contributorGuideUrls[lang]}">${c.guide}</a></p>
+          <p class="cc-text-link"><a href="${blogHref(contributorGuide)}">${c.guide}</a></p>
         </section>
         <section class="cc-prose cc-faq" id="faq"><h2>${c.faq}</h2>${questions}</section>
       </div>

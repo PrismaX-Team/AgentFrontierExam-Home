@@ -1,0 +1,295 @@
+<p>Agent Frontier Exam (AFE) brings researchers together to build a platform where agents can explore frontier scientific questions, test ideas and refine their work. A breakthrough task asks for a verified result beyond what existing research and methods have achieved. An L1 task asks the agent to complete a challenging scientific workflow. Define a clear research objective even when further progress will be possible after the task is complete.</p>
+
+<aside class="blog-note"><p><b>Join the Area Committee or contribute tasks</b></p><p>Each Area Committee (AC) member recruits at least five participants, helps define the scientific fields and workflow categories, and reviews scientific tasks at project milestones.</p><p>Participants qualify for co-authorship of the AFE paper when three of their tasks have been accepted into the benchmark.</p><p>Engineers on the AFE team at Shanghai Artificial Intelligence Laboratory will maintain and update the benchmark. The team aims to submit the work to a leading AI conference or to the journal <em>Nature</em>.</p></aside>
+
+<aside class="blog-note"><p><b>AFE v1.0 timeline</b></p><ul><li>Tasks are due by <b>15 December 2026</b>.</li><li>AFE v1.0 is expected on <b>30 December 2026</b>.</li></ul></aside>
+
+<p>Submit through the <a href="https://discovery-home.intern-ai.org.cn/home/event/rex/index.html">Duanyan ReX scientific collaboration program</a>. Choose <b>提交科学问题</b> (Submit a scientific question). For <b>合作来源</b> (Collaboration source), choose <b>学术合作</b> (Academic collaboration). The task template and self-check tools are attached at the end of this guide.</p>
+
+<p>Enter <b>L1</b> for a challenging scientific workflow. For a breakthrough task, use the criteria in section 2 to choose <b>L2</b> or <b>L3</b>. If the level is unclear, choose <b>暂不确定</b> (Undecided).</p>
+
+<h2 id="scientific-question">1. Choosing a scientific question</h2>
+
+<p>Give each task one research objective that a reviewer can verify independently. Start with the objective and how you will verify it. For a breakthrough task, also identify the research gap and the expected contribution. Then use the template to assemble the supporting materials.</p>
+
+<ul><li><b>Define the breakthrough.</b> Explain what existing work and methods have achieved as of the task’s release, what remains out of reach, and which practical obstacles have held progress back. Identify the scientific boundary a successful result would cross. Cite relevant research, record the expert assessment and give the date you checked the evidence. Novelty is judged against the field’s knowledge, even when a familiar problem is difficult for a model.</li><li><b>Require scientific judgment.</b> A task may involve inference, proof, modeling, design, analysis of experiments or optimization. One of these can be enough. Prior work can be a starting point. If a proposed task merely repeats a known conclusion or renames an existing task, revise the research question.</li><li><b>Set the scope.</b> Specify the inputs, outputs, available tools and resource budget, including CPU, GPU and runtime. Identify which conditions are fixed and where the agent is free to explore.</li><li><b>Make success testable.</b> An open question can have more than one valid answer. State the necessary scientific conditions and how to gather evidence for each one. Whether you use software, simulation, formal checks, expert review or model-assisted evaluation, tie each judgment to specific evidence.</li><li><b>Match the claim to the evidence.</b> Distinguish what a prediction, simulation or experiment establishes. An accurate prediction alone cannot establish a mechanism. A negative finding may meet the objective when the task asks the agent to test a hypothesis, rule out an infeasible candidate, identify where a method fails, establish a negative control or determine whether supporting evidence exists. Set the decision rule in advance. The experiment or search must cover the agreed scope, pass its controls and quality checks, and yield a reproducible or auditable finding. Insufficient evidence, incomplete work or failed controls leave the question open.</li></ul>
+
+<p>The examples below illustrate possible objectives and ways to verify them. Other challenging workflows and verifiable breakthroughs are welcome. A task may combine several approaches. Its scientific field and AFE level are separate decisions.</p>
+
+<div class="blog-table" tabindex="0"><table><thead><tr><th scope="col"><p>Type of task</p></th><th scope="col"><p>Example objective</p></th><th scope="col"><p>How to verify the result</p></th></tr></thead><tbody><tr><td><p>Methods and performance</p></td><td><p>Reach a new accuracy, efficiency or reliability target within a fixed budget.</p></td><td><p>Test under matched conditions. Check constraints, generalization and errors.</p></td></tr><tr><td><p>Design of objects and candidates</p></td><td><p>Design a material, molecule or structure that meets several requirements.</p></td><td><p>Check the candidate’s validity, required constraints and properties. Specify which checks are computational and which are experimental.</p></td></tr><tr><td><p>Discovery of laws, equations and models</p></td><td><p>Find a relationship or law that explains observations under new conditions.</p></td><td><p>Check scientific constraints, independent validation and the range of applicability.</p></td></tr><tr><td><p>Mechanisms and causal explanations</p></td><td><p>Distinguish competing explanations for an observed phenomenon.</p></td><td><p>Identify discriminating evidence, key controls, confounders and the limits of the conclusion.</p></td></tr><tr><td><p>Limits of validity, failure and counterexamples</p></td><td><p>Establish where a theory fails or construct a valid counterexample.</p></td><td><p>Examine the scope and evidence on both sides of the boundary. Check for errors and verify the counterexample.</p></td></tr><tr><td><p>Mathematical proofs and constructions</p></td><td><p>Prove a precisely stated proposition, improve a bound or give a new construction.</p></td><td><p>Check assumptions and derivations through formal verification, exact computation or expert proof review.</p></td></tr><tr><td><p>New phenomena and measurements</p></td><td><p>Confirm a new phenomenon or obtain reliable measurements that answer a new question.</p></td><td><p>Check provenance, independent support and uncertainty. Rule out artifacts and bias.</p></td></tr><tr><td><p>Experimental design under a budget</p></td><td><p>Choose the next measurement to find a target or gain information sooner.</p></td><td><p>Audit the measurements and resource use. Assess what was found or learned against the stated objective.</p></td></tr></tbody></table></div>
+
+<p>For example, if the question asks where an approximation breaks down, a map of the boundary and the evidence for it can be a complete result. If the question asks whether two mechanisms can be distinguished, adequately tested evidence that they cannot be distinguished may answer it. A task that asks for a qualifying candidate still requires the candidate itself.</p>
+
+<p>The optional <b>Research objective and evaluation worksheet</b> at the end of this guide can help you frame the question.</p>
+
+<blockquote><p>We welcome work in life sciences, chemistry, materials science, physics, astronomy, Earth science, energy science, information science, neuroscience, medicine and mathematics, including questions that span fields.</p></blockquote>
+
+<h2 id="levels">2. Choosing an AFE level</h2>
+
+<p>The level describes the scientific objective. Package quality is assessed separately. The current call focuses on L1 tasks.</p>
+
+<div class="blog-table" tabindex="0"><table><thead><tr><th scope="col"><p>Level</p></th><th scope="col"><p>Scientific objective</p></th></tr></thead><tbody><tr><td><p><b>L1</b></p></td><td><p>Complete a challenging scientific workflow. Define the research question, scope, conditions and acceptance criteria in advance. The objective is achievable without a scientific breakthrough.</p></td></tr><tr><td><p><b>L2</b></p></td><td><p>Achieve a scientific breakthrough. Success would make a contribution that existing research and methods have yet to deliver.</p></td></tr><tr><td><p><b>L3</b></p></td><td><p>Achieve a major scientific breakthrough. Success would substantially advance the field. Explain the scientific significance of that advance.</p></td></tr></tbody></table></div>
+
+<p>The presence of a reference solution, the cost of a run and the need for wet-lab experiments are each insufficient on their own to determine the level. The AFE team confirms the final level after reviewing the task.</p>
+
+<h2 id="package">3. Downloading the template and preparing a task package</h2>
+
+<p>Download <b>AFE_task_package_template_v1.0.1.zip</b> from the attachments. It uses the ReX Harbor directory structure with AFE 1.0 metadata and scoring outputs. It targets Harbor 0.25.0 on Linux with a separate verifier environment. For a standard submission, follow this guide and edit the template. For help from an agent, download <b>afe-task-2.0.0.zip</b>. It includes the guide, the full template and the self-check tools in one archive.</p>
+
+<pre><code>task_package/
+├── task.toml                  Runner configuration and AFE metadata
+├── instruction.md             Task instructions the agent reads
+├── environment/
+│   ├── Dockerfile             Solving environment, with inputs and tools installed
+│   ├── input/                 Input data, as needed
+│   └── tools/                 Tools for the agent, as needed
+├── tests/
+│   ├── Dockerfile             Separate verifier environment
+│   ├── test.sh                Fixed verifier entry point
+│   └── ...                    Scoring code and evaluation materials
+└── solution/                  Optional. One subdirectory per reference method
+    └── method_a/
+        └── info.json
+
+补充材料/                      Optional inventory, provenance and restrictions, verification records</code></pre>
+
+<p>Replace the template’s synthetic data, objectives and scores with the materials for your task. The default package contains the minimum files for one task. The <code>可选示例/</code> (optional examples) directory illustrates reference methods, binary scoring and a validation service.</p>
+
+<p>You can submit a task while materials are still in preparation. Choose <b>部分材料待补充</b> (Some materials are pending) or <b>需协助构建任务</b> (Help needed to build the task). List what is missing and the help you need in the supplementary materials.</p>
+
+<h2 id="instructions">4. Writing the task instructions and configuring the runner</h2>
+
+<h3>4.1 What the agent needs in instruction.md</h3>
+
+<p>Organize the instructions in whatever order fits the research. Cover each of the following points.</p>
+
+<div class="blog-table" tabindex="0"><table><thead><tr><th scope="col"><p>Information</p></th><th scope="col"><p>What the agent needs to know</p></th></tr></thead><tbody><tr><td><p>Research objective</p></td><td><p>Give the background, specific question and scope. For a breakthrough task, describe the new scientific contribution that success would make.</p></td></tr><tr><td><p>Inputs</p></td><td><p>Give the paths in the running environment, file formats, fields and units, and any access conditions.</p></td></tr><tr><td><p>Environment and tools</p></td><td><p>List the available software. Give the actual locations of tools or interfaces and show how to call them.</p></td></tr><tr><td><p>Constraints</p></td><td><p>Specify limits on time, compute, data use, queries or experiments. State what makes a candidate valid.</p></td></tr><tr><td><p>Deliverables</p></td><td><p>Give absolute paths, formats and required fields. For code or models, document the interface the verifier will call.</p></td></tr><tr><td><p>Acceptance criteria</p></td><td><p>Explain how results are judged and what counts as completion. For an optimization task, state which direction is better.</p></td></tr><tr><td><p>Intermediate validation</p></td><td><p>If a tool is available, explain how to call it, what feedback it returns and what budget applies. If there is no dedicated tool, say so briefly.</p></td></tr></tbody></table></div>
+
+<p><b>Paths and formats for inputs, tools and outputs must agree across the instructions, configuration and code.</b> If the instructions ask for <code>/work/output/predictions.csv</code>, configure the runner to collect <code>/work/output</code> and the verifier to read that CSV in the specified format. The file must exist at the point of handoff.</p>
+
+<h3>4.2 How task.toml configures the run and the handoff</h3>
+
+<p>This is a minimal example. Choose resources appropriate to your task. The template maintains the AFE protocol version. When you revise your task, update <code>task.version</code>.</p>
+
+<pre><code>schema_version = "1.4"
+artifacts = ["/work/output"]
+
+[task]
+name = "afe/your-task-name"
+version = "0.1.0"
+description = "Describe the research objective in one sentence."
+authors = [{ name = "Author or team" }]
+
+[metadata.afe]
+protocol_version = "1.0"
+level = "L1"
+domains = ["材料"]
+supports_over_target = true
+
+[metadata.afe.score_mapping]
+url = "tests/score.py"
+description = "Describe how the task results map to the AFE score. Parameters are defined in the scoring code."
+
+[agent]
+timeout_sec = 3600
+
+[environment]
+workdir = "/work"
+cpus = 2
+memory_mb = 4096
+storage_mb = 10240
+gpus = 0
+build_timeout_sec = 600
+network_mode = "no-network"
+
+[verifier]
+environment_mode = "separate"
+timeout_sec = 300
+
+[verifier.environment]
+workdir = "/tests"
+cpus = 1
+memory_mb = 2048
+storage_mb = 4096
+gpus = 0
+build_timeout_sec = 600
+network_mode = "no-network"</code></pre>
+
+<div class="blog-table" tabindex="0"><table><thead><tr><th scope="col"><p>Configuration</p></th><th scope="col"><p>Meaning</p></th></tr></thead><tbody><tr><td><p><code>task</code></p></td><td><p>Task name, version, short description and author credits. Use <code>afe/</code> followed by a short English name.</p></td></tr><tr><td><p><code>metadata.afe.domains</code></p></td><td><p>Choose one or more of the eleven accepted values. Use the literal labels shown below.</p></td></tr><tr><td><p><code>supports_over_target</code></p></td><td><p>Whether the task defines a test for exceeding its full-score target. Use <code>false</code> if it does not.</p></td></tr><tr><td><p><code>score_mapping.url</code> and <code>description</code></p></td><td><p>Location of the score-mapping implementation and a short explanation of what it does.</p></td></tr><tr><td><p><code>agent.timeout_sec</code></p></td><td><p>Time allowed for the agent to solve the task, in seconds.</p></td></tr><tr><td><p><code>environment</code></p></td><td><p>Resources for the solving environment. Memory and storage are in MB. <code>workdir</code> sets the container’s default working directory and <code>build_timeout_sec</code> sets the build time limit.</p></td></tr><tr><td><p><code>verifier</code> and its <code>environment</code></p></td><td><p>Time allowed for scoring and resources for the separate verifier. The template specifies the verifier resources explicitly.</p></td></tr><tr><td><p><code>artifacts</code></p></td><td><p>Files or directories to collect at the end of the run and restore at the same absolute paths in the separate verifier environment.</p></td></tr></tbody></table></div>
+
+<p>For <code>domains</code>, the accepted labels are 生命 (life sciences), 化学 (chemistry), 材料 (materials science), 物理 (physics), 天文 (astronomy), 地球 (Earth science), 能源 (energy science), 信息 (information science), 神经科学 (neuroscience), 医学 (medicine) and 数学 (mathematics).</p>
+
+<p>The files in <code>environment/</code> are build inputs. Use the Dockerfile to put the agent’s data and tools in the running container. For example, <code>COPY input/ /work/input/</code> installs the inputs at <code>/work/input/</code>. The contents of <code>tests/</code> go into the separate verifier environment. By default the solving agent has no access to reference materials.</p>
+
+<p>If networking is necessary, set <code>network_mode</code> to <code>public</code>, or use <code>allowlist</code> and put the required hosts in <code>allowed_hosts</code>. Use <code>docker_image</code> to select an existing image. Confirm that the runner supports your configuration. For an external service, document how credentials are supplied and keep secrets out of the package. If the data cannot be packaged, explain how to obtain access and under what conditions.</p>
+
+<p>AFE <code>url</code> fields accept HTTPS addresses and paths relative to the task root. Deliver the material to the environment that needs it, and pin its version for formal evaluation.</p>
+
+<h2 id="evaluation">5. Implementing the verifier and reporting scores</h2>
+
+<aside class="blog-note"><p><b>Report the task’s scientific measurements and its AFE score.</b> Each task defines its own raw metrics. The task author implements a mapping to a common score from 0 to 100. The mapping must include both 0 for complete failure and 100 for completion. The scale can be discrete. For example, a task may use just 0, 50 and 100.</p></aside>
+
+<p>Harbor calls <code>tests/test.sh</code>. That script can run any program, simulation or evaluation tool appropriate to the question. You can organize the verifier implementation across files as needed. Write the following outputs in the verifier container.</p>
+
+<pre><code>/logs/verifier/afe_result.json    AFE scientific result
+/logs/verifier/reward.json        Harbor numeric reward, when a final reward exists</code></pre>
+
+<p>In this example, the verifier has completed its evaluation. The values are illustrative.</p>
+
+<pre><code>{
+  "status": "evaluated",
+  "score": 75,
+  "raw": {"prediction_error": 9.5},
+  "target_exceeded": false
+}</code></pre>
+
+<p>Always supply <code>status</code> and <code>score</code>. The fields <code>raw</code>, <code>target_exceeded</code> and <code>notes</code> are optional where the status permits them. Omit them when unused. If present, <code>raw</code> is an object whose metrics and nesting are specific to the research question. Some tasks have no numeric raw measurements. Use <code>notes</code> for a short comment if needed.</p>
+
+<p><b>The score must be a finite number from 0 to 100 for an evaluated result. A score of 100 means that every necessary scientific condition and the stated target have been met.</b> For an optimization problem with room for further improvement, a domain expert sets and justifies the full-score target. For a breakthrough problem, full credit requires achieving the breakthrough as defined. The author implements the mapping. Rounding an unmet target up to 100 would misreport the outcome. Binary tasks may use only 0 and 100.</p>
+
+<p>If progress beyond the target is meaningful, declare <code>supports_over_target</code>. A result can set <code>target_exceeded=true</code> only when the task supports this distinction, the target was actually exceeded, and <code>score=100</code>. The numeric score remains capped at 100. An interface can display “100+”. If the field is absent, the verifier has made no claim about exceeding the target. An explicit <code>false</code> reports that the target was not exceeded.</p>
+
+<h3>Evaluation statuses and their fields</h3>
+
+<div class="blog-table" tabindex="0"><table><thead><tr><th scope="col"><p>Status</p></th><th scope="col"><p>When to use it</p></th><th scope="col"><p>Score</p></th><th scope="col"><p>Other fields</p></th></tr></thead><tbody><tr><td><p><code>evaluated</code></p></td><td><p>The verifier completed a trustworthy evaluation. The scientific goal may or may not have been met.</p></td><td><p>0–100</p></td><td><p>Optional <code>raw</code> and <code>target_exceeded</code>. Omit <code>error</code>.</p></td></tr><tr><td><p><code>invalid_submission</code></p></td><td><p>The submission fails a declared delivery requirement, such as a missing file or an invalid format.</p></td><td><p>0</p></td><td><p>Include <code>error</code>. Omit <code>raw</code> and <code>target_exceeded</code>.</p></td></tr><tr><td><p><code>evaluation_error</code></p></td><td><p>The verifier, a dependency or a required service failed.</p></td><td><p><code>null</code></p></td><td><p>Include <code>error</code>. Omit <code>raw</code> and <code>target_exceeded</code>.</p></td></tr><tr><td><p><code>pending_review</code></p></td><td><p>A human review required by the evaluation plan is still pending.</p></td><td><p><code>null</code></p></td><td><p>Optional status. Omit <code>error</code>, <code>raw</code> and <code>target_exceeded</code>.</p></td></tr></tbody></table></div>
+
+<p>All statuses may include <code>notes</code>. Fully automated tasks can omit support for <code>pending_review</code>. If acceptance requires human judgment, agree with the team on who will review the result and how the final score will be recorded. This status describes an individual run. Admission of a task to the benchmark is a separate process.</p>
+
+<pre><code>{
+  "status": "invalid_submission",
+  "score": 0,
+  "error": {"code": "missing_output", "message": "Missing /work/output/predictions.csv"}
+}</code></pre>
+
+<p>An <code>error</code> object requires <code>code</code>, an author-defined error category, and <code>message</code>, a diagnosis of the particular failure. Use the standard statuses and fields when their meanings fit. To propose a new status, document its meaning and fields and whether a final score exists, so the platform can integrate it. An unrecognized status is retained and flagged for integration. It is not automatically scored zero.</p>
+
+<h3>How Harbor reward relates to the AFE score</h3>
+
+<p>The main leaderboard measures the fraction of runs that reach the target. For <code>evaluated</code> with <code>score=100</code>, write <code>{"reward":1}</code>. For other evaluated scores and <code>invalid_submission</code>, write <code>{"reward":0}</code>. The full scientific score stays in <code>afe_result.json</code>.</p>
+
+<p><code>pending_review</code>, <code>evaluation_error</code> and extension statuses awaiting integration have no final reward. Leave <code>reward.json</code> absent in these cases. Harbor records that a reward is missing. The platform reads the AFE result to determine the reason. The template’s <code>平台接入/</code> (platform integration) directory contains a collector that handles these cases for you.</p>
+
+<p>The template includes <code>tests/afe_contract.py</code> to validate and write both result files. The example below calls it directly. You can also implement the same interface.</p>
+
+<pre><code>from afe_contract import write_result
+write_result(
+    {"status": "evaluated", "score": 75, "raw": {"mae": 9.5}},
+    supports_over_target=True
+)</code></pre>
+
+<p>The verifier must test the scientific conditions that matter. Formatting and report quality cannot compensate for a scientific claim that the evidence fails to establish. Reference scores are optional. Supply the controls and materials needed to test the claim, and use the verifier implementation, logs and task outputs to support your judgment.</p>
+
+<h2 id="reference-methods">6. Documenting optional reference methods</h2>
+
+<p>Reference methods, code and scores are optional. You can submit a question even if no known method reaches the target. When you supply a formal reference, choose the best available method for the problem and conditions at hand. Describe its principles and where it applies.</p>
+
+<p>Give each method its own directory and record it in <code>info.json</code>. The example below belongs in <code>solution/method_a/info.json</code>.</p>
+
+<pre><code>{
+  "name": "Method A",
+  "proposed_at": "2025-03",
+  "description": "Explain how the method works and when it applies.",
+  "source_urls": ["https://example.org/method-a"],
+  "notes": "Method described for reference. Performance under this task’s conditions has yet to be measured."
+}</code></pre>
+
+<p>Required fields are <code>name</code>, <code>proposed_at</code>, <code>description</code> and <code>source_urls</code>. Give the date the method was proposed to the precision you know. Sources can include a paper, a code repository or material included in the package. The optional fields are <code>raw</code> (an object), <code>score</code> (0–100 under this task’s conditions) and <code>notes</code>. If the method has not been measured on this task, omit the score or explicitly use <code>null</code>. Reserve zero for a measured result. Explain in <code>notes</code> if a published score was obtained under conditions that prevent comparison.</p>
+
+<p>A directory may contain just <code>info.json</code>. Include runnable code or further explanation as appropriate. A <code>solution/solve.sh</code> entry point is optional. Arrange a runnable entry point with the team if a reference method needs to run automatically.</p>
+
+<p>List any reference methods under <code>metadata.afe</code> in <code>task.toml</code>. The example below registers two methods.</p>
+
+<pre><code>reference_urls = ["solution/method_a/", "solution/method_b/info.json"]</code></pre>
+
+<p>Each entry points to a method directory or its <code>info.json</code>. Keep the description in that method’s file so there is only one copy to maintain.</p>
+
+<h2 id="validation">7. Providing intermediate validation and external services</h2>
+
+<p>For a public format check, put the script in <code>environment/tools/</code>, copy it to <code>/work/tools/</code> in the Dockerfile, and explain how to run it in the task instructions.</p>
+
+<p>If the task needs hidden data, controlled queries or a trustworthy record of a budget, put a client in the agent environment and run computation and logging in a separate service. The template’s <code>可选示例/validation_task/</code> contains a complete example with this layout.</p>
+
+<pre><code>environment/
+├── Dockerfile
+├── tools/validate.py
+├── docker-compose.yaml
+└── validation_service/
+    ├── Dockerfile
+    ├── server.py
+    ├── export_state.py
+    └── ...</code></pre>
+
+<p>The <code>docker-compose.yaml</code> file defines and starts the <code>main</code> and <code>validation</code> services. The setting <code>build.context: ./validation_service</code> identifies the service’s build directory. The agent’s client contacts <code>http://validation:8000</code>. Use a runner with Compose support and configure service resources separately.</p>
+
+<p>In the task instructions, document the request and response, the scope of the feedback, the budget and how failed requests count against it. The example below registers the client in <code>task.toml</code>.</p>
+
+<pre><code>[metadata.afe.validation]
+command = "python3 /work/tools/validate.py --candidate-id &lt;candidate-id&gt;"
+description = "Query a candidate result. See the task instructions for feedback and budget rules."</code></pre>
+
+<p>If the final verifier needs service records, merge the artifact declaration below into the top level of <code>task.toml</code> and add the collection command.</p>
+
+<pre><code>artifacts = [
+  "/work/output",
+  { source = "/validation_snapshot/session.json", service = "validation" }
+]
+
+[[verifier.collect]]
+service = "validation"
+command = "python3 /service/export_state.py"
+timeout_sec = 30</code></pre>
+
+<p>The runner starts the service, and the agent uses the client. At the end of the run, the runner calls <code>export_state.py</code> to finalize the service record and passes it to the separate verifier, which runs <code>test.sh</code>. The verifier reads the service’s exported record as the authoritative query history. The template provides the scripts. Replace the example algorithm with the one your service requires.</p>
+
+<p>Add a top-level <code>harness/</code> directory only when extra platform integration is needed. For example, an external experiment platform may need scripts and instructions to create sessions, export records and release resources. The platform must integrate these explicitly. Placing scripts in this directory does not execute them. The platform manages the evaluation service. Ordinary tasks and the Compose example above can use the standard runner without a harness.</p>
+
+<h2 id="self-review">8. Building and reviewing a task with an agent</h2>
+
+<p>Download and extract <b>afe-task-2.0.0.zip</b>. Keep the entire <code>afe-task/</code> directory together. It includes the guide, task template, build workflow and review tools. You can start with the research materials you already have, even if you are new to AFE or Harbor.</p>
+
+<p><b>Prompt for building or revising a task package</b></p>
+
+<pre><code>Read /path/to/afe-task/SKILL.md and use build mode.
+Use the scientific question and materials I provide to build an AFE task package
+in /path/to/output and run a self-check.
+Ask me to clarify any uncertainty about the research objective, the conditions
+for full credit or the required materials.</code></pre>
+
+<p>The agent helps organize the objective and acceptance criteria, selects a template, creates or revises the files and runs a self-check. The author determines the scientific objective and the expert-defined conditions for full credit. A first draft can document gaps in the materials. A reference solution is optional, so the question itself can remain open.</p>
+
+<p><b>Prompt for a read-only review of an existing task package</b></p>
+
+<pre><code>Read /path/to/afe-task/SKILL.md and use review mode.
+Perform a static review of /path/to/task_package and the supplementary materials I provide.
+Write the report to /path/to/review_output and keep the task package read-only.</code></pre>
+
+<p>The review covers eight areas, including scientific value, task definition, the data and environment, evaluation validity and robustness, isolation, verification evidence and provenance. The resulting <code>review.md</code> records a rating from 0 to 3 or “to be verified” for each area. The ratings are reported individually. Review mode leaves the package untouched, and a report produced during construction is labeled as a self-check. The current skill includes the review functionality formerly supplied by <code>afe-harbor-review</code>.</p>
+
+<p>You can also run the scripts directly from the extracted standalone template. If you are using the copy bundled with the skill, first change to <code>afe-task/assets/task-template/</code>. Replace <code>task_package</code> below with the actual task directory.</p>
+
+<pre><code>python3 自查工具/check_structure.py task_package --output structure.json
+python3 自查工具/afe_contract.py result /path/to/afe_result.json --supports-over-target true</code></pre>
+
+<p>Run the second command only after a scoring result exists. Use <code>true</code> or <code>false</code> to match the task’s declaration. Python 3.11 or later can run the tools directly. Python 3.8–3.10 requires <code>tomli</code>. The structural check reads the files without running the task or building images. Exit code 1 reports structural problems. Exit code 2 indicates a tool or input error. Read any items marked for verification in the report. The schemas are included in the download, so no duplicate JSON declaration is needed.</p>
+
+<p>A self-check identifies gaps and can be completed after an initial submission. By default, building uses static checks, and review reads only the supplied materials and existing evidence. Run further validation when authorized and when the necessary environment is available. Distinguish synthetic-example checks from actual runs and from items still unverified. Experiments, submission to Duanyan and public release each require a separate action.</p>
+
+<h2 id="submission">9. Submitting through Duanyan ReX</h2>
+
+<ol><li><b>Complete the Duanyan form.</b> Describe your team, the scientific question, proposed level, relevant prior work, agent inputs, expected outputs, resources, success criteria and how complete the materials are. You can include <b>AFE 共建</b> (AFE contribution) in the description.</li><li><b>Upload one ZIP per task.</b> Put <code>task_package/</code> and any necessary <code>补充材料/</code> (supplementary materials) at the root of the ZIP. Leave out the <code>afe-task/</code> tool directory, the self-check report, the guide (<code>共建指南.md</code>), example and tooling directories (<code>可选示例/</code>, <code>自查工具/</code>, <code>平台接入/</code>), and the template inventory. Keep <code>task_package/tests/</code>, which contains the actual evaluation materials. If you use the validation example, rename the selected task directory to <code>task_package/</code> before submission. Check the form for current upload limits and revision instructions.</li><li><b>Confirm how the materials may be used.</b> The form asks separately about task use, training or capability improvement, and public release. Record the applicable choices and disclose any restrictions. Submission itself grants no automatic permission for training or public release. AFE will confirm the permitted scope before publishing.</li><li><b>Check, submit and keep a copy.</b> Coordinate later additions or revisions with the team. Give the task name and explain how the new version relates to the earlier one.</li></ol>
+
+<p>The form already records team and authorization details. The package must still contain the configuration needed to run it, along with file-specific provenance or special restrictions where relevant. After submission, the team follows up on scientific value, level, materials, evaluation and resources.</p>
+
+<h2 id="downloads">Attachments</h2>
+
+<p><b>Research objective and evaluation worksheet.</b> Optional prompts for defining the question and the evidence. You can put your answers into existing materials.</p>
+
+<p class="blog-download"><a href="/assets/downloads/research-worksheet.en.md" download="Research_objective_and_evaluation_worksheet.md">Research_objective_and_evaluation_worksheet.md</a></p>
+
+<p><b>AFE_task_package_template_v1.0.1.zip.</b> The contributor guide, a minimal task, optional examples, interface checkers and a platform result collector. Paths in this guide match the names in the archive.</p>
+
+<p class="blog-download"><a href="/assets/downloads/AFE_task_package_template_v1.0.1.zip" download="AFE_task_package_template_v1.0.1.zip">AFE_task_package_template_v1.0.1.zip</a></p>
+
+<p><b>afe-task-2.0.0.zip.</b> The combined build and review skill for an agent. It includes the same guide, full task template and self-check tools.</p>
+
+<p class="blog-download"><a href="/assets/downloads/afe-task-2.0.0.zip" download="afe-task-2.0.0.zip">afe-task-2.0.0.zip</a></p>

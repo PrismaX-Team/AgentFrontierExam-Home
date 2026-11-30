@@ -10,6 +10,7 @@
 | Contribute · `/contribute/` | 三张分层图页标出 L1、L2、L3 可申报的目标，汇入同一种任务包。随后按层级比较验收证据，准备 ZIP 并交给端砚 ReX。 |
 | Task package guide · `/contribute/task-package/` | 按五种题包组成阅读 Harbor 示例。示例与十三处旁注并排，手机顺序排布。页面内可直达每个文件、归档布局和交付要求。 |
 | Authorship · `/authorship/` | 属于 Contribute 栏目。阅读参与者署名、领域委员会招募、入库计数、论文与 FAQ，或从页内导航查看委员。 |
+| Blogs · `/blogs/` | 浏览站内文章。首篇《共建指南》可按章阅读并下载模板、自查工具及当前语言的填写参考。 |
 | Contributors · `/contributors/` | 按项目领导团队、领域委员会和任务贡献者翻阅姓名与所属机构。领域委员还列出已登记的研究领域。 |
 
 Results 的编辑标准是可比较的实验、任务版本、分母与运行条件，可参阅[出版计划](publication-plan.md)。首页任务展示和目录均从同一份数据生成。逐题的归档位置、领域标签和科学层级依据记录在[题卡溯源](task-selection.md)。
@@ -32,7 +33,7 @@ M13 采用已署名的哈勃照片，脑连接和晶体任务使用各自的示�
 
 ## 共建与署名依据
 
-2026-11-24 发布的英文共建指南译自中文版修订 1135。本轮重点征集 L1 科研流程，也接受突破类科研问题。流程按 L1 申报，突破按目标选择 L2 或 L3，也可以选择暂不确定。端砚表单的合作来源选学术合作。官网的共建、任务包和署名页按页面语言打开对应指南。英文版附研究目标与评价填写参考的英译本，两个 ZIP 沿用原指南的版本，示例保留校验器所需的中文枚举值和目录名。[英文共建指南](https://aicarrier.feishu.cn/wiki/R9h7wUWkdig6N6kFVDicX8PWnqh) · [中文共建指南](https://aicarrier.feishu.cn/wiki/L7dCwf0R0iGaWfkPCpWca5nCn9f) · [端砚 ReX](https://discovery-home.intern-ai.org.cn/home/event/rex/index.html)
+2026-11-24 发布的英文共建指南译自中文版修订 1135。本轮重点征集 L1 科研流程，也接受突破类科研问题。流程按 L1 申报，突破按目标选择 L2 或 L3，也可以选择暂不确定。端砚表单的合作来源选学术合作。共建、任务包和署名页按页面语言打开站内文章 `/blogs/contributor-guide/`。飞书保留为编辑底稿。新文章在 `src/data/blog.mjs` 登记，并在 `src/data/blog/<slug>/` 提供英、中两份 HTML 正文；对应章节使用相同锚点。英文版附研究目标与评价填写参考的英译本，两个 ZIP 沿用原指南的版本，示例保留校验器所需的中文枚举值和目录名。[英文共建指南](https://aicarrier.feishu.cn/wiki/R9h7wUWkdig6N6kFVDicX8PWnqh) · [中文共建指南](https://aicarrier.feishu.cn/wiki/L7dCwf0R0iGaWfkPCpWca5nCn9f) · [端砚 ReX](https://discovery-home.intern-ai.org.cn/home/event/rex/index.html)
 
 任务包说明按当前指南的 Harbor 0.25.0 和模板 1.0.1 整理。用一个海岸预报教学例串联五组文件，把对应注解贴在题面片段旁。网站只将提交引向端砚，端砚接收每题一个含 `task_package/` 的 ZIP。共建页档案夹上的 Harbor 链接打开官方格式说明。[Harbor 任务结构](https://docs.harborframework.com/tasks/overview)
 

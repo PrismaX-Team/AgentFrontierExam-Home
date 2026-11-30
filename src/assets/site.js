@@ -1,3 +1,6 @@
+const blogContents = document.querySelector('.blog-contents details');
+if (blogContents && matchMedia('(max-width:54rem)').matches) blogContents.open = false;
+
 // Directory links also work when a downloaded copy is opened directly from disk.
 if (location.protocol === 'file:') {
   const localDocument = anchor => {

@@ -7,7 +7,7 @@ const destination=path.resolve(process.argv[2] || path.join(project,'dist-offlin
 const routes=await build();
 const pages={},images={},css={},js={};
 const resources=new Map();
-const mime={'.png':'image/png','.jpg':'image/jpeg','.svg':'image/svg+xml','.webp':'image/webp','.woff':'font/woff','.woff2':'font/woff2'};
+const mime={'.png':'image/png','.jpg':'image/jpeg','.svg':'image/svg+xml','.webp':'image/webp','.woff':'font/woff','.woff2':'font/woff2','.zip':'application/zip','.md':'text/markdown'};
 async function inlineAsset(url) {
   if(!resources.has(url)) {
     const binary=await readFile(path.join(output,url));
@@ -18,6 +18,10 @@ async function inlineAsset(url) {
 for(const route of routes){
   const html=await readFile(path.join(output,route,'index.html'),'utf8');
   pages[route]=html;
+  for (const [,href] of html.matchAll(/<a href="([^"]+)" download=/g)) {
+    const target = new URL(href,'https://afe.invalid'+route);
+    if (target.pathname.startsWith('/assets/downloads/')) await inlineAsset(target.pathname);
+  }
   for(const [,raw] of html.matchAll(/<(?:img[^>]+?src|script[^>]+?src|link[^>]+?href)="([^"]+)"/g)) {
     const url=new URL(raw,'https://afe.invalid'+route).pathname;
     if(url.endsWith('.css')) {
@@ -39,7 +43,7 @@ const runtime=await readFile(fileURLToPath(new URL('./portable-viewer.js',import
 const licenseFiles=['Instrument-Serif-LICENSE.txt','Noto-Serif-SC-LICENSE.txt'];
 const fontLicenses=await Promise.all(licenseFiles.map(file=>readFile(path.join(output,'assets',file),'utf8')));
 const favicon=images['/assets/afe-mark.svg'];
-const archive=JSON.stringify({pages,images,css,js}).replaceAll('<','\\u003c');
+const archive=JSON.stringify({pages,images,css,js,downloads:Object.fromEntries([...resources].filter(([url]) => url.startsWith('/assets/downloads/')))}).replaceAll('<','\\u003c');
 const fragment=`<div id="afe-v01-site-preview"><iframe title="Agent Frontier Exam" width="100%" height="730" style="display:block;border:0;width:100%;background:#f6f4ed" referrerpolicy="no-referrer"></iframe><script type="application/json" data-archive>${archive}</script>
 <script type="text/plain" data-font-license>${fontLicenses.join('\n\n')}</script></div>
 <script>${runtime}</script>`;

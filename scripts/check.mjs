@@ -5,7 +5,7 @@ import {build,output,project} from './build.mjs';
 import {escape, localizedPath} from '../src/views/layout.mjs';
 import {plates} from '../src/data/plates.mjs';
 import {areaCommittee, contributorGroups} from '../src/data/contributors.mjs';
-import {contributorGuideUrls} from '../src/data/community-copy.mjs';
+import {blogHref, blogPosts, contributorGuide} from '../src/data/blog.mjs';
 
 const routes = await build();
 const fake = 'https://example.invalid';
@@ -29,6 +29,11 @@ for (const route of routes) {
     new URL(href,fake+route).pathname === contributorsPath);
   assert.ok(peopleLink, `Missing Contributors navigation on ${route}`);
   assert.equal(peopleLink[2].includes('aria-current="page"'), route === contributorsPath);
+  const blogPath = localizedPath('/blogs/', zh ? 'zh' : 'en');
+  const blogLink = [...mainNav.matchAll(/<a href="([^"]+)"([^>]*)>/g)]
+    .find(([,href]) => new URL(href,fake+route).pathname === blogPath);
+  assert.ok(blogLink, `Missing Blogs navigation on ${route}`);
+  assert.equal(blogLink[2].includes('aria-current'), route.startsWith(blogPath));
   pages.set(route,{html, ids:new Set(ids), other});
 }
 for (const [route,{html,other}] of pages) {
@@ -49,14 +54,25 @@ for (const asset of referencedAssets) assert.ok((await stat(path.join(output,ass
 const retired = await readFile(path.join(output,'contribute2/index.html'),'utf8');
 assert.match(retired, /http-equiv="refresh" content="0;url=\.\.\/contribute\/"/);
 
-assert.notEqual(contributorGuideUrls.en, contributorGuideUrls.zh);
 for (const lang of ['en','zh']) {
+  const index = localizedPath('/blogs/',lang);
+  const hrefs = route => [...pages.get(route).html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)]
+    .map(([,href]) => new URL(href, fake + route).href);
+  for (const post of blogPosts) {
+    const route = localizedPath(blogHref(post),lang);
+    assert.ok(hrefs(index).includes(fake + route), `Missing blog entry for ${route}`);
+    const chapters = page => [...pages.get(page).html.matchAll(/<h2 id="([^"]+)"/g)].map(([,id]) => id);
+    assert.deepEqual(chapters(route), chapters(pages.get(route).other), 'Translation must preserve chapter links');
+  }
+  const guideRoute = localizedPath(blogHref(contributorGuide),lang);
+  const guideBody = pages.get(guideRoute).html;
+  assert.equal((guideBody.match(/<table>/g)||[]).length, 5);
+  assert.equal((guideBody.match(/<pre>/g)||[]).length, 14);
+  assert.equal(hrefs(guideRoute).filter(url => url.startsWith(fake + '/assets/downloads/')).length, 3);
   for (const route of ['/contribute/', '/contribute/task-package/', '/authorship/']) {
-    const guidePage = localizedPath(route, lang);
-    const links = [...pages.get(guidePage).html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)]
-      .map(match => match[1]);
-    assert.deepEqual(links.filter(url => Object.values(contributorGuideUrls).includes(url)), [contributorGuideUrls[lang]],
-      `Incorrect contributor guide on ${guidePage}`);
+    const links = hrefs(localizedPath(route,lang));
+    assert.ok(links.includes(fake + guideRoute));
+    assert.ok(links.every(url => !url.includes('aicarrier.feishu.cn')));
   }
   const homeRoute = localizedPath('/',lang);
   const home = pages.get(homeRoute).html;
