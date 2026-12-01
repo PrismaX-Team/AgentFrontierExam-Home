@@ -80,6 +80,28 @@ export const areaCommittee = [
     ],
     portrait: 'jiajun-yu.webp',
   },
+  {
+    name: 'Bohao Liu', nameZh: '刘博豪',
+    affiliations: [{
+      en: "Department of Thoracic Surgery, The First Affiliated Hospital of Xi'an Jiaotong University",
+      zh: '西安交通大学第一附属医院胸外科',
+    }],
+    field: {en: 'Medicine', zh: '医学'}, portrait: 'bohao-liu.jpg',
+  },
+  {
+    name: 'Shan Gao', nameZh: '高山',
+    affiliations: [{
+      en: "First Affiliated Hospital of Xi'an Jiaotong University",
+      zh: '西安交通大学第一附属医院',
+    }],
+    field: {en: 'Medicine', zh: '医学'}, portrait: 'shan-gao.jpg',
+    profile: 'http://www.dyyy.xjtu.edu.cn/zjjs/wkxt/xwk/g_s.htm',
+  },
+  {
+    name: 'Xiaodan Wei', nameZh: '卫晓丹',
+    affiliations: [{en: 'Peking University Third Hospital', zh: '北京大学第三医院'}],
+    portrait: 'xiaodan-wei.jpg', profile: 'https://orcid.org/0009-0001-3514-6793',
+  },
 ];
 
 const taskContributors = [

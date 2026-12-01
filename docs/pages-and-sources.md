@@ -41,6 +41,8 @@ M13 采用已署名的哈勃照片，脑连接和晶体任务使用各自的示�
 
 ## 贡献者与委员肖像
 
+2026-12-01 根据用户提供的资料追加三位委员。刘博豪登记西安交通大学第一附属医院胸外科，高山登记西安交通大学第一附属医院，卫晓丹登记北京大学第三医院。三张肖像使用用户提供的原始 JPEG，姓名采用英文拼音。卫晓丹的 ORCID 链接采用公开记录地址。刘博豪的个人主页与卫晓丹的领域标签待补充。[高山主页](http://www.dyyy.xjtu.edu.cn/zjjs/wkxt/xwk/g_s.htm) · [卫晓丹 ORCID](https://orcid.org/0009-0001-3514-6793)
+
 飞书 Committee 表记录三组成员的顺序和机构。贡献者页与首页、署名页的委员轮播共用中英文研究领域。成员可兼任多个角色，展示其在相应角色下登记的机构。中英文名录使用表内同一英文姓名或拼音，机构随页面语言显示。名录按角色分组的排版参考 Terminal-Bench-Science。[站内名录数据](../src/data/contributors.mjs) · [排版参考](https://www.terminal-bench-science.ai/contributors)
 
 首页和署名页的横幅直接读取同一份 Area Committee 名单。照片从本地资源加载，已有主页的委员可点击，缺照片时显示本人姓名的首字母。未登记的机构留空。宋纯锋的肖像来自本人主页，刘绵莘的肖像来自南京信息工程大学的讲者名录。[宋纯锋](https://cf-song.github.io/) · [刘绵莘讲者资料](https://imic.nuist.edu.cn/MICS/MICS2023/tyjz.htm) · [刘绵莘学术主页](https://openreview.net/profile?id=~Mianxin_Liu1)
