@@ -26,8 +26,8 @@ export function contributionCopy(lang = 'en') {
       },
       {
         level: 3,
-        goal: t('Frame a question that could reveal a previously unknown phenomenon, mechanism or principle. Say what such a discovery could explain or predict.', '提出一个可能揭示未知现象、机制或原理的问题。说明这项发现一旦成立，能够解释或预测什么。'),
-        evidence: t('Explain what would distinguish a first discovery from a known effect and how an independent group could test it.', '说明怎样的证据能将首次发现与已有现象区分开，以及独立团队可以怎样检验它。'),
+        goal: t('Define a research question or direction for the agent, with greater scientific significance and complexity than L2.', '为智能体明确研究问题或方向，相较 L2，要求更高的领域重要性与问题复杂性。'),
+        evidence: t('Explain the significance of the expected advance, the scale of resources required and how to verify it, including any wet-lab experiments or large-scale simulations.', '说明预期进展的科学意义，综合考虑所需资源规模和验证需求，例如湿实验或大型模拟。'),
       },
     ],
     submitTitle: t('Prepare your submission', '准备提交材料'),
@@ -41,7 +41,7 @@ export function contributionCopy(lang = 'en') {
       ],
       [
         t('Proposed level', '建议层级'),
-        t('Use L1 for a scientific workflow, L2 for a verifiable breakthrough or L3 for a foundational discovery. If the level is unclear, choose <span lang="zh-Hans">暂不确定</span> (undecided). Describe the scientific target in your own words so reviewers can confirm the classification.', '科研流程选 L1，可验证的科学突破选 L2，奠基性发现选 L3。如果难以判断，可以选「暂不确定」，用自己的话写清科学目标，供审核时确认。'),
+        t('Use L1 for a scientific workflow, L2 for a verifiable breakthrough or L3 for a major breakthrough. If the level is unclear, choose <span lang="zh-Hans">暂不确定</span> (undecided). Describe the scientific target in your own words so reviewers can confirm the classification.', '科研流程选 L1，可验证的科学突破选 L2，重大突破选 L3。如果难以判断，可以选「暂不确定」，用自己的话写清科学目标，供审核时确认。'),
       ],
       [
         t('Package contents', '任务包内容'),

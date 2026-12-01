@@ -54,8 +54,8 @@ function researchTypes(lang, levels) {
     },
     {
       name: levels[3],
-      description: zh ? '发现此前未知的现象、机制或科学原理，并使其他团队能够独立检验这项发现。' : 'Discover a previously unknown phenomenon, mechanism or scientific principle and establish evidence that others can verify independently.',
-      evidence: zh ? '说明这项发现让研究者首次能够预测或探究什么，以及另一个团队可以怎样检验它。' : 'Explain what the discovery would let the field predict or investigate for the first time, and how another group could test it.',
+      description: zh ? '研究出题人明确的问题或方向。相较 L2，要求更高的领域重要性与问题复杂性。' : 'Research a question or direction set by the task contributor, with greater scientific significance and complexity than L2.',
+      evidence: zh ? '综合考虑资源规模和验证需求，例如湿实验或大型模拟，并说明预期进展的科学意义。' : 'Consider the scale of resources and verification needed, such as wet-lab experiments or large-scale simulations, and explain the significance of the expected advance.',
       relatedTask: 'ecological-recovery-shortfall',
     },
   ];

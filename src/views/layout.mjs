@@ -21,8 +21,8 @@ export function filteredHref(key, value) {
   return `/tasks/?${new URLSearchParams({[key]: value})}`;
 }
 
-export const levelNames = {1:'Scientific workflows', 2:'Scientific breakthroughs', 3:'Foundational discoveries'};
-const chineseLevels = {1:'科研流程', 2:'科学突破', 3:'奠基性发现'};
+export const levelNames = {1:'Scientific workflows', 2:'Scientific breakthroughs', 3:'Major breakthroughs'};
+const chineseLevels = {1:'科研流程', 2:'科学突破', 3:'重大突破'};
 export const levelLabels = lang => lang === 'zh' ? chineseLevels : levelNames;
 
 export function taskTypeLabel(task, lang) {

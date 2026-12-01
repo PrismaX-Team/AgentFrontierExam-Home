@@ -35,6 +35,8 @@ M13 采用已署名的哈勃照片，脑连接和晶体任务使用各自的示�
 
 2026-11-24 发布的英文共建指南译自中文版修订 1135。本轮重点征集 L1 科研流程，也接受突破类科研问题。流程按 L1 申报，突破按目标选择 L2 或 L3，也可以选择暂不确定。端砚表单的合作来源选学术合作。共建、任务包和署名页按页面语言打开站内文章 `/blogs/contributor-guide/`。飞书保留为编辑底稿。新文章在 `src/data/blog.mjs` 登记，并在 `src/data/blog/<slug>/` 提供英、中两份 HTML 正文；对应章节使用相同锚点。英文版附研究目标与评价填写参考的英译本，两个 ZIP 沿用原指南的版本，示例保留校验器所需的中文枚举值和目录名。[英文共建指南](https://aicarrier.feishu.cn/wiki/R9h7wUWkdig6N6kFVDicX8PWnqh) · [中文共建指南](https://aicarrier.feishu.cn/wiki/L7dCwf0R0iGaWfkPCpWca5nCn9f) · [端砚 ReX](https://discovery-home.intern-ai.org.cn/home/event/rex/index.html)
 
+2026-12-01 本地修订将首页、目录、共建页及站内双语指南的 L3 定义同步到中文版修订 1159：出题人明确研究问题或方向，相较 L2 更强调领域重要性、问题复杂性，并综合考虑资源规模和验证需求（如湿实验、大型模拟）。指南原称「重大科学发现」，本站按项目要求统一命名为「重大突破 / Major breakthroughs」。本次未修改飞书底稿，也未推送官网。
+
 任务包说明按当前指南的 Harbor 0.25.0 和模板 1.0.1 整理。用一个海岸预报教学例串联五组文件，把对应注解贴在题面片段旁。网站只将提交引向端砚，端砚接收每题一个含 `task_package/` 的 ZIP。共建页档案夹上的 Harbor 链接打开官方格式说明。[Harbor 任务结构](https://docs.harborframework.com/tasks/overview)
 
 同一指南规定成功入库三道题可获得论文共同作者资格。AC 招募至少五位参与者，同时参与科学领域和流程分类及阶段评审。参与者与 AC 各自的贡献、共同供题与计数问题在独立署名页说明。[署名依据](https://aicarrier.feishu.cn/wiki/L7dCwf0R0iGaWfkPCpWca5nCn9f)

@@ -20,8 +20,8 @@ test('all three registers publish every translated name and count, including emp
   const counts = collectionCounts(tasks);
   const names = {
     en: [['Earth science','Energy','Physics'], ['Modelling and simulation','Parameter inference and calibration'],
-      ['L1 Scientific workflows','L2 Scientific breakthroughs','L3 Foundational discoveries']],
-    zh: [['地球科学','能源','物理学'], ['建模计算与仿真','参数反演与校准'], ['L1 科研流程','L2 科学突破','L3 奠基性发现']],
+      ['L1 Scientific workflows','L2 Scientific breakthroughs','L3 Major breakthroughs']],
+    zh: [['地球科学','能源','物理学'], ['建模计算与仿真','参数反演与校准'], ['L1 科研流程','L2 科学突破','L3 重大突破']],
   };
   for (const [lang,[fields,types,levels]] of Object.entries(names)) {
     const html = catalogueHero(tasks,counts,lang);

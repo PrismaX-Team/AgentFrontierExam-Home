@@ -16,7 +16,7 @@ function levelMark(level) {
 
 export function levelNavigation(byLevel, lang) {
   const zh = lang === 'zh';
-  const shortNames = ['Workflows','Breakthroughs','Discoveries'];
+  const shortNames = ['Workflows','Breakthroughs','Major breakthroughs'];
   const links = Object.entries(levelLabels(lang)).map(([level,name]) => {
     const n = byLevel.get(Number(level))?.length ?? 0;
     const unit = zh ? '道题' : n === 1 ? 'task' : 'tasks';
@@ -72,9 +72,9 @@ export function researchPanels(byLevel, lang) {
     {level:2, heading:zh ? '解答尚未解决的科学问题' : 'Resolve an open scientific question',
       evidence:zh ? '一项观测、比较或证明回答了已有研究留下的问题。其他团队可以独立检验支持这个结论的证据。'
         : 'An observation, comparison or proof answers a question that prior work left open. Another team can independently check the evidence for the conclusion.'},
-    {level:3, heading:zh ? '<span>首次揭示</span><span>未知现象、</span><span>机制或原理</span>' : 'Discover a new phenomenon, mechanism or principle',
-      evidence:zh ? '这项发现拓展了一个领域能够解释或预测的范围。独立团队可以检验这一发现，并将它与已知效应区分开来。'
-        : 'The discovery changes what a field can explain or predict. Independent researchers can test the finding and distinguish it from known effects.'},
+    {level:3, heading:zh ? '研究更重要、更复杂的科学问题' : 'Address a major scientific challenge',
+      evidence:zh ? '由出题人明确研究问题或方向。相较 L2，要求更高的领域重要性与问题复杂性，并综合考虑资源规模和验证需求，如湿实验或大型模拟。'
+        : 'The task contributor defines the research question or direction. Compared with L2, this level requires greater scientific significance and complexity, while also considering resource scale and verification needs, such as wet-lab experiments or large-scale simulations.'},
   ];
   return goals.map(({level, heading, evidence}) => {
     const entries = byLevel.get(level) ?? [];
