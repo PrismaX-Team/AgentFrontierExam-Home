@@ -1,5 +1,5 @@
 import {escape, levelLabels} from './layout.mjs';
-import {activityAliases, axisLabel} from '../data/taxonomy.mjs';
+import {activityAliases, axisLabel, scientificFields, scientificWorkflows} from '../data/taxonomy.mjs';
 import {distributionArt} from './distribution-art.mjs';
 
 export function intersectionHref(domain, workflow, id, level) {
@@ -8,8 +8,8 @@ export function intersectionHref(domain, workflow, id, level) {
   return '?' + query + '#' + id;
 }
 
-function tally(tasks, key) {
-  const counts = new Map();
+function tally(tasks, key, values = []) {
+  const counts = new Map(values.map(value => [value,0]));
   for (const task of tasks) {
     const value = task[key];
     if (value == null || value === '') continue;
@@ -19,7 +19,7 @@ function tally(tasks, key) {
 }
 
 export function collectionCounts(tasks) {
-  return {fields: tally(tasks, 'domain'), types: tally(tasks, 'workflow'), levels: tally(tasks, 'level')};
+  return {fields: tally(tasks, 'domain', scientificFields), types: tally(tasks, 'workflow', scientificWorkflows), levels: tally(tasks, 'level')};
 }
 
 function rankedEntries(counts, lang, sharedColor) {

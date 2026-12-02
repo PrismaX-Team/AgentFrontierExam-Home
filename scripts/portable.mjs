@@ -7,7 +7,7 @@ const destination=path.resolve(process.argv[2] || path.join(project,'dist-offlin
 const routes=await build();
 const pages={},images={},css={},js={};
 const resources=new Map();
-const mime={'.png':'image/png','.jpg':'image/jpeg','.svg':'image/svg+xml','.webp':'image/webp','.woff':'font/woff','.woff2':'font/woff2','.zip':'application/zip','.md':'text/markdown'};
+const mime={'.png':'image/png','.jpg':'image/jpeg','.svg':'image/svg+xml','.webp':'image/webp','.woff':'font/woff','.woff2':'font/woff2','.zip':'application/zip','.md':'text/markdown','.json':'application/json'};
 async function inlineAsset(url) {
   if(!resources.has(url)) {
     const binary=await readFile(path.join(output,url));
@@ -18,7 +18,7 @@ async function inlineAsset(url) {
 for(const route of routes){
   const html=await readFile(path.join(output,route,'index.html'),'utf8');
   pages[route]=html;
-  for (const [,href] of html.matchAll(/<a href="([^"]+)" download=/g)) {
+  for (const [,href] of html.matchAll(/<a\b[^>]*\bhref="([^"]+)" download=/g)) {
     const target = new URL(href,'https://afe.invalid'+route);
     if (target.pathname.startsWith('/assets/downloads/')) await inlineAsset(target.pathname);
   }

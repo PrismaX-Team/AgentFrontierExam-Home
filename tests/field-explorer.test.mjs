@@ -2,6 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {catalogueHero, collectionCounts} from '../src/views/field-explorer.mjs';
 import {distributionArt} from '../src/views/distribution-art.mjs';
+import {scientificFields, scientificWorkflows, axisLabel} from '../src/data/taxonomy.mjs';
 
 const tasks = [
   {domain:'Earth science', workflow:'Modelling and simulation', level:1},
@@ -33,8 +34,10 @@ test('all three registers publish every translated name and count, including emp
     assert.match(html,/id="view-types" value="types" aria-controls="chart-types"/);
     assert.match(html,/id="view-levels" value="levels" aria-controls="chart-levels"/);
     const result = registers(html);
-    assert.deepEqual(result.fields,fields.map((name,i) => [name,[2,1,1][i]]));
-    assert.deepEqual(result.types,types.map((name,i) => [name,[3,1][i]]));
+    assert.deepEqual(result.fields.filter(([,n])=>n>0),fields.map((name,i) => [name,[2,1,1][i]]));
+    assert.deepEqual(result.types.filter(([,n])=>n>0),types.map((name,i) => [name,[3,1][i]]));
+    assert.deepEqual(result.fields.map(([name])=>name).sort(),scientificFields.map(key=>axisLabel(key,lang)).sort());
+    assert.deepEqual(result.types.map(([name])=>name).sort(),scientificWorkflows.map(key=>axisLabel(key,lang)).sort());
     assert.deepEqual(result.levels,levels.map((name,i) => [name,[2,2,0][i]]));
     for (const values of Object.values(result)) assert.equal(values.reduce((n,[,count]) => n+count,0),4);
     assert.doesNotMatch(html,/Leading fields|题量最多|尚未确定/);

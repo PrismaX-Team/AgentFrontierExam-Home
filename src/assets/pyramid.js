@@ -366,6 +366,8 @@
       if (task) {
         ui('.task small').textContent = (task.related ? copy.related : copy.example) + ' · ' + task.domain;
         ui('.task-card').href = task.href;
+        ui('.task-card').classList.toggle('without-art',!task.illustrated);
+        ui('.task-art').hidden = !task.illustrated;
         ui('.task h3').textContent = task.title;
         ui('.task p').textContent = task.summary;
         for (const image of ui('.task-art').children) image.hidden = image.dataset.taskArt !== task.id;

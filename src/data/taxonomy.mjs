@@ -53,3 +53,44 @@ export function axisLabel(value, lang = 'en') {
   const canonical = canonicalAxis(value);
   return lang === 'zh' ? labels.get(canonical) ?? canonical : canonical;
 }
+
+// The published axes stay visible even when a category has no selected tasks.
+export const scientificFields = [
+  "Astronomy",
+  "Neuroscience",
+  "Materials science",
+  "Information science",
+  "Earth science",
+  "Physics",
+  "Energy",
+  "Chemistry",
+  "Medicine",
+  "Life sciences",
+  "Mathematics"
+];
+export const scientificWorkflows = [
+  "Measurement and statistical analysis",
+  "Figure and analysis reproduction",
+  "Property and outcome prediction",
+  "Literature review and synthesis",
+  "Data preparation and visualization",
+  "Data quality assessment",
+  "Quantitative evidence synthesis",
+  "Mechanisms and hypothesis testing",
+  "Modelling and simulation",
+  "Active search and decision strategies",
+  "Parameter inference and calibration",
+  "Candidate screening and ranking",
+  "Binding pose prediction",
+  "Scientific design and optimization",
+  "Method development and evaluation"
+];
+
+const fieldAliases = {生命:'生命科学', 材料:'材料科学', 地球:'地球科学', 物理:'物理学', 天文:'天文学', 信息:'信息科学'};
+export function classificationKey(value, kind) {
+  const expanded = kind === 'domain' ? fieldAliases[value] ?? value : canonicalAxis(value);
+  const values = kind === 'domain' ? scientificFields : scientificWorkflows;
+  const key = values.find(key => key === expanded || axisLabel(key,'zh') === expanded);
+  if (!key) throw new Error(`Unknown ${kind}: ${value}`);
+  return key;
+}

@@ -6,6 +6,8 @@ import {escape, localizedPath} from '../src/views/layout.mjs';
 import {plates} from '../src/data/plates.mjs';
 import {areaCommittee, contributorGroups} from '../src/data/contributors.mjs';
 import {blogHref, blogPosts, contributorGuide} from '../src/data/blog.mjs';
+import {documentHref, documentAnchor} from '../src/views/task-content.mjs';
+import {scientificFields, scientificWorkflows} from '../src/data/taxonomy.mjs';
 
 const routes = await build();
 const fake = 'https://example.invalid';
@@ -112,12 +114,21 @@ for (const lang of ['en','zh']) {
   const pieceLevels = [1,1,1,1,1,1,1,2,2,2,2,3];
   assert.equal(config.pieces.length,pieceLevels.length);
   const cardImages = new Map([...home.matchAll(/<img data-task-art="([^"]+)" src="([^"]+)" alt="([^"]+)"/g)].map(hit => [hit[1],hit[2]]));
-  assert.equal(cardImages.size,new Set(config.pieces.map(piece=>piece.task?.id).filter(Boolean)).size);
+  assert.equal(cardImages.size,new Set(config.pieces.filter(piece=>piece.task?.illustrated).map(piece=>piece.task.id)).size);
   for (const [index,piece] of config.pieces.entries()) {
-    assert.ok(piece.task, 'Every pyramid piece should lead to an illustrated task');
+    if (!piece.task) {
+      assert.equal(pieceLevels[index],1,'Only an empty workflow can omit its example');
+      const query=new URL(piece.browse.href,fake+homeRoute).searchParams;
+      assert.ok(scientificWorkflows.includes(query.get('workflow')));
+      assert.ok(!tasks.some(task=>task.workflow===query.get('workflow')));
+      continue;
+    }
     const task = tasks.find(item=>item.id===piece.task.id);
-    assert.ok(task && plates[task.id] && cardImages.has(task.id),`Missing pyramid artwork for ${piece.task.id}`);
-    assert.equal(new URL(cardImages.get(task.id),fake+homeRoute).pathname,'/assets/plates/'+plates[task.id].file);
+    assert.ok(task,`Missing selected task ${piece.task.id}`);
+    if(piece.task.illustrated) {
+      assert.ok(plates[task.id] && cardImages.has(task.id),`Missing pyramid artwork for ${task.id}`);
+      assert.equal(new URL(cardImages.get(task.id),fake+homeRoute).pathname,'/assets/plates/'+plates[task.id].file);
+    }
     assert.equal(piece.task.related,task.level!==pieceLevels[index],`Incorrect level label for ${task.id}`);
     for (const link of [piece.task.href,piece.browse.href]) {
       const url = new URL(link,fake+homeRoute);
@@ -125,6 +136,8 @@ for (const lang of ['en','zh']) {
       if (url.searchParams.has('workflow')) assert.ok(tasks.some(t=>t.workflow===url.searchParams.get('workflow')));
     }
   }
+  assert.equal([...directory.matchAll(/data-axis-domain=/g)].length,scientificFields.length);
+  assert.equal([...directory.matchAll(/data-axis-workflow=/g)].length,scientificWorkflows.length);
   for (const task of tasks) {
     const text = lang === 'zh' ? task.zh : task;
     assert.ok(directory.includes(`id="brief-${task.id}"`),`Missing directory entry ${task.id}`);
@@ -132,6 +145,11 @@ for (const lang of ['en','zh']) {
     for (const [element, value] of [[/<h1>(.*?)<\/h1>/s, text.title], [/<p class="brief-lede">(.*?)<\/p>/s, text.summary]]) {
       const visible = brief.match(element)?.[1].replace(/<[^>]+>/g, '');
       assert.equal(visible, escape(value), `Missing brief text ${lang}/${task.id}`);
+    }
+    for (const document of task.documents ?? []) {
+      assert.ok(brief.includes(`id="${documentAnchor(document)}"`),`Missing public document on ${task.id}`);
+      const sourcePath=path.join(output,documentHref(task,document,lang));
+      assert.equal(await readFile(sourcePath,'utf8'),document.translations?.[lang] ?? document.content,`Source document was altered: ${task.id}/${document.path}`);
     }
     if (task.showcase) {
       assert.ok(home.includes(escape(text.title)),`Missing showcase ${task.id}`);

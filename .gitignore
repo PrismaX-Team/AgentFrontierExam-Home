@@ -5,3 +5,6 @@ dist-offline/
 .sites-checkout*/
 .site-build-*/
 .DS_Store
+
+.task-import-test-*/
+src/data/*.pending

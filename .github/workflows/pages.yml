@@ -22,6 +22,8 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: 24
+      - name: Install locked dependencies
+        run: npm ci --ignore-scripts
       - name: Build and check the site
         run: npm run check
       - uses: actions/upload-pages-artifact@v4

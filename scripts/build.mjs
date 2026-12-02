@@ -8,6 +8,7 @@ import {catalogue, taskPage} from '../src/views/catalog.mjs';
 import {contribute, packageGuide, authorship} from '../src/views/community.mjs';
 import {blogPages} from '../src/views/blog.mjs';
 import {contributors} from '../src/views/contributors.mjs';
+import {importTasks} from './import-tasks.mjs';
 
 export const project = fileURLToPath(new URL('../',import.meta.url));
 export const output = path.join(project,'dist');
@@ -26,6 +27,12 @@ function validate(tasks) {
     }
     for (const key of ['title','summary','input','deliverable','evidence','significance']) {
       if (task[key] && !task.zh?.[key]?.trim()) throw new Error(`Missing Chinese ${key} on ${task.id}`);
+    }
+    if (!task.documents?.some(document => document.path === 'instruction.md' && document.content.trim())) throw new Error(`Missing source instructions on ${task.id}`);
+    const documents = new Set();
+    for (const document of task.documents) {
+      if (path.isAbsolute(document.path) || document.path.split(/[\\/]/).includes('..') || documents.has(document.path)) throw new Error(`Invalid public document path on ${task.id}`);
+      documents.add(document.path);
     }
     if (![1,2,3].includes(task.level)) throw new Error(`Unknown scientific level on ${task.id}`);
     if (task.showcase!==undefined) {
@@ -53,7 +60,8 @@ async function sitePages(archive, lang) {
   ].map(route => ({...route, lang}));
 }
 
-export async function build() {
+export async function build({source = process.env.AFE_TASK_SOURCE} = {}) {
+  if (source) await importTasks(source);
   const tasks = JSON.parse(await readFile(path.join(project,'src/data/tasks.json'),'utf8'));
   validate(tasks);
   const routes = (await Promise.all(['en','zh'].map(lang => sitePages(tasks,lang)))).flat();
@@ -63,6 +71,16 @@ export async function build() {
   try {
     const assets = path.join(ready,'assets');
     await cp(path.join(project,'src/assets'),assets,{recursive:true});
+    for (const task of tasks) {
+      for (const document of task.documents ?? []) {
+        const files=[[document.path,document.content],...Object.entries(document.translations ?? {}).map(([lang,content]) => [document.path.replace(/\.md$/,`.${lang}.md`),content])];
+        for (const [name,content] of files) {
+          const file=path.join(assets,'downloads/tasks',task.id,name);
+          await mkdir(path.dirname(file),{recursive:true});
+          await writeFile(file,content);
+        }
+      }
+    }
     // Pages caches styles and scripts across deployments. New markup must
     // request fresh bytes when its corresponding style or behaviour changes.
     const assetUrls = new Map();
@@ -90,6 +108,8 @@ export async function build() {
 }
 
 if(process.argv[1] && path.resolve(process.argv[1])===fileURLToPath(import.meta.url)) {
-  const routes=await build();
+  const sourceIndex=process.argv.indexOf('--source');
+  if (sourceIndex>=0 && (!process.argv[sourceIndex+1] || process.argv[sourceIndex+1].startsWith('--'))) throw new Error('--source requires a directory');
+  const routes=await build({source:sourceIndex>=0 ? process.argv[sourceIndex+1] : process.env.AFE_TASK_SOURCE});
   console.log(`Built ${routes.length} pages in dist/.`);
 }

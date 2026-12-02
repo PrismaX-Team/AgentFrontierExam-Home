@@ -1,5 +1,6 @@
 import {escape, keepEnding, taskHref, filteredHref, levelLabels, taskTypeLabel} from './layout.mjs';
 import {plateFor} from '../data/plates.mjs';
+import {taskDocuments, packageFacts} from './task-content.mjs';
 import {axisLabel, activityAliases} from '../data/taxonomy.mjs';
 import {catalogueHero, collectionCounts} from './field-explorer.mjs';
 import {groupId, taskCount, taskCoverage} from './coverage.mjs';
@@ -142,15 +143,16 @@ export function taskPage(task, tasks, lang = 'en') {
     fact(t.level,level),
     task.packageVersion ? fact(t.version,escape(task.packageVersion)) : '',
     task.sourceLabel ? fact(t.source,task.sourceUrl ? `<a href="${escape(task.sourceUrl)}">${escape(task.sourceLabel)}</a>` : escape(task.sourceLabel)) : '',
-  ].join('');
-  const sections = briefSection(t.input,task.input,lang) + briefSection(t.deliverable,task.deliverable,lang)
+  ].join('') + packageFacts(task,lang);
+  const documents = taskDocuments(task,lang);
+  const sections = documents.html || briefSection(t.input,task.input,lang) + briefSection(t.deliverable,task.deliverable,lang)
     + briefSection(t.evidence,task.evidence,lang,'assessment') + briefSection(t.significance,task.significance,lang);
   return `<article class="site-frame task-page">
     <nav aria-label="${t.breadcrumb}" class="breadcrumbs"><a href="/tasks/">${t.catalogue}</a><span aria-hidden="true">/</span>${fieldLink}</nav>
     <div class="brief-heading${art ? ' with-figure' : ''}"><header>
       <p class="eyeline">${type}</p><h1>${keepEnding(escape(task.title), lang)}</h1><p class="brief-lede">${keepEnding(escape(task.summary), lang)}</p></header>${taskFigure(art,lang)}</div>
-    <div class="brief-body${sections ? '' : ' metadata-only'}"><dl class="brief-facts">${facts}</dl>
-      ${sections ? `<div class="brief-reading">${sections}</div>` : ''}</div>
+    <div class="brief-body${sections ? '' : ' metadata-only'}"><aside class="task-sidebar"><dl class="brief-facts">${facts}</dl>${documents.contents}</aside>
+      ${sections ? `<div class="brief-reading${documents.html ? ' task-reading' : ''}">${sections}</div>` : ''}</div>
     <section class="related-section"><div class="section-heading"><h2>${related.length ? t.related : t.explore}</h2>
       <a class="text-link" href="/tasks/">${t.browse}</a></div>${related.length ? `<ul>${related.map(other=>`<li><a href="${taskHref(other)}">${keepEnding(escape(other.title), lang)}</a><span>${escape(taskTypeLabel(other,lang))}</span></li>`).join('')}</ul>` : ''}</section>
   </article>`;

@@ -13,7 +13,10 @@ function showcaseCard(task, lang) {
 
 export function homePage(tasks, lang = 'en') {
   const zh = lang === 'zh';
-  const selected = tasks.filter(task => task.showcase).sort((a,b)=>a.showcase-b.showcase);
+  const preferred = ['m13-surface-brightness','review-efficient-fine-tuning','western-cape-river-corridor','crystal-stability'];
+  const illustrated = tasks.filter(task => plateFor(task.id,lang));
+  const selected = preferred.map(id=>illustrated.find(task=>task.id===id)).filter(Boolean);
+  for (const task of [...illustrated,...tasks]) if(selected.length<4 && !selected.includes(task)) selected.push(task);
   return `${pyramid(tasks, lang)}
   <section class="home-section site-frame" id="showcase" aria-labelledby="showcase-heading">
     <div class="section-heading"><h2 id="showcase-heading">${zh ? '任务展示' : 'Task showcase'}</h2>

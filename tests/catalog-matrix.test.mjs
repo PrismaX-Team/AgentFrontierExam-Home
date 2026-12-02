@@ -21,9 +21,9 @@ test('in-progress research tiers are native disabled controls until that tier ha
 
 test('a field and activity pair links to all its briefs, including without scripts', () => {
   const tasks = [
-    {id:'a', title:'A', domain:'Earth science', workflow:'Simulation', summary:'A first brief.',level:1},
-    {id:'b', title:'B', domain:'Physics', workflow:'Model validation', summary:'A second brief.',level:1},
-    {id:'c', title:'C', domain:'Earth science', workflow:'Simulation', summary:'A third brief.',level:1},
+    {id:'a', title:'A', domain:'Earth science', workflow:'Modelling and simulation', summary:'A first brief.',level:1},
+    {id:'b', title:'B', domain:'Physics', workflow:'Method development and evaluation', summary:'A second brief.',level:1},
+    {id:'c', title:'C', domain:'Earth science', workflow:'Modelling and simulation', summary:'A third brief.',level:1},
   ];
   const html = catalogue(tasks);
   assert.match(html, /<h2 id="matrix-heading">Scientific Taskonomy<\/h2>/);
@@ -36,7 +36,7 @@ test('a field and activity pair links to all its briefs, including without scrip
   const [, href] = links.find(link => link[2] === '2');
   const {searchParams, hash} = new URL(href.replaceAll('&amp;','&'), 'https://example.invalid/tasks/');
   assert.equal(searchParams.get('domain'), 'Earth science');
-  assert.equal(searchParams.get('workflow'), 'Simulation');
+  assert.equal(searchParams.get('workflow'), 'Modelling and simulation');
   assert.equal(searchParams.get('level'), '1');
   const group = html.split(`class="catalog-group" id="${hash.slice(1)}"`)[1].split('</ul>')[0];
   assert.match(group, /href="\/tasks\/a\/"/);
@@ -60,7 +60,7 @@ test('a field and activity pair links to all its briefs, including without scrip
 test('briefs in separate native groups retain a single alphabetical order for paging', () => {
   const tasks = ['D','G','A','H','C','F','B','E'].map((title,i) => ({
     id:title.toLowerCase(), title, summary:'A short summary.', domain:i%2 ? 'Physics' : 'Medicine',
-    workflow:'Simulation', level:1,
+    workflow:'Modelling and simulation', level:1,
   }));
   const html = catalogue(tasks);
   const rows = [...html.matchAll(/<li class="catalog-row" data-order="(\d+)"[\s\S]*?<h3 id="brief-[^"]+">([^<]+)<\/h3>/g)];
@@ -81,7 +81,7 @@ test('bilingual task types, totals, native links and level filters retain their 
   assert.match(html, /<option value="2">L2 · 科学突破 \(1\)<\/option>/);
   assert.match(html, /<option value="3" hidden>/);
   assert.match(html, /data-workflow-total="Modelling and simulation">1<\/span>/);
-  assert.doesNotMatch(html, /data-axis-domain="Physics"/);
+  assert.match(html, /data-axis-domain="Physics"[\s\S]*?data-domain-total="Physics">0<\/span>/);
   assert.match(html, /class="research-questions"[\s\S]*?<h4>物理学<\/h4>[\s\S]*?<a href="\/tasks\/second\/">任务乙<\/a>/);
   assert.equal([...html.matchAll(/class="atlas-count">建设中<\/span>/g)].length,1);
   assert.equal([...html.matchAll(/class="evidence-figure"/g)].length,2);
@@ -98,7 +98,7 @@ test('bilingual task types, totals, native links and level filters retain their 
 });
 
 test('shared activities stay scoped to L1 and research questions can have no workflow subtype', () => {
-  const common = {domain:'Physics', workflow:'Simulation', summary:'A scientific brief.'};
+  const common = {domain:'Physics', workflow:'Modelling and simulation', summary:'A scientific brief.'};
   const tasks = [{...common,id:'workflow',title:'A workflow',level:1},
     {...common,id:'question',title:'An open question',level:2},
     {id:'discovery',title:'A new phenomenon',summary:common.summary,domain:'Astronomy',level:3}];
@@ -106,7 +106,7 @@ test('shared activities stay scoped to L1 and research questions can have no wor
   assert.doesNotMatch(html,/In progress/);
   assert.deepEqual([...html.matchAll(/class="circle-count">(\d+)/g)].map(m => Number(m[1])),[1]);
   assert.deepEqual([...html.matchAll(/class="atlas-level-link" data-tier="(\d)" data-count="(\d+)"/g)].map(m => m.slice(1)),[['1','1'],['2','1'],['3','1']]);
-  const nativeGroup = html.split('id="tasks-physics--simulation" data-directory-level="1"')[1].split('</ul>')[0];
+  const nativeGroup = html.split('id="tasks-physics--modelling-and-simulation" data-directory-level="1"')[1].split('</ul>')[0];
   assert.match(nativeGroup,/href="\/tasks\/workflow\/"/);
   assert.doesNotMatch(nativeGroup,/href="\/tasks\/question\/"/);
   assert.match(html, /id="level-3"[\s\S]*?<h4>Astronomy<\/h4>[\s\S]*?href="\/tasks\/discovery\/"/);

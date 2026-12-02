@@ -78,7 +78,7 @@ function fieldDetail(field, lang) {
     <div class="coverage-detail-head"><a class="coverage-back" href="#activity-matrix"><i class="coverage-chevron" aria-hidden="true"></i>${t.back}</a>
       <div class="coverage-detail-title"><h3 id="${field.id}-name" tabindex="-1">${field.name}</h3><span class="coverage-total" data-field-reading="${escape(field.key)}">${taskCount(field.total,lang)}</span></div></div>
     <div class="coverage-detail-labels coverage-labels" aria-hidden="true"><span>${t.type}</span><span>${t.tasks}</span></div>
-    <ul role="list">${rows}</ul><p class="coverage-empty" hidden>${t.none}</p>
+    <ul role="list">${rows}</ul><p class="coverage-empty"${rows ? ' hidden' : ''}>${t.none}</p>
   </section>`;
 }
 

@@ -1,0 +1,236 @@
+{
+  "ds9-m13-profile": {
+    "id": "m13-surface-brightness",
+    "title": "Measure the light profile of M13",
+    "titleZh": "测量 M13 星团的径向面亮度",
+    "sourceHeading": "Measure M13's radial surface brightness"
+  },
+  "crystal_stability": {
+    "id": "crystal-stability",
+    "title": "Predict which crystals are stable",
+    "titleZh": "预测哪些晶体能够保持稳定",
+    "sourceHeading": "Predict thermodynamic stability from initial periodic crystal structures"
+  },
+  "lr_peft_llm_002": {
+    "id": "review-efficient-fine-tuning",
+    "title": "Compare efficient ways to adapt language models",
+    "titleZh": "比较高效适配大语言模型的方法",
+    "sourceHeading": "peft-llm-review"
+  },
+  "qgis-river-buffer": {
+    "id": "western-cape-river-corridor",
+    "title": "Map a planning corridor around Western Cape rivers",
+    "titleZh": "绘制西开普省的河流规划廊道",
+    "sourceHeading": "Map a 10 km corridor along South African rivers"
+  },
+  "life_lr_01_single_cell_genetics": {
+    "id": "single-cell-genetics-review",
+    "title": "Review the evidence linking genetic variation to cell state",
+    "titleZh": "梳理遗传变异与细胞状态关联的证据",
+    "sourceHeading": "single-cell-genetics-review"
+  },
+  "lr_life_microbiome_epidemiology_001": {
+    "id": "microbiome-epidemiology-review",
+    "title": "Evaluate study designs in microbiome epidemiology",
+    "titleZh": "评估人群微生物组流行病学的研究设计",
+    "sourceHeading": "microbiome-epidemiology-review"
+  },
+  "lr_life_pooled_single_cell_crispr_009": {
+    "id": "single-cell-perturbation-review",
+    "title": "Compare evidence from single-cell genetic screens",
+    "titleZh": "比较单细胞遗传筛选的证据",
+    "sourceHeading": "pooled-crispr-single-cell-review"
+  },
+  "lr_popgen_deep_learning_001": {
+    "id": "population-genetics-deep-learning",
+    "title": "Review deep learning for population-genetic inference",
+    "titleZh": "综述深度学习在群体遗传推断中的应用",
+    "sourceHeading": "popgen-deep-learning-review"
+  },
+  "d02_pxr_potency_efficacy_separation": {
+    "id": "pxr-potency-efficacy",
+    "title": "Distinguish potency from efficacy in PXR assays",
+    "titleZh": "区分 PXR 测定中的效价与效能",
+    "sourceHeading": "Complete the measured scientific response and select a joint portfolio"
+  },
+  "d06_echo_ms_cross_carrier_detection_transfer": {
+    "id": "mass-spectrometry-carrier-transfer",
+    "title": "Predict which mass-spectrometry signals survive a carrier change",
+    "titleZh": "预测更换载液后的质谱检出变化",
+    "sourceHeading": "Complete the measured scientific response and select a joint portfolio"
+  },
+  "d16_four_cyp_direct_inhibition_liability": {
+    "id": "cytochrome-inhibition-panel",
+    "title": "Compare inhibition patterns across four CYP enzymes",
+    "titleZh": "比较四种 CYP 酶的体外抑制模式",
+    "sourceHeading": "Complete the measured scientific response and select a joint portfolio"
+  },
+  "d19_in_vitro_sarcoma_panel_tc32": {
+    "id": "sarcoma-cell-line-response",
+    "title": "Compare responses across three sarcoma cell lines",
+    "titleZh": "比较三种肉瘤细胞系的体外响应",
+    "sourceHeading": "Complete the measured scientific response and select a joint portfolio"
+  },
+  "d21_pxr_crystal_fragment_pose_panel": {
+    "id": "pxr-fragment-binding-poses",
+    "title": "Predict the bound positions of PXR fragments",
+    "titleZh": "预测小分子片段在 PXR 中的结合位置",
+    "sourceHeading": "Recover fragment poses from independent experimental receptor structures"
+  },
+  "d22_pxr_crystal_ligand_pose_panel": {
+    "id": "pxr-ligand-binding-poses",
+    "title": "Predict ligand poses across PXR crystal structures",
+    "titleZh": "在多种 PXR 晶体结构中预测配体构象",
+    "sourceHeading": "Recover larger ligand poses and contacts across an experimental receptor panel"
+  },
+  "d25_lrrk2_solubility_and_aggregation_liability": {
+    "id": "lrrk2-solubility-aggregation",
+    "title": "Separate solubility and aggregation in a compound panel",
+    "titleZh": "区分化合物的溶解性与聚集现象",
+    "sourceHeading": "Complete the measured scientific response and select a joint portfolio"
+  },
+  "d33_ptp1b_temperature_dependent_binding_transfer": {
+    "id": "ptp1b-temperature-transfer",
+    "title": "Predict room-temperature binding from cold crystal structures",
+    "titleZh": "由低温晶体结构预测室温结合位置",
+    "sourceHeading": "Transfer ligand binding across temperature in human PTP1B crystal structures"
+  },
+  "d34_ptp1b_thermal_pose_reorientation": {
+    "id": "ptp1b-ligand-reorientation",
+    "title": "Trace ligand reorientation with temperature",
+    "titleZh": "追踪温度变化引起的配体取向变化",
+    "sourceHeading": "Recover ligand orientation within an experimentally localized fragment-binding pocket"
+  },
+  "d35_ahr_three_dose_assay_discordance": {
+    "id": "ahr-dose-response-discordance",
+    "title": "Identify discordant responses in a three-dose assay",
+    "titleZh": "识别三剂量测定中的异常响应",
+    "sourceHeading": "Complete the measured scientific response and select a joint portfolio"
+  },
+  "au-ti-o-force-prediction": {
+    "id": "gold-titanium-oxide-forces",
+    "title": "Predict atomic forces in gold–titanium–oxygen structures",
+    "titleZh": "预测金–钛–氧结构中的原子受力",
+    "sourceHeading": "Energy and force prediction on a fixed Au-Ti-O reference dataset"
+  },
+  "clinical_trial_failure_prediction": {
+    "id": "clinical-trial-protocol-outcomes",
+    "title": "Predict three trial outcomes from a clinical protocol",
+    "titleZh": "从临床试验方案预测三类结局",
+    "sourceHeading": "Clinical Trial Protocols Failure Prediction"
+  },
+  "mof_adsorption": {
+    "id": "mof-adsorption-energy",
+    "title": "Predict adsorption energies in porous frameworks",
+    "titleZh": "预测多孔框架中的吸附能",
+    "sourceHeading": "MOF adsorption-energy prediction on the ODAC23 large-framework split"
+  },
+  "synthesis-constrained-molecular-optimization": {
+    "id": "feasible-molecule-optimization",
+    "title": "Optimize a lead molecule under feasibility constraints",
+    "titleZh": "在可行性约束下优化先导分子",
+    "sourceHeading": "Synthesis-Constrained Multi-Objective Molecular Optimization under a Limited Evaluation Budget"
+  },
+  "thermal_conductivity": {
+    "id": "binary-crystal-heat-transport",
+    "title": "Predict heat transport in binary crystals",
+    "titleZh": "预测二元晶体中的热输运",
+    "sourceHeading": "300 K binary-crystal total lattice thermal conductivity"
+  },
+  "tm-spin-gap-surrogate": {
+    "id": "vertical-spin-gap-prediction",
+    "title": "Predict vertical spin gaps in metal complexes",
+    "titleZh": "预测金属配合物的垂直自旋能隙",
+    "sourceHeading": "Archived B3LYP Vertical Spin-Gap Prediction on Generated VSS Geometries"
+  },
+  "tm-system-specific-dfa": {
+    "id": "density-functional-selection",
+    "title": "Select a density functional for each complex",
+    "titleZh": "逐个为配合物选择密度泛函近似",
+    "sourceHeading": "DFA Selection from 116 PBE0 Density Channels on Generated VSS Complexes"
+  },
+  "openbabel-ligands": {
+    "id": "prepare-ligand-library",
+    "title": "Prepare a molecular structure library for screening",
+    "titleZh": "为筛选整理分子结构库",
+    "sourceHeading": "Prepare a CDK2 ligand library with Open Babel"
+  },
+  "gephi-collaboration": {
+    "id": "collaboration-network-communities",
+    "title": "Find communities and brokers in a collaboration network",
+    "titleZh": "识别科研合作网络中的社群与桥梁作者",
+    "sourceHeading": "Find brokers and communities in an academic collaboration network"
+  },
+  "igv-neuronal-tracks": {
+    "id": "neuronal-genomic-signals",
+    "title": "Compare neuronal signal tracks at three genomic regions",
+    "titleZh": "比较三个基因组区域的神经元信号轨迹",
+    "sourceHeading": "Compare neuronal signal tracks in three genomic windows"
+  },
+  "ovito-perovskite": {
+    "id": "perovskite-atomic-coordination",
+    "title": "Measure coordination after a substitution in perovskite",
+    "titleZh": "测量钙钛矿中取代掺杂后的原子配位",
+    "sourceHeading": "Perovskite substitution and two coordination shells"
+  },
+  "ovito-silicon-vacancy": {
+    "id": "silicon-vacancy-coordination",
+    "title": "Identify the local signature of a silicon vacancy",
+    "titleZh": "识别硅晶体单空位的局部配位特征",
+    "sourceHeading": "Identify the coordination signature of a silicon vacancy"
+  },
+  "pymol-ibr-alignment": {
+    "id": "hoil1l-structure-overlap",
+    "title": "Compare the overlap between two HOIL-1L structures",
+    "titleZh": "比较两种 HOIL-1L 结构的重叠片段",
+    "sourceHeading": "Compare the HOIL-1L overlap in two experimental structures"
+  },
+  "qgis-wuhan-expansion": {
+    "id": "wuhan-urban-expansion",
+    "title": "Map urban expansion in paired Wuhan satellite images",
+    "titleZh": "从两期武汉卫星影像绘制城市扩展图",
+    "sourceHeading": "Identify urban expansion in a Wuhan satellite-image pair"
+  },
+  "topcat-cepheid-warp": {
+    "id": "cepheids-galactic-disk",
+    "title": "Map the outer Milky Way with Cepheid stars",
+    "titleZh": "用造父变星描绘银河系外盘",
+    "sourceHeading": "Map the outer Milky Way disk with Cepheids"
+  },
+  "ata_audit": {
+    "id": "allene-reaction-record-audit",
+    "title": "Audit measurements in allene reaction records",
+    "titleZh": "核查联烯化反应的实验记录",
+    "sourceHeading": "科学推断任务：ata_audit"
+  },
+  "ata_decision": {
+    "id": "allene-reaction-condition-ranking",
+    "title": "Compare recorded conditions for allene formation",
+    "titleZh": "比较联烯生成的实验条件",
+    "sourceHeading": "科学推断任务：ata_decision"
+  },
+  "ata_estimation": {
+    "id": "allene-outcome-estimation",
+    "title": "Estimate outcomes in allene reaction records",
+    "titleZh": "估计联烯化反应的产率与选择性",
+    "sourceHeading": "科学推断任务：ata_estimation"
+  },
+  "oer_audit": {
+    "id": "oxygen-evolution-record-audit",
+    "title": "Audit overpotentials in oxygen-evolution records",
+    "titleZh": "核查析氧实验记录中的过电位",
+    "sourceHeading": "科学推断任务：oer_audit"
+  },
+  "oer_decision": {
+    "id": "oxygen-evolution-catalyst-ranking",
+    "title": "Rank catalysts by oxygen-evolution overpotential",
+    "titleZh": "按析氧过电位排序催化材料",
+    "sourceHeading": "科学推断任务：oer_decision"
+  },
+  "oer_estimation": {
+    "id": "oxygen-evolution-overpotential",
+    "title": "Estimate oxygen-evolution overpotentials from composition",
+    "titleZh": "根据组成估计析氧过电位",
+    "sourceHeading": "科学推断任务：oer_estimation"
+  }
+}

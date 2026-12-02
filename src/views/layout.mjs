@@ -70,7 +70,7 @@ export function page({route, lang = 'en', title, description, body, home = false
     <span class="brand-mark" aria-hidden="true">AFE</span>
     <span class="brand-signature" aria-hidden="true"><span class="brand-name">Agent Frontier Exam</span><span class="brand-edition">Taskonomy</span></span>
   </a>`;
-  const css = ['pyramid', 'site', ...(community || home ? ['community'] : []), ...(route.startsWith('/tasks/') ? ['field-explorer'] : []), ...(catalog ? ['distribution-art', 'coverage'] : []), ...(route.startsWith('/blogs/') ? ['blog'] : []), ...(zh ? ['typography'] : [])]
+  const css = ['pyramid', 'site', ...(community || home ? ['community'] : []), ...(route.startsWith('/tasks/') ? ['field-explorer'] : []), ...(route.startsWith('/tasks/') && route !== '/tasks/' ? ['task-content'] : []), ...(catalog ? ['distribution-art', 'coverage'] : []), ...(route.startsWith('/blogs/') ? ['blog'] : []), ...(zh ? ['typography'] : [])]
     .map(name => `<link rel="stylesheet" href="/assets/${name}.css">`).join('\n');
   const js = ['site', ...(home ? ['pyramid'] : []), ...(catalog ? ['catalog', 'distribution'] : [])]
     .map(name => `<script src="/assets/${name}.js" defer></script>`).join('\n');

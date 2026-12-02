@@ -245,3 +245,5 @@
     #taskonomy[data-view="0"] canvas { max-height:39dvh; }
   }
 }
+
+#taskonomy .task-card.without-art {grid-template-columns:minmax(0,1fr);grid-template-areas:"meta" "title" "summary"}

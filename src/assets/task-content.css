@@ -1,0 +1,59 @@
+.task-sidebar {min-width:0;align-self:start}
+.task-reading {min-width:0;overflow-wrap:anywhere}
+.task-contents {margin-top:2rem}
+.task-contents h2 {font:600 .9rem/1.4 var(--sans);color:var(--green)}
+.task-contents ol {list-style:none;margin:.7rem 0 0;padding-left:.8rem;border-left:1px solid var(--line)}
+.task-contents a {display:block;padding:.26rem 0;color:var(--muted);font-size:.88rem;line-height:1.45;text-decoration:none}
+.task-contents a:hover {color:var(--green);text-decoration:underline}
+.task-document + .task-document {margin-top:clamp(2.4rem,4vw,4rem)}
+.task-document-heading {display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin-bottom:1.2rem}
+.task-document-heading h2 {font-size:var(--section-heading-size);line-height:var(--section-leading)}
+.task-document-heading p {font: .73rem/1.5 var(--mono);color:var(--muted);margin-top:.4rem;overflow-wrap:anywhere}
+.task-document-heading > a {flex:none;font-size:.8rem;white-space:nowrap}
+.task-prose {line-height:1.7;font-size:1rem;color:var(--ink)}
+.task-prose > * + * {margin-top:1em}
+.task-prose :is(h3,h4,h5,h6) {margin-top:1.6em;font-size:var(--entry-heading-size);line-height:var(--entry-leading)}
+.task-prose > :first-child {margin-top:0}
+.task-prose :is(h4,h5,h6) {font-family:var(--sans);font-size:1.03rem;font-weight:600}
+.task-prose :is(ul,ol),.task-values {padding-left:1.35em}
+.task-prose li + li {margin-top:.4em}
+.task-prose li > p + p {margin-top:.65em}
+.task-prose :is(blockquote,pre),.task-table {border-radius:var(--control-radius);max-width:100%;overflow-x:auto}
+.task-prose pre {padding:1rem 1.1rem;background:var(--surface);border:1px solid var(--line);font:.82rem/1.6 var(--mono)}
+.task-prose :not(pre) > code,.task-structured code {font:.87em/1.5 var(--mono);color:var(--blue);overflow-wrap:anywhere}
+.task-prose blockquote {margin-inline:0;padding:1rem 1.2rem;background:var(--blue-wash)}
+.task-prose hr {height:0;border:0;border-top:1px solid var(--line);margin-block:1.5rem}
+.task-prose img {display:block;max-width:100%;height:auto;border-radius:var(--control-radius)}
+.task-table {border:1px solid var(--line)}
+.task-table table {border-collapse:collapse;width:100%;font-size:.9rem;line-height:1.5}
+.task-table :is(th,td) {padding:.6rem .8rem;text-align:start;vertical-align:top;min-width:6rem}
+.task-table th {background:var(--green-wash);font-weight:600}
+.task-table td {border-top:1px solid var(--line)}
+.task-prose a {color:var(--green);text-underline-offset:.15em}
+.task-properties {font-size:.93rem;line-height:1.6}
+.task-properties > div {display:grid;grid-template-columns:minmax(7rem,.7fr) minmax(0,1.5fr);gap:.6rem 1.1rem;padding:.65rem 0;border-bottom:1px solid var(--line)}
+.task-properties > div:last-child {border-bottom:0}
+.task-properties dt {min-width:0;font-weight:500}
+.task-properties dd {min-width:0}
+.task-properties .task-properties > div {display:block;padding-block:.4rem}
+.task-properties .task-properties dt {color:var(--muted);margin-bottom:.2rem}
+.task-values {margin:0}
+.task-values > li + li {margin-top:.35rem}
+.task-records details {border-bottom:1px solid var(--line);padding:.6rem 0}
+.task-records details:last-child {border-bottom:0}
+.task-records summary {cursor:pointer;font: .87rem/1.5 var(--mono);color:var(--green)}
+.task-records details[open] {padding-bottom:1.2rem}
+.task-record-count {color:var(--muted);font-size:.85rem;margin-bottom:.35rem}
+.task-sidebar .brief-facts dd {overflow-wrap:anywhere}
+@media(min-width:64rem) {.task-contents {position:sticky;top:1rem}}
+@media(max-width:48rem) {
+  .task-document-heading {align-items:flex-start}
+  .task-document-heading > a {margin-top:.25rem}
+  .task-properties > div {grid-template-columns:minmax(0,1fr)}
+  .task-contents ol {columns:2;column-gap:1rem}
+  .task-contents li {break-inside:avoid}
+}
+@media(max-width:30rem) {.task-contents ol {columns:1}.task-document-heading {gap:.5rem}}
+
+.task-prose h3 {letter-spacing:var(--title-spacing);transform:scaleY(var(--display-height));transform-origin:left center}
+.task-prose h3:lang(zh) {transform:none}

@@ -1,5 +1,5 @@
 import {plateFor} from '../data/plates.mjs';
-import {axisLabel} from '../data/taxonomy.mjs';
+import {axisLabel, canonicalAxis} from '../data/taxonomy.mjs';
 import {escape, levelLabels} from './layout.mjs';
 
 function workflowTypes(lang) {
@@ -7,36 +7,43 @@ function workflowTypes(lang) {
   return [
     {
       example: 'review-efficient-fine-tuning',
+      workflow: canonicalAxis('Literature review'),
       name: zh ? '文献调研' : 'Literature review',
       description: zh ? '追溯一项论断在不同研究中的依据，判断已有证据能支持怎样的结论。' : 'Trace a claim across published work and weigh the evidence for it.',
     },
     {
       example: 'ecological-recovery-shortfall',
+      workflow: canonicalAxis('Evidence synthesis'),
       name: zh ? '证据综合' : 'Evidence synthesis',
       description: zh ? '综合多项研究的结果，估计一个共同效应，并说明研究之间的差异如何影响结论。' : 'Combine results across studies to estimate a shared effect and account for the differences between them.',
     },
     {
       example: 'm13-surface-brightness',
+      workflow: canonicalAxis('Data analysis'),
       name: zh ? '数据分析' : 'Data analysis',
       description: zh ? '从观测数据中提取待测的科学量，并估计测量的不确定性。' : 'Recover a scientific measurement from observations and quantify its uncertainty.',
     },
     {
       example: 'brain-connectivity-modules',
+      workflow: canonicalAxis('Figure reproduction'),
       name: zh ? '图表复现' : 'Figure reproduction',
       description: zh ? '用原始数据重建已发表的图表，检验能否得到论文报告的结果。' : 'Reconstruct a published figure from its data and see which findings survive the reconstruction.',
     },
     {
       example: 'western-cape-river-corridor',
+      workflow: canonicalAxis('Data preparation'),
       name: zh ? '数据制备' : 'Data preparation',
       description: zh ? '把原始观测整理成其他研究者可以继续使用的数据集、地图或科学视图。' : 'Turn source observations into a dataset, map or view that another researcher can use.',
     },
     {
       example: 'crystal-stability',
+      workflow: canonicalAxis('Property prediction'),
       name: zh ? '性质预测' : 'Property prediction',
       description: zh ? '预测一个科学系统的可测性质，用此前未见的样本检验预测。' : 'Predict a measurable property of a scientific system and test the predictions on unseen cases.',
     },
     {
       example: 'cosmic-ray-propagation',
+      workflow: canonicalAxis('Hypothesis testing'),
       name: zh ? '假设检验' : 'Hypothesis testing',
       description: zh ? '用观测数据检验不同假设的预测，判断哪些解释与证据相符。' : 'Test the predictions of competing hypotheses against observations to see which explanations the evidence supports.',
     },
@@ -50,13 +57,13 @@ function researchTypes(lang, levels) {
       name: levels[2],
       description: zh ? '解答一个开放的科学问题，提供其他研究者能够独立验证的证据。' : 'Resolve an open scientific question with independently verifiable evidence.',
       evidence: zh ? '指出已有研究留下的疑问，以及能够给出答案的观测、计算或证明。' : 'State what existing work leaves open and which observation, calculation or proof would settle it.',
-      relatedTask: 'cosmic-ray-propagation',
+      relatedTask: 'crystal-stability',
     },
     {
       name: levels[3],
       description: zh ? '研究出题人明确的问题或方向。相较 L2，要求更高的领域重要性与问题复杂性。' : 'Research a question or direction set by the task contributor, with greater scientific significance and complexity than L2.',
       evidence: zh ? '综合考虑资源规模和验证需求，例如湿实验或大型模拟，并说明预期进展的科学意义。' : 'Consider the scale of resources and verification needed, such as wet-lab experiments or large-scale simulations, and explain the significance of the expected advance.',
-      relatedTask: 'ecological-recovery-shortfall',
+      relatedTask: 'review-efficient-fine-tuning',
     },
   ];
 }
@@ -75,6 +82,7 @@ function reference(task, level, lang) {
     summary: task.summary,
     href: './tasks/' + encodeURIComponent(task.id) + '/',
     related: task.level !== level,
+    illustrated: Boolean(plateFor(task.id,lang)),
   };
 }
 
@@ -82,22 +90,23 @@ function selectFacets(tasks, lang, workflows, research) {
   const zh = lang === 'zh';
   const allTasks = catalogueLink(zh ? '浏览全部任务' : 'Browse all tasks');
   const workflowFacets = workflows.map((type, index) => {
-    const sample = tasks.find(task => task.id === type.example);
+    const sample = tasks.find(task => task.level === 1 && task.id === type.example) ?? tasks.find(task => task.level === 1 && task.workflow === type.workflow);
     return {
       type: index,
       task: reference(sample, 1, lang),
-      browse: sample ? catalogueLink(zh ? '浏览同类任务' : 'Browse this workflow', { workflow: sample.workflow }) : allTasks,
+      browse: catalogueLink(zh ? '浏览同类任务' : 'Browse this workflow', { workflow: type.workflow, level: 1 }),
     };
   });
 
   function researchFacets(level, count) {
     const candidates = tasks.filter(task => task.level === level);
     const illustrated = candidates.filter(task => plateFor(task.id, lang));
+    const examples = illustrated.length ? illustrated : candidates;
     const related = tasks.find(task => task.id === research[level - 2].relatedTask);
     const browse = candidates.length ? catalogueLink(zh ? '浏览本层任务' : 'Browse this level', { level }) : allTasks;
     return Array.from({ length: count }, (_, position) => ({
       type: workflows.length + level - 2,
-      task: reference(illustrated.length ? illustrated[position % illustrated.length] : related, level, lang),
+      task: reference(examples.length ? examples[position % examples.length] : related, level, lang),
       browse,
     }));
   }
@@ -127,7 +136,7 @@ export function pyramid(tasks, lang = 'en') {
   const cardIds = new Set(facets.pieces.flatMap(piece => piece.task ? [piece.task.id] : []));
   const pictures = [...cardIds].map(id => {
     const art = plateFor(id, lang);
-    if (!art) throw new Error('Missing artwork for pyramid task ' + id);
+    if (!art) return '';
     return `<img data-task-art="${escape(id)}" src="/assets/plates/${escape(art.file)}" alt="${escape(art.alt)}" width="720" height="450" loading="lazy" decoding="async" hidden>`;
   }).join('');
   const config = JSON.stringify(facets).replaceAll('<', '\\u003c');
