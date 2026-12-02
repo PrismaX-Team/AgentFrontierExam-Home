@@ -39,9 +39,9 @@ test('a field and activity pair links to all its briefs, including without scrip
   assert.equal(searchParams.get('workflow'), 'Modelling and simulation');
   assert.equal(searchParams.get('level'), '1');
   const group = html.split(`class="catalog-group" id="${hash.slice(1)}"`)[1].split('</ul>')[0];
-  assert.match(group, /href="\/tasks\/a\/"/);
-  assert.match(group, /href="\/tasks\/c\/"/);
-  assert.doesNotMatch(group, /href="\/tasks\/b\/"/);
+  assert.match(group, /id="brief-a"/);
+  assert.match(group, /id="brief-c"/);
+  assert.doesNotMatch(group, /id="brief-b"/);
   assert.match(group, />Clear selection<\/a>/);
   assert.match(html, /class="catalog-level-filter" hidden/);
   assert.equal([...html.matchAll(/class="atlas-count">In progress<\/span>/g)].length,2);
@@ -67,6 +67,14 @@ test('briefs in separate native groups retain a single alphabetical order for pa
   assert.equal(rows.length,8);
   assert.deepEqual(rows.sort((a,b)=>Number(a[1])-Number(b[1])).map(row=>row[2]),[...'ABCDEFGH']);
   assert.match(html, /<nav class="catalog-pager" aria-label="Task brief pages" hidden>/);
+  for (const lang of ['en','zh']) {
+    const entries = [...catalogue(tasks,lang).matchAll(/<li class="catalog-row"[\s\S]*?<\/li>/g)];
+    assert.equal(entries.length,tasks.length);
+    for (const [entry] of entries) {
+      assert.doesNotMatch(entry,/<a\b|<button\b|\btabindex=|\brole="(?:link|button)"/);
+      assert.equal(entry.match(/<p>([\s\S]*?)<\/p>/)[1].replace(/<[^>]+>/g,''),'A short summary.');
+    }
+  }
 });
 
 test('bilingual task types, totals, native links and level filters retain their own meanings', () => {
@@ -107,8 +115,8 @@ test('shared activities stay scoped to L1 and research questions can have no wor
   assert.deepEqual([...html.matchAll(/class="circle-count">(\d+)/g)].map(m => Number(m[1])),[1]);
   assert.deepEqual([...html.matchAll(/class="atlas-level-link" data-tier="(\d)" data-count="(\d+)"/g)].map(m => m.slice(1)),[['1','1'],['2','1'],['3','1']]);
   const nativeGroup = html.split('id="tasks-physics--modelling-and-simulation" data-directory-level="1"')[1].split('</ul>')[0];
-  assert.match(nativeGroup,/href="\/tasks\/workflow\/"/);
-  assert.doesNotMatch(nativeGroup,/href="\/tasks\/question\/"/);
+  assert.match(nativeGroup,/id="brief-workflow"/);
+  assert.doesNotMatch(nativeGroup,/id="brief-question"/);
   assert.match(html, /id="level-3"[\s\S]*?<h4>Astronomy<\/h4>[\s\S]*?href="\/tasks\/discovery\/"/);
   const researchOnly = catalogue(tasks.slice(1));
   assert.doesNotMatch(researchOnly,/class="matrix-cell"|>undefined<|NaN/);

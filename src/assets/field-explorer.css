@@ -233,7 +233,6 @@
 .catalog-status>div {display:flex;align-items:baseline;gap:.9rem;flex-wrap:wrap}
 .catalog-column-label,.catalog-status p {font-size:.87rem;color:var(--muted)}
 .catalog-directory .catalog-title {align-items:center;padding:var(--entry-space) var(--register-inset);color:var(--ink);text-decoration:none}
-.catalog-title:focus-visible {outline-offset:-3px;border-radius:var(--control-radius)}
 .catalog-directory .catalog-title .catalog-copy {min-width:0;grid-area:auto;grid-column:1}
 .catalog-row:nth-child(n+2 of :not([hidden])),
 .catalog-register:not(:has(.catalog-group:target)) .catalog-group + .catalog-group .catalog-row:first-child {

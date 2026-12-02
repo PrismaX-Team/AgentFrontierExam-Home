@@ -43,13 +43,13 @@ function row(task, position, lang) {
   const level = 'L' + task.level;
   const other = lang === 'zh' ? 'en' : 'zh';
   const translation = [task.translatedSearch, axisLabel(task.domain,other), axisLabel(task.workflow,other), levelLabels(other)[task.level]].filter(Boolean).join(' ');
-  return `<li class="catalog-row" data-order="${position}" data-translation="${escape(translation)}" data-domain="${escape(task.domain)}" data-workflow="${escape(task.workflow || '')}" data-level="${task.level}">
-    <a class="catalog-title" href="${taskHref(task)}" aria-labelledby="brief-${escape(task.id)}">
+  return `<li class="catalog-row" data-order="${position}" data-task-id="${escape(task.id)}" data-translation="${escape(translation)}" data-domain="${escape(task.domain)}" data-workflow="${escape(task.workflow || '')}" data-level="${task.level}">
+    <div class="catalog-title">
       <div class="catalog-copy"><h3 id="brief-${escape(task.id)}">${keepEnding(escape(task.title), lang)}</h3><p>${keepEnding(escape(task.summary), lang)}</p></div>
       <div class="catalog-meta"><span><span class="visually-hidden">${t.field} · </span>${escape(axisLabel(task.domain,lang))}</span>
         <span><span class="visually-hidden">${task.workflow ? t.type : t.level} · </span>${keepEnding(escape(taskTypeLabel(task,lang)), lang)}</span></div>
       <span class="catalog-row-level" title="${escape(levelLabels(lang)[task.level])}"><span class="entry-level-key">${t.rowLevel} </span>${level}</span>
-    </a>
+    </div>
   </li>`;
 }
 

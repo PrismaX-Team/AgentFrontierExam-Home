@@ -255,9 +255,9 @@
       link.setAttribute('href','?' + target + '#level-' + link.dataset.tier);
     }
     if (researchLists.length) {
-      const matched = new Set(matches.map(item => item.querySelector('.catalog-title').getAttribute('href')));
+      const matched = new Set(matches.map(item => item.dataset.taskId));
       for (const block of researchLists) {
-        for (const link of block.querySelectorAll('li a')) link.parentElement.hidden = !matched.has(link.getAttribute('href'));
+        for (const item of block.querySelectorAll('li')) item.hidden = !matched.has(item.dataset.taskId);
         for (const list of block.querySelectorAll('ul')) list.parentElement.hidden = !list.querySelector('li:not([hidden])');
         block.hidden = !block.querySelector('li:not([hidden])');
       }

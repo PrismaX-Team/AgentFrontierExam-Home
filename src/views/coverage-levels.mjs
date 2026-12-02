@@ -62,7 +62,7 @@ function questionsByField(entries, lang) {
   const groups = Map.groupBy(entries, task => task.domain);
   const fields = [...groups].sort(([a],[b]) => axisLabel(a,lang).localeCompare(axisLabel(b,lang),lang));
   const lists = fields.map(([field,tasks]) => `<div><h4>${escape(axisLabel(field,lang))}</h4>
-    <ul role="list">${tasks.map(task => `<li><a href="${taskHref(task)}">${escape(task.title)}</a></li>`).join('')}</ul></div>`).join('');
+    <ul role="list">${tasks.map(task => `<li data-task-id="${escape(task.id)}"><a href="${taskHref(task)}">${escape(task.title)}</a></li>`).join('')}</ul></div>`).join('');
   return `<div class="research-questions"><h3>${lang === 'zh' ? '各领域的研究问题' : 'Research questions by field'}</h3>${lists}</div>`;
 }
 

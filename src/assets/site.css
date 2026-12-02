@@ -255,7 +255,6 @@ h3 {font-size:clamp(1.65rem,2.15vw,2.15rem);letter-spacing:.006em}
 .catalog-title {display:grid;align-items:center;column-gap:clamp(1.1rem,2.5vw,2.5rem);padding-block:clamp(.95rem,1.6vw,1.4rem);color:var(--ink);text-decoration:none}
 .catalog-copy h3 {max-width:48ch;font-size:var(--entry-heading-size);letter-spacing:var(--title-spacing);line-height:var(--entry-leading);text-wrap:balance;transform:scaleY(var(--display-height));transform-origin:left center}
 .catalog-copy p {max-width:77ch;margin-top:.36rem;color:var(--muted);font-size:1rem;line-height:1.43}
-.catalog-title:is(:hover,:focus-visible) h3 {text-decoration:underline;text-underline-offset:.15em;text-decoration-thickness:1px}
 .catalog-meta {display:grid;gap:.16rem;padding-left:1rem;border-left:1px solid var(--line);font-size:.86rem;line-height:1.34;color:var(--muted)}
 .catalog-meta>span:first-child {font-weight:600;color:var(--blue)}
 .catalog-pager {display:flex;align-items:baseline;justify-content:space-between;gap:.5rem;margin-top:1rem;color:var(--muted);font-size:.92rem;font-variant-numeric:tabular-nums}
