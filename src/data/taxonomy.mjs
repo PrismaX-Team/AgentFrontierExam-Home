@@ -9,7 +9,6 @@ const labels = new Map([
   ['Information science', '信息科学'],
   ['Neuroscience', '神经科学'],
   ['Medicine', '医学'],
-  ['Mathematics', '数学'],
   ['Literature review and synthesis', '文献调研与综述'],
   ['Quantitative evidence synthesis', '跨研究定量综合'],
   ['Data preparation and visualization', '数据制备与可视化'],
@@ -65,8 +64,7 @@ export const scientificFields = [
   "Energy",
   "Chemistry",
   "Medicine",
-  "Life sciences",
-  "Mathematics"
+  "Life sciences"
 ];
 export const scientificWorkflows = [
   "Measurement and statistical analysis",

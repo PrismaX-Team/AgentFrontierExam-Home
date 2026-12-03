@@ -17,7 +17,7 @@ Results 的编辑标准是可比较的实验、任务版本、分母与运行条
 
 每个页面都有同路径的 `/zh/` 中文版。切换语言会带上查询和章节锚点。英文共建页沿用 `/contribute/`，早期比较稿 `/contribute2/` 的书签也会到达这里。
 
-目录概览、矩阵合计和逐题摘要使用同一份数据。圆盘各仓等角，色液面积与领域题量成正比。方槽等容，液位与该活动题量成正比。两图各以本组最大题量作为满量。塔的满量为题库总数，每层色液所占的容积反映该层的任务比例。当前版本 40 题均为 L1；11 个领域、15 种活动保持完整，包括题数为零的类别，L2 和 L3 显示空容器与零值。图旁列出全部类别和准确题数。三个视图可直接分享，切换语言后仍停在所选视图。常规题目以一致的文字行排列，首页任务展示和对应的详情页共用科学配图。[任务类型分布](https://prismax-team.github.io/AgentFrontierExam-Home/zh/tasks/?view=types) · [层级分布](https://prismax-team.github.io/AgentFrontierExam-Home/zh/tasks/?view=levels) · [同类目录参考](https://hub.harborframework.com/datasets)
+目录概览、矩阵合计和逐题摘要使用同一份数据。圆盘各仓等角，色液面积与领域题量成正比。方槽等容，液位与该活动题量成正比。两图各以本组最大题量作为满量。塔的满量为题库总数，每层色液所占的容积反映该层的任务比例。当前版本 40 题均为 L1；10 个领域、15 种活动保持完整，包括题数为零的类别，L2 和 L3 显示空容器与零值。图旁列出全部类别和准确题数。三个视图可直接分享，切换语言后仍停在所选视图。常规题目以一致的文字行排列，首页任务展示和对应的详情页共用科学配图。[任务类型分布](https://prismax-team.github.io/AgentFrontierExam-Home/zh/tasks/?view=types) · [层级分布](https://prismax-team.github.io/AgentFrontierExam-Home/zh/tasks/?view=levels) · [同类目录参考](https://hub.harborframework.com/datasets)
 
 ## 标志与页脚
 

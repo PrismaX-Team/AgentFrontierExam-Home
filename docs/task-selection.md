@@ -2,7 +2,7 @@
 
 ## Current collection
 
-The local edition of 2 December 2026 contains the 40 packages selected in `AFE_Taskonomy_v1/逐题分类.tsv`. The selection replaces the earlier placeholder collection. All task instructions and supplementary scientific documents are read from the selected packages; the site no longer relies on individually written detail-page summaries. [Public content snapshot](../src/data/tasks.json) · [Import and build process](task-content-pipeline.md)
+The published edition of 3 December 2026 contains the 40 packages selected in `AFE_Taskonomy_v1/逐题分类.tsv`. The selection replaces the earlier placeholder collection. All task instructions and supplementary scientific documents are read from the selected packages; the site no longer relies on individually written detail-page summaries. [Public content snapshot](../src/data/tasks.json) · [Import and build process](task-content-pipeline.md)
 
 | Source collection | Selected tasks |
 | --- | ---: |
@@ -17,7 +17,7 @@ The domain and workflow views both contain 40 entries. The Drug links resolve to
 
 ## Classification and identity
 
-The existing 11 scientific fields and 15 task types are fixed axes, not inferred from whatever happens to remain in the collection. This edition occupies 8 fields, 10 task types and 21 field–type intersections. Empty categories remain visible with zero counts. The selection's primary classification takes precedence over older tags inside individual packages. [Taxonomy registry](../src/data/taxonomy.mjs)
+The 10 scientific fields and 15 task types are explicit axes, not inferred from whatever happens to remain in the collection. Mathematics was removed from the published taxonomy on 3 December 2026. This edition occupies 8 fields, 10 task types and 22 field–type intersections. Empty categories remain visible with zero counts. The selection's primary classification takes precedence over older tags inside individual packages. As approved on 3 December 2026, packages resolved within `drug_lk_hard` are classified as Medicine for the website. This rule applies after version selection, leaving source tables and links unchanged. The 10 Drug tasks bring Medicine to 12 tasks and reduce Chemistry to 8. [Taxonomy registry](../src/data/taxonomy.mjs)
 
 Each task keeps an `archiveKey` matching the manifest and a stable website `id`. Existing bilingual catalogue titles and URLs are optional presentation metadata in `task-presentation.json`. A legacy display title is used only while its recorded source heading matches; a changed source heading automatically replaces it while the URL stays stable. Instructions, public context, acceptance criteria, resource limits and short excerpts are imported from the packages. New tasks need no entry in the presentation file: the importer derives their URL, title and excerpt.
 

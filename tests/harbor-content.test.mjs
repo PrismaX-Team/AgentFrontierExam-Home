@@ -76,6 +76,27 @@ test('the selected manifest and scored classification views control membership a
  await assert.rejects(readCollection(root),/different versions/);
 });
 
+test('Drug tasks import as Medicine without changing their selected version or unrelated classifications',async t=>{
+ const root=await fixture(t),destination=path.join(root,'snapshot.json');
+ const selected='scored_versions/drug_lk_hard/p1-progress-v1/tasks/one';
+ await packageFiles(root,'original/one','# Original task\n\nAn older objective.\n');
+ await packageFiles(root,selected,'# Selected Drug task\n\nThe current objective.\n');
+ await packageFiles(root,'original/two');
+ const manifest=inventory(['one','two']);
+ await file(root,'逐题分类.tsv',manifest);
+ for(const view of ['by_domain/化学','by_scientific_workflow/性质与结局预测']) {
+  await mkdir(path.join(root,view),{recursive:true});
+  await symlink('../../'+selected,path.join(root,view,'one'));
+ }
+ const result=await importTasks(root,{destination});
+ assert.equal(result.tasks.find(task=>task.archiveKey==='one').domain,'Medicine');
+ assert.match(result.tasks.find(task=>task.archiveKey==='one').documents[0].content,/current objective/);
+ assert.equal(result.packages.find(task=>task.key==='one').path,selected);
+ assert.equal(result.tasks.find(task=>task.archiveKey==='two').domain,'Chemistry');
+ assert.equal(await readFile(path.join(root,'逐题分类.tsv'),'utf8'),manifest);
+ assert.equal((await importTasks(root,{destination})).changed,false);
+});
+
 test('public task instructions, contracts and all subquestions survive; implementation and answers do not',async t=>{
  const root=await fixture(t);
  await packageFiles(root,'.');

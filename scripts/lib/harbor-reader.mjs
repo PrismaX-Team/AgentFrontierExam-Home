@@ -193,7 +193,10 @@ export async function readCollection(source, {presentation = {}, defaultLevel = 
   const tasks = [], packages = [], ids = new Set();
   for (const row of rows) {
     const {directory,relativePath} = await resolvePackage(root,row);
-    const task = await readHarborPackage(directory,row,presentation[row['题包']],defaultLevel);
+    // The published Drug collection belongs to Medicine. Resolve its selected
+    // package version before applying this website classification.
+    const publishedRow = relativePath.split('/').includes('drug_lk_hard') ? {...row,'主领域':'Medicine'} : row;
+    const task = await readHarborPackage(directory,publishedRow,presentation[row['题包']],defaultLevel);
     if (ids.has(task.id)) throw new Error(`Duplicate task URL: ${task.id}`);
     ids.add(task.id);tasks.push(task);
     packages.push({key:task.archiveKey,path:relativePath,documents:task.documents.map(doc=>doc.path)});
