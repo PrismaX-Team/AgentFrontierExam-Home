@@ -1,3 +1,4 @@
+import {researchNote} from './research-note.mjs';
 import {readFile} from 'node:fs/promises';
 import {blogHref, blogPosts} from '../data/blog.mjs';
 import {escape} from './layout.mjs';
@@ -14,7 +15,7 @@ function indexPage(lang) {
       <a href="${blogHref(post)}">
         <div class="blog-entry-heading">
           <h2>${escape(post[lang].title)}</h2>
-          <time datetime="${escape(post.published)}">${dateFormat.format(new Date(post.published))}</time>
+          ${post.preview?`<span class="draft">${lang==='zh'?'研究预览':'Research preview'}</span>`:`<time datetime="${escape(post.updated??post.published)}">${post.updated?(lang==='zh'?'更新于 ':'Updated '):''}${dateFormat.format(new Date(post.updated??post.published))}</time>`}
         </div>
         <p>${escape(post[lang].description)}</p>
       </a></li>`).join('')}</ul>
@@ -22,7 +23,7 @@ function indexPage(lang) {
 }
 
 async function articlePage(post, lang) {
-  const body = await readFile(new URL(`../data/blog/${post.slug}/${lang}.html`, import.meta.url), 'utf8');
+  const body = post.slug==='two-rounds'?researchNote(lang):await readFile(new URL(`../data/blog/${post.slug}/${lang}.html`, import.meta.url), 'utf8');
   const zh = lang === 'zh';
   const contents = zh ? '文章目录' : 'On this page';
   const chapters = [...body.matchAll(/<h2 id="([a-z0-9-]+)">([^<]+)<\/h2>/g)];

@@ -39,15 +39,15 @@ export function packageFiles(lang) {
         },
         {
           label: t('Scientific metadata', '科学任务元数据'),
-          code: '[metadata.afe]\nprotocol_version = "1.0"\nlevel = "L1"\ndomains = ["地球"]\nsupports_over_target = false\n\n[metadata.afe.score_mapping]\nurl = "tests/score.py"\ndescription = "50 points for each region improved."',
+          code: '[metadata.afe]\nprotocol_version = "1.1"\nlevel = "L1"\ndomains = ["地球"]\nsupports_over_target = false\n\n[metadata.afe.metric]\nkey = "raw.regions_improved"\nunit = "region"\ndirection = "maximize"\ndescription = "Regions beating the reference RMSE."\n\n[metadata.afe.milestones.zero]\nvalue = 0\ndescription = "No region improved."\n\n[metadata.afe.milestones.human]\nvalue = 1\ndescription = "Illustration only. Supply a documented human reference."\n\n[metadata.afe.milestones.full]\ndefined = true\nvalue = 2\ndescription = "Lower error in both regions."\n\n[metadata.afe.score_mapping]\nurl = "tests/score.py"\ndescription = "50 points for each region improved."',
           heading: t('Connect the level and score to the objective', '让层级与评分直接对应科学目标'),
-          note: t('This bounded forecasting exercise is an L1 workflow in Earth science. Use the domain names specified by the template. Point the score mapping at the implementation of the scientific criteria.', '这个目标明确的预报任务属于地球科学领域的 L1 科研流程题。领域名称以模板为准，评分映射应指向实现验收标准的代码。')
+          note: t('This bounded forecasting exercise is an L1 workflow in Earth science. The human milestone is illustrative. Replace it with documented evidence. Point the score mapping at the implementation of the scientific criteria.', '这个目标明确的预报任务属于地球科学领域的 L1 科研流程题。示例的人类参照为假设值，供题时请提供真实依据。评分映射应指向实现验收标准的代码。')
         },
         {
           label: t('Runtime settings', '运行设置'),
-          code: '[agent]\ntimeout_sec = 3600\n\n[environment]\nworkdir = "/work"\ncpus = 2\nmemory_mb = 4096\nnetwork_mode = "no-network"\n\n[verifier]\nenvironment_mode = "separate"\ntimeout_sec = 300',
+          code: '[agent]\ntimeout_sec = 3600\n\n[environment]\nworkdir = "/work"\ncpus = 2\nmemory_mb = 4096\nnetwork_mode = "public"\n\n[verifier]\nenvironment_mode = "separate"\ntimeout_sec = 300\n\n[verifier.environment]\nnetwork_mode = "no-network"',
           heading: t('Budget the agent and verifier independently', '分别估算求解与评分资源'),
-          note: t('These are excerpts from the configuration. Fill in storage, build limits and verifier resources in the template. Document the software, computing time, data access and any query or observation budget the scientific work requires.', '这里仅节选部分配置。请在模板中补充存储、构建限制和验证程序所需资源，并说明所需软件、计算时间、数据访问方式以及查询或观测次数上限。')
+          note: t('Both formal rounds allow public research. Verification stays offline. Fill in storage, build limits and verifier resources in the template. Document the software, computing time, data access and any query or observation budget the scientific work requires.', '两轮正式研究均可联网，独立评分保持离线。请在模板中补充存储、构建限制和验证程序所需资源，并说明所需软件、计算时间、数据访问方式以及查询或观测次数上限。')
         }
       ]
     },

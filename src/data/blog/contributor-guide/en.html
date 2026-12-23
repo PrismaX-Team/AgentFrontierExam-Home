@@ -1,8 +1,8 @@
-<p>Agent Frontier Exam (AFE) brings researchers together to build a platform where agents can explore frontier scientific questions, test ideas and refine their work. A breakthrough task asks for a verified result beyond what existing research and methods have achieved. An L1 task asks the agent to complete a challenging scientific workflow. Define a clear research objective even when further progress will be possible after the task is complete.</p>
+<p>Start with a decision in your research. What would convince a colleague that an agent had made progress? Name the evidence, the closest comparison and the conditions that must hold. AFE accepts challenging workflows and open questions.</p>
 
-<aside class="blog-note"><p><b>Join the Area Committee or contribute tasks</b></p><p>Each Area Committee (AC) member recruits at least five participants, helps define the scientific fields and workflow categories, and reviews scientific tasks at project milestones.</p><p>Participants qualify for co-authorship of the AFE paper when three of their tasks have been accepted into the benchmark.</p><p>Engineers on the AFE team at Shanghai Artificial Intelligence Laboratory will maintain and update the benchmark. The team aims to submit the work to a leading AI conference or to the journal <em>Nature</em>.</p></aside>
+<p>For credit and responsibilities, see <a href="/authorship/">authorship and participation</a>.</p>
 
-<aside class="blog-note"><p><b>AFE v1.0 timeline</b></p><ul><li>Tasks are due by <b>15 December 2026</b>.</li><li>AFE v1.0 is expected on <b>30 December 2026</b>.</li></ul></aside>
+<aside class="blog-note"><p><b>New contributions use AFE 1.1.</b> <a href="#downloads">Download the template or authoring skill</a>. Both contain a synthetic example. Replace its data and thresholds, and enable public networking for the agent in both formal rounds. The independent verifier stays offline.</p></aside>
 
 <p>Submit through the <a href="https://discovery-home.intern-ai.org.cn/home/event/rex/index.html">Duanyan ReX scientific collaboration program</a>. Choose <b>提交科学问题</b> (Submit a scientific question). For <b>合作来源</b> (Collaboration source), choose <b>学术合作</b> (Academic collaboration). The task template and self-check tools are attached at the end of this guide.</p>
 
@@ -26,7 +26,7 @@
 
 <h2 id="levels">2. Choosing an AFE level</h2>
 
-<p>The level describes the scientific objective. Package quality is assessed separately. The current call focuses on L1 tasks.</p>
+<p>The level describes the scientific objective of the proposed task. Reviewers assess package quality separately.</p>
 
 <div class="blog-table" tabindex="0"><table><thead><tr><th scope="col"><p>Level</p></th><th scope="col"><p>Scientific objective</p></th></tr></thead><tbody><tr><td><p><b>L1</b></p></td><td><p>Complete a challenging scientific workflow. Define the research question, scope, conditions and acceptance criteria in advance. The objective is achievable without a scientific breakthrough.</p></td></tr><tr><td><p><b>L2</b></p></td><td><p>Achieve a scientific breakthrough. Success would make a contribution that existing research and methods have yet to deliver.</p></td></tr><tr><td><p><b>L3</b></p></td><td><p>Major breakthrough. The task contributor defines the research question or direction for the agent to investigate. Compared with L2, this level requires greater scientific significance and problem complexity, while also considering the scale of resources and verification needs, such as wet-lab experiments or large-scale simulations.</p></td></tr></tbody></table></div>
 
@@ -34,7 +34,7 @@
 
 <h2 id="package">3. Downloading the template and preparing a task package</h2>
 
-<p>Download <b>AFE_task_package_template_v1.0.1.zip</b> from the attachments. It uses the ReX Harbor directory structure with AFE 1.0 metadata and scoring outputs. It targets Harbor 0.25.0 on Linux with a separate verifier environment. For a standard submission, follow this guide and edit the template. For help from an agent, download <b>afe-task-2.0.0.zip</b>. It includes the guide, the full template and the self-check tools in one archive.</p>
+<p>Start from <b>AFE_task_package_template_v1.1.0-web.zip</b>. It uses the ReX Harbor layout and a separate Linux verifier. If you prefer to work with an agent, <b>afe-task-2.1.0-web.zip</b> also contains the template, a detailed guide in Chinese and static checks. You only need one archive.</p>
 
 <pre><code>task_package/
 ├── task.toml                  Runner configuration and AFE metadata
@@ -69,7 +69,7 @@
 
 <h3>4.2 How task.toml configures the run and the handoff</h3>
 
-<p>This is a minimal example. Choose resources appropriate to your task. The template maintains the AFE protocol version. When you revise your task, update <code>task.version</code>.</p>
+<p>These values illustrate a synthetic prediction task. AFE 1.1 requires the metric, the zero, human and full milestones, and the scoring rule. Cite the conditions and origin of the human reference. It can be a published measurement, a report or an identified expert estimate. A runnable reference implementation is optional.</p>
 
 <pre><code>schema_version = "1.4"
 artifacts = ["/work/output"]
@@ -81,14 +81,33 @@ description = "Describe the research objective in one sentence."
 authors = [{ name = "Author or team" }]
 
 [metadata.afe]
-protocol_version = "1.0"
+protocol_version = "1.1"
 level = "L1"
 domains = ["材料"]
 supports_over_target = true
 
+[metadata.afe.metric]
+key = "raw.prediction_error"
+direction = "minimize"
+unit = "point"
+description = "Mean absolute error on fixed synthetic records."
+
+[metadata.afe.milestones.zero]
+value = 20
+description = "Illustrative error limit for the synthetic exercise."
+
+[metadata.afe.milestones.human]
+value = 6
+description = "Synthetic example only. Replace with a documented reference."
+
+[metadata.afe.milestones.full]
+defined = true
+value = 6
+description = "Synthetic error target, conditional on a complete output."
+
 [metadata.afe.score_mapping]
 url = "tests/score.py"
-description = "Describe how the task results map to the AFE score. Parameters are defined in the scoring code."
+description = "Clamp 100 * (20 - error) / 14 to [0,100]."
 
 [agent]
 timeout_sec = 3600
@@ -100,7 +119,7 @@ memory_mb = 4096
 storage_mb = 10240
 gpus = 0
 build_timeout_sec = 600
-network_mode = "no-network"
+network_mode = "public"
 
 [verifier]
 environment_mode = "separate"
@@ -121,13 +140,13 @@ network_mode = "no-network"</code></pre>
 
 <p>The files in <code>environment/</code> are build inputs. Use the Dockerfile to put the agent’s data and tools in the running container. For example, <code>COPY input/ /work/input/</code> installs the inputs at <code>/work/input/</code>. The contents of <code>tests/</code> go into the separate verifier environment. By default the solving agent has no access to reference materials.</p>
 
-<p>If networking is necessary, set <code>network_mode</code> to <code>public</code>, or use <code>allowlist</code> and put the required hosts in <code>allowed_hosts</code>. Use <code>docker_image</code> to select an existing image. Confirm that the runner supports your configuration. For an external service, document how credentials are supplied and keep secrets out of the package. If the data cannot be packaged, explain how to obtain access and under what conditions.</p>
+<p>For new formal tasks, set <code>environment.network_mode</code> to <code>public</code> in both rounds. Agents can consult public papers, code and other sources. Round one is independent. Round two adds the first round’s methods and available human references. Keep scoring offline in <code>verifier.environment</code>. The template’s local exercise runs offline. Tell reviewers which resources must be accessible, and omit all credentials.</p>
 
 <p>AFE <code>url</code> fields accept HTTPS addresses and paths relative to the task root. Deliver the material to the environment that needs it, and pin its version for formal evaluation.</p>
 
 <h2 id="evaluation">5. Implementing the verifier and reporting scores</h2>
 
-<aside class="blog-note"><p><b>Report the task’s scientific measurements and its AFE score.</b> Each task defines its own raw metrics. The task author implements a mapping to a common score from 0 to 100. The mapping must include both 0 for complete failure and 100 for completion. The scale can be discrete. For example, a task may use just 0, 50 and 100.</p></aside>
+<aside class="blog-note"><p>Explain what your measurement tells us. For a defined target, report 0 to 100 points and preserve the measurement used by the metric. Authors implement the conversion. AFE 1.1 also lets an L2 task report only the original measurement when no finite target is set.</p></aside>
 
 <p>Harbor calls <code>tests/test.sh</code>. That script can run any program, simulation or evaluation tool appropriate to the question. You can organize the verifier implementation across files as needed. Write the following outputs in the verifier container.</p>
 
@@ -143,9 +162,9 @@ network_mode = "no-network"</code></pre>
   "target_exceeded": false
 }</code></pre>
 
-<p>Always supply <code>status</code> and <code>score</code>. The fields <code>raw</code>, <code>target_exceeded</code> and <code>notes</code> are optional where the status permits them. Omit them when unused. If present, <code>raw</code> is an object whose metrics and nesting are specific to the research question. Some tasks have no numeric raw measurements. Use <code>notes</code> for a short comment if needed.</p>
+<p>Include <code>status</code> and <code>score</code>. If your metric refers to <code>raw</code>, include its measured value in the evaluated result. Include <code>target_exceeded</code> and <code>notes</code> only when applicable.</p>
 
-<p><b>The score must be a finite number from 0 to 100 for an evaluated result. A score of 100 means that every necessary scientific condition and the stated target have been met.</b> For an optimization problem with room for further improvement, a domain expert sets and justifies the full-score target. For a breakthrough problem, full credit requires achieving the breakthrough as defined. The author implements the mapping. Rounding an unmet target up to 100 would misreport the outcome. Binary tasks may use only 0 and 100.</p>
+<p>With a defined target, 100 requires every necessary scientific condition. For L2 without a defined full score, declare <code>milestones.full.defined = false</code>, omit the full value and report <code>score = null</code> with the measured result. Keep zero and human references. The table below shows the default points mode.</p>
 
 <p>If progress beyond the target is meaningful, declare <code>supports_over_target</code>. A result can set <code>target_exceeded=true</code> only when the task supports this distinction, the target was actually exceeded, and <code>score=100</code>. The numeric score remains capped at 100. An interface can display “100+”. If the field is absent, the verifier has made no claim about exceeding the target. An explicit <code>false</code> reports that the target was not exceeded.</p>
 
@@ -165,7 +184,7 @@ network_mode = "no-network"</code></pre>
 
 <h3>How Harbor reward relates to the AFE score</h3>
 
-<p>The main leaderboard measures the fraction of runs that reach the target. For <code>evaluated</code> with <code>score=100</code>, write <code>{"reward":1}</code>. For other evaluated scores and <code>invalid_submission</code>, write <code>{"reward":0}</code>. The full scientific score stays in <code>afe_result.json</code>.</p>
+<p>For tasks with a defined 100-point goal, <code>{"reward":1}</code> records an evaluated score of 100. Other evaluated scores and invalid submissions get <code>{"reward":0}</code>. Preserve the full score in <code>afe_result.json</code>. The <a href="/leaderboard/">two-round comparison</a> uses the numerical scores. A raw-only result has no pass bit.</p>
 
 <p><code>pending_review</code>, <code>evaluation_error</code> and extension statuses awaiting integration have no final reward. Leave <code>reward.json</code> absent in these cases. Harbor records that a reward is missing. The platform reads the AFE result to determine the reason. The template’s <code>平台接入/</code> (platform integration) directory contains a collector that handles these cases for you.</p>
 
@@ -173,15 +192,15 @@ network_mode = "no-network"</code></pre>
 
 <pre><code>from afe_contract import write_result
 write_result(
-    {"status": "evaluated", "score": 75, "raw": {"mae": 9.5}},
+    {"status": "evaluated", "score": 75, "raw": {"prediction_error": 9.5}},
     supports_over_target=True
 )</code></pre>
 
-<p>The verifier must test the scientific conditions that matter. Formatting and report quality cannot compensate for a scientific claim that the evidence fails to establish. Reference scores are optional. Supply the controls and materials needed to test the claim, and use the verifier implementation, logs and task outputs to support your judgment.</p>
+<p>The verifier must test the scientific conditions that matter. Formatting and report quality cannot compensate for a scientific claim that the evidence fails to establish. Additional comparison methods are optional. Supply the controls and materials needed to test the claim, and use the verifier implementation, logs and task outputs to support your judgment.</p>
 
 <h2 id="reference-methods">6. Documenting optional reference methods</h2>
 
-<p>Reference methods, code and scores are optional. You can submit a question even if no known method reaches the target. When you supply a formal reference, choose the best available method for the problem and conditions at hand. Describe its principles and where it applies.</p>
+<p>In addition to the required human milestone, authors may supply reference methods, code and scores. You can submit a question even if no known method reaches the target. When you supply a formal reference, choose the best available method for the problem and conditions at hand. Describe its principles and where it applies.</p>
 
 <p>Give each method its own directory and record it in <code>info.json</code>. The example below belongs in <code>solution/method_a/info.json</code>.</p>
 
@@ -245,7 +264,7 @@ timeout_sec = 30</code></pre>
 
 <h2 id="self-review">8. Building and reviewing a task with an agent</h2>
 
-<p>Download and extract <b>afe-task-2.0.0.zip</b>. Keep the entire <code>afe-task/</code> directory together. It includes the guide, task template, build workflow and review tools. You can start with the research materials you already have, even if you are new to AFE or Harbor.</p>
+<p>Download and extract <b>afe-task-2.1.0-web.zip</b>. Keep the entire <code>afe-task/</code> directory together. It includes the guide, task template, build workflow and review tools. You can start with the research materials you already have, even if you are new to AFE or Harbor.</p>
 
 <p><b>Prompt for building or revising a task package</b></p>
 
@@ -286,10 +305,10 @@ python3 自查工具/afe_contract.py result /path/to/afe_result.json --supports-
 
 <p class="blog-download"><a href="/assets/downloads/research-worksheet.en.md" download="Research_objective_and_evaluation_worksheet.md">Research_objective_and_evaluation_worksheet.md</a></p>
 
-<p><b>AFE_task_package_template_v1.0.1.zip.</b> The contributor guide, a minimal task, optional examples, interface checkers and a platform result collector. Paths in this guide match the names in the archive.</p>
+<p><b>AFE_task_package_template_v1.1.0-web.zip.</b> The contributor guide, a minimal task, optional examples, interface checkers and a platform result collector. Paths in this guide match the names in the archive.</p>
 
-<p class="blog-download"><a href="/assets/downloads/AFE_task_package_template_v1.0.1.zip" download="AFE_task_package_template_v1.0.1.zip">AFE_task_package_template_v1.0.1.zip</a></p>
+<p class="blog-download"><a href="/assets/downloads/AFE_task_package_template_v1.1.0-web.zip" download="AFE_task_package_template_v1.1.0-web.zip">AFE_task_package_template_v1.1.0-web.zip</a></p>
 
-<p><b>afe-task-2.0.0.zip.</b> The combined build and review skill for an agent. It includes the same guide, full task template and self-check tools.</p>
+<p><b>afe-task-2.1.0-web.zip.</b> The combined build and review skill for an agent. It includes the same guide, full task template and self-check tools.</p>
 
-<p class="blog-download"><a href="/assets/downloads/afe-task-2.0.0.zip" download="afe-task-2.0.0.zip">afe-task-2.0.0.zip</a></p>
+<p class="blog-download"><a href="/assets/downloads/afe-task-2.1.0-web.zip" download="afe-task-2.1.0-web.zip">afe-task-2.1.0-web.zip</a></p>

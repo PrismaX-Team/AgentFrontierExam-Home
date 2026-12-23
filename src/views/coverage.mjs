@@ -1,7 +1,7 @@
 import {escape} from './layout.mjs';
 import {axisLabel} from '../data/taxonomy.mjs';
 import {collectionCounts, intersectionHref} from './field-explorer.mjs';
-import {levelNavigation, researchPanels} from './coverage-levels.mjs';
+
 
 const copy = {
   en: {title:'Scientific Taskonomy', map:'Number of tasks by field and task type', showMap:'Coverage map', index:'Field index', field:'Scientific field', type:'Task type', types:'Task types', tasks:'Tasks', back:'All fields', none:'No tasks in this field match the current filters.'},
@@ -10,8 +10,8 @@ const copy = {
 
 const slug = value => value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
-export function groupId(field, activity, level = 1) {
-  return level === 1 ? `tasks-${slug(field)}--${slug(activity)}` : `tasks-l${level}-${slug(field)}`;
+export function groupId(field, activity) {
+  return `tasks-${slug(field)}--${slug(activity)}`;
 }
 
 export function taskCount(count, lang) {
@@ -25,7 +25,7 @@ function ranked(counts, lang) {
 
 function pairLink(field, pair, lang) {
   const axis = axisLabel(field.key,lang) + ' · ' + axisLabel(pair.type.key,lang);
-  return `href="${escape(intersectionHref(field.key,pair.type.key,pair.id,1))}" data-domain="${escape(field.key)}" data-workflow="${escape(pair.type.key)}" data-axis-label="${escape(axis)}" aria-label="${escape(axis + ' · ' + taskCount(pair.count,lang))}"`;
+  return `href="${escape(intersectionHref(field.key,pair.type.key,pair.id))}" data-domain="${escape(field.key)}" data-workflow="${escape(pair.type.key)}" data-axis-label="${escape(axis)}" aria-label="${escape(axis + ' · ' + taskCount(pair.count,lang))}"`;
 }
 
 function viewLink(view, lang) {
@@ -40,7 +40,7 @@ function coverageMap(fields, types, peak, lang) {
   const zero = `<span class="visually-hidden">${taskCount(0,lang)}</span>`;
   const largest = fields[0]?.total || 1;
   const headers = fields.map(field => `<th scope="col" data-axis-domain="${escape(field.key)}" style="--field-share:${field.total / largest}"><a class="coverage-field-link" href="#${field.id}">
-    <span class="matrix-field-name">${field.name}</span><span class="field-quantity"><span data-domain-total="${escape(field.key)}">${field.total}</span><span class="visually-hidden"> ${t.tasks}</span><i class="coverage-chevron" aria-hidden="true"></i></span></a></th>`).join('');
+    <span class="matrix-field-name">${field.name==='Pharmaceutical sciences'?'<span aria-hidden="true" title="Pharmaceutical sciences">Pharma</span><span class="visually-hidden">Pharmaceutical sciences</span>':field.name}</span><span class="field-quantity"><span data-domain-total="${escape(field.key)}">${field.total}</span><span class="visually-hidden"> ${t.tasks}</span><i class="coverage-chevron" aria-hidden="true"></i></span></a></th>`).join('');
   const rows = types.map((type,index) => {
     const cells = fields.map(field => {
       const pair = field.pairs[index];
@@ -84,8 +84,7 @@ function fieldDetail(field, lang) {
 
 export function taskCoverage(tasks, groups, lang) {
   const t = copy[lang];
-  const byLevel = Map.groupBy(tasks, task => task.level);
-  const counts = collectionCounts(byLevel.get(1) ?? []);
+  const counts = collectionCounts(tasks);
   const types = ranked(counts.types,lang);
   const fields = ranked(counts.fields,lang).map(field => ({
     ...field, id:'field-' + slug(field.key),
@@ -99,14 +98,15 @@ export function taskCoverage(tasks, groups, lang) {
   return `<section class="matrix-section" id="activity-matrix" aria-labelledby="matrix-heading">
     <div class="matrix-heading"><h2 id="matrix-heading">${t.title}</h2></div>
     <details class="catalog-matrix" open><summary aria-labelledby="matrix-heading" aria-controls="matrix-grid"></summary>
-      <div class="task-atlas" id="matrix-grid">${levelNavigation(byLevel,lang)}
-        <div class="coverage-body" id="level-1" data-peak="${peak}" data-field-peak="${fields[0]?.total || 1}">
+      <div class="task-atlas" id="matrix-grid">
+        <div class="coverage-body" data-peak="${peak}" data-field-peak="${fields[0]?.total || 1}">
           <div class="coverage-overview"${fields.length ? '' : ' hidden'}>
             ${coverageMap(fields,types,peak,lang)}${fieldIndex(fields,peak,lang)}
           </div>${fields.map(field => fieldDetail(field,lang)).join('\n')}
-          ${fields.length ? '' : `<p class="coverage-empty">${lang === 'zh' ? '本版共 0 道 L1 任务。' : '0 published L1 tasks.'}</p>`}
-        </div>${researchPanels(byLevel,lang)}
+          ${fields.length ? '' : `<p class="coverage-empty">${lang === 'zh' ? '本版共 0 道任务。' : '0 tasks.'}</p>`}
+        </div>
       </div>
+      <p class="coverage-source">${lang==='zh'?'任务类型用于浏览。原题未标注的类型按题目内容整理。':'Task types help readers browse. Where a type was missing, the editors assigned one from the task description.'}</p>
     </details>
   </section>`;
 }

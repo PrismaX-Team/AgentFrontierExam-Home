@@ -1,8 +1,8 @@
-<p>AFE（Agent Frontier Exam）希望与领域研究者共建一个科学发现共创平台，让智能体围绕前沿科研问题反复探索、验证和改进。对于科学突破题，模型一旦达成目标并经验证，就能形成此前已有研究与方法尚未实现的科学突破贡献。L1 则要求完成有挑战的科学流程，不涉及科学突破。即使任务还有持续推进的空间，也要设定清楚研究目标。</p>
+<p>从研究里的一次判断出发。智能体交出什么结果，你才会相信它推进了工作？把所需证据、最接近的对照和必须满足的条件写清楚。可以提交有挑战的科研流程，也可以提出尚未解决的问题。</p>
 
-<aside class="blog-note"><p><b>参与共建</b></p><p>每位领域委员（AC）招募至少五位参与者，参与科学领域和科研流程的分类与定义，并在项目各阶段评审科研任务。参与者有三道题成功入库，即可成为 AFE 论文的共同作者。</p><p>上海人工智能实验室 AFE 团队的工程师将持续维护和更新基准。团队计划将成果投稿至人工智能领域顶级会议或《自然》主刊。</p></aside>
+<p>研究者和领域委员的分工与署名方式见<a href="/authorship/">参与与署名</a>。</p>
 
-<aside class="blog-note"><p><b>AFE v1.0 时间安排</b></p><ul><li>征题截止：2026 年 12 月 15 日</li><li>预计发布：2026 年 12 月 30 日</li></ul></aside>
+<aside class="blog-note"><p><b>新题采用 AFE 1.1 协议。</b><a href="#downloads">下载模板或制题技能</a>。两份附件中都有合成示例。请替换示例数据和阈值，为两轮正式作答开启联网，独立评分环境保持离线。</p></aside>
 
 <p><b>统一提交入口：</b><a href="https://discovery-home.intern-ai.org.cn/home/event/rex/index.html"><b>书生·端砚 ReX 科学共研计划</b></a>，点击“提交科学问题”。文末提供 AFE 任务包模板和自查工具。<b>合作来源</b>请选择 <b><u>学术合作</u></b>。</p>
 
@@ -26,7 +26,7 @@
 
 <h2 id="levels">2. AFE 的 Level 分级</h2>
 
-<p>Level 描述题目要达到的科研目标，不是任务包质量分数。本轮主要征集 L1 层级的题目。</p>
+<p>供题层级描述预期达到的科研目标。审核时另行评价任务包质量。</p>
 
 <div class="blog-table" tabindex="0"><table><thead><tr><th scope="col"><p>等级</p></th><th scope="col"><p>科研定位</p></th></tr></thead><tbody><tr><td><p><b>L1</b></p></td><td><p>有挑战的科学流程。事先明确研究问题、目标范围、条件与验收标准，任务目标不涉及科学突破。</p></td></tr><tr><td><p><b>L2</b></p></td><td><p>科学突破。达成目标应形成此前已有研究与方法尚未实现的科学贡献。</p></td></tr><tr><td><p><b>L3</b></p></td><td><p>重大突破。由出题人明确研究问题或方向，模型围绕该目标开展研究。相较 L2，要求更高的领域重要性与问题复杂性，并综合考虑资源规模和验证需求，如湿实验或大型模拟。</p></td></tr></tbody></table></div>
 
@@ -34,7 +34,7 @@
 
 <h2 id="package">3. 下载模板，准备一个任务包</h2>
 
-<p>使用文末 <b>AFE_task_package_template_v1.0.1.zip</b>。它延续 ReX 的 Harbor 目录结构，加入 AFE 1.0 的元信息和评分输出约定，按 Harbor 0.25.0、Linux 独立评分环境编写。常规供题阅读本指南并修改模板即可。希望由 agent 协助构建时，推荐下载文末 afe-task-2.0.0.zip；它已包含同版指南、完整模板和自查工具，无需重复下载模板。</p>
+<p>从文末下载 <b>AFE_task_package_template_v1.1.0-web.zip</b>，采用端砚 ReX 的 Harbor 目录和独立的 Linux 评分环境。希望由智能体协助时，下载 <b>afe-task-2.1.0-web.zip</b> 即可，内含模板、详细指南和静态检查工具。</p>
 
 <pre><code>task_package/
 ├── task.toml                  运行配置与 AFE 元信息
@@ -70,7 +70,7 @@
 
 <h3>4.2 task.toml：告诉运行器怎样准备环境和交接结果</h3>
 
-<p>下面是最小示例；资源数值按题目调整。模板里的 AFE 协议版本由模板维护，作者修改题目时更新 task.version。</p>
+<p>下面用合成预测题说明接口。AFE 1.1 要求提供科学指标、零分起点、人类参照、满分目标和计分方法。人类参照应写清条件与出处，可以来自实测、文献、报告或注明依据的专家估计。可运行的参考解仍为可选。</p>
 
 <pre><code>schema_version = "1.4"
 artifacts = ["/work/output"]
@@ -82,14 +82,33 @@ description = "一句话说明科研目标"
 authors = [{ name = "作者或团队" }]
 
 [metadata.afe]
-protocol_version = "1.0"
+protocol_version = "1.1"
 level = "L1"
 domains = ["材料"]
 supports_over_target = true
 
+[metadata.afe.metric]
+key = "raw.prediction_error"
+direction = "minimize"
+unit = "point"
+description = "Mean absolute error on fixed synthetic records."
+
+[metadata.afe.milestones.zero]
+value = 20
+description = "Illustrative error limit for the synthetic exercise."
+
+[metadata.afe.milestones.human]
+value = 6
+description = "Synthetic example only. Replace with a documented reference."
+
+[metadata.afe.milestones.full]
+defined = true
+value = 6
+description = "Synthetic error target, conditional on a complete output."
+
 [metadata.afe.score_mapping]
 url = "tests/score.py"
-description = "描述如何由本题评价结果得到主分；具体参数由作者代码维护。"
+description = "Clamp 100 * (20 - error) / 14 to [0,100]."
 
 [agent]
 timeout_sec = 3600
@@ -101,7 +120,7 @@ memory_mb = 4096
 storage_mb = 10240
 gpus = 0
 build_timeout_sec = 600
-network_mode = "no-network"
+network_mode = "public"
 
 [verifier]
 environment_mode = "separate"
@@ -121,13 +140,13 @@ network_mode = "no-network"
 
 <p>environment/ 是构建材料，不会自动完整交给 Agent。以模板为例，Dockerfile 中 COPY input/ /work/input/ 才将输入放到 /work/input/。工具同理。tests/ 进入独立评分环境，参考资料不默认交给解题 Agent。</p>
 
-<p>需要联网时将 network_mode 改为 public，或使用 allowlist 并填写 allowed_hosts，与实际依赖一致。已有镜像可用 docker_image 指定；运行器必须支持所选配置。外部服务说明凭据配置方式即可，不上传密钥。数据无法打包时说明获取方法和访问条件。</p>
+<p>新题两轮正式作答的 <code>environment.network_mode</code> 都设为 <code>public</code>，智能体可查阅公开论文、代码及资料。首轮独立作答，第二轮另提供首轮方法和已有的人类参考。<code>verifier.environment</code> 保持离线隔离。模板的本地合成自查示例保留离线设置。写清资源获取条件，勿附密钥。</p>
 
 <p>AFE 的 url 字段允许包内相对路径或 HTTPS 地址：相对路径以任务根目录为起点。地址只负责定位，运行所需材料仍须实际交付到相应环境；正式评测使用固定版本。</p>
 
 <h2 id="evaluation">5. tests：固定入口和输出，内部实现由作者决定</h2>
 
-<aside class="blog-note"><p>AFE任务包的分数分为两部分：一部分是不做统一要求的原始指标。另一部分是要求需映射到[0,100]分的统一指标。统一指标可不连续，比如虽然是[0,100]之间的分数，但是可以只有{0,50,100}三个档位这种。唯一要求就是最后的分数在[0,100]。一定要包含0分和100分，且0分指任务彻底失败，100分指任务完成。指标的映射实现由题目构建者自行按照接口进行实现。</p></aside>
+<aside class="blog-note"><p>先解释原始指标代表的科学含义。设有满分目标时，由作者实现百分制换算，保留指标所需的原始结果。AFE 1.1 也允许暂不设有限满分线的 L2 题只报告原始科学指标。</p></aside>
 
 <p>Harbor 调用 tests/test.sh。它可以调用任意适合本题的程序、仿真或评价工具，不要求内部固定拆成几个文件。最终在评分容器中写出：</p>
 
@@ -144,9 +163,9 @@ network_mode = "no-network"
 }
 </code></pre>
 
-<p>status 和 score 必须出现。raw、target_exceeded、notes 可选；没有时省略。raw 是对象，里面的指标和嵌套结构由题目决定，不要求所有科研题都有数值原始指标。notes 是简短补充说明，不要求评分程序生成总结。</p>
+<p>必须写出 <code>status</code> 和 <code>score</code>。当指标引用 <code>raw</code> 时，正常评价结果需给出对应的原始值。<code>target_exceeded</code> 和 <code>notes</code> 按需提供。</p>
 
-<p><b>score 为有限的 0–100 数值。100 表示全部必要科学条件和预设目标均成立；</b><b>对于结果有很大的增长空间的题目如</b><b>优化题</b><b>，</b><b>满分目标由专家</b><b>设定并</b><b>论证</b><b>。对于科学突破题，满分应代表取得题目要求的科学突破</b><b>。</b><b>即使达成满分之后仍有突破空间，为此我们也设计了supports_over_target属性。</b> 映射由作者实现，不能仅靠舍入让未达标结果成为 100。二分类题可只输出 0 或 100。即使继续优化超过目标，主分仍封顶 100。</p>
+<p>有满分目标时，全部必要科学条件达成才能给 100 分。L2 暂不设满分线时声明 <code>milestones.full.defined = false</code>，省略满分值，正常评价结果返回 <code>score = null</code> 和原始指标，仍保留零分起点和人类参照。下表为默认百分制模式。</p>
 
 <p>target_exceeded=true 表示本次确实超过预设目标，要求题目声明支持，且 score=100。省略表示未报告这个判断，不等同于 false。它可用于显示“100+”。</p>
 
@@ -167,7 +186,7 @@ network_mode = "no-network"
 
 <h3>Harbor reward 与主分的关系</h3>
 
-<p>本项目用目标达成率作为主榜口径：evaluated 且 score=100 时写 {"reward":1}；其他已评价结果及 invalid_submission 写 {"reward":0}。科研主分仍完整保存在 afe_result.json。</p>
+<p>采用百分制的题目中，正常评价且得到 100 分时写 <code>{"reward":1}</code>。其他正常评价和无效交卷写 <code>{"reward":0}</code>。完整分数保存在 <code>afe_result.json</code>，<a href="/leaderboard/">两轮对照</a>采用数值成绩。只报告原始指标的结果不产生通过标记。</p>
 
 <p>pending_review、evaluation_error 和尚未接入的扩展状态没有最终 reward，不填假的零分。原生 Harbor 会记录缺少 reward 的情况；平台应读取 AFE 结果区分原因。模板附“平台接入/”收集工具处理这些结果，不要求作者另做一套平台逻辑。</p>
 
@@ -175,16 +194,16 @@ network_mode = "no-network"
 
 <pre><code>from afe_contract import write_result
 write_result(
-    {"status": "evaluated", "score": 75, "raw": {"mae": 9.5}},
+    {"status": "evaluated", "score": 75, "raw": {"prediction_error": 9.5}},
     supports_over_target=True
 )
 </code></pre>
 
-<p>评分应真正核验核心科学条件，不能用格式或报告分补足未成立的科学结论。参考成绩可选，但证明本题主张所必需的对照与材料仍需落实；评价实现、日志和任务产物共同支撑判断。</p>
+<p>评分应真正核验核心科学条件，不能用格式或报告分补足未成立的科学结论。额外参考成绩可选，但证明本题主张所必需的对照与材料仍需落实；评价实现、日志和任务产物共同支撑判断。</p>
 
 <h2 id="reference-methods">6. 可选参考方法：一个目录，一份 info.json</h2>
 
-<p>参考方法、代码和参考成绩都可选；没有达成目标的方法也可以提交题目。作为正式 reference 提供时，请选择相关问题和条件下的现有最佳方法，准确描述原理和适用条件。</p>
+<p>人类参照需给出依据。额外参考方法、代码和成绩按需提供。没有达成目标的方法也可以提交题目。作为正式 reference 提供时，请选择相关问题和条件下的现有最佳方法，准确描述原理和适用条件。</p>
 
 <p>在 solution/method_a/info.json 填写：</p>
 
@@ -253,7 +272,7 @@ timeout_sec = 30
 
 <h2 id="self-review">8. 使用 agent 构建与审核</h2>
 
-<p>下载并解压 <b>afe-task-2.0.0.zip</b>，保留完整 afe-task/ 文件夹。它包含本指南、任务模板、构建流程和审核工具；不熟悉 AFE 或 Harbor 的共建者也可以从已有科研材料开始，由 agent 引导完善。</p>
+<p>下载并解压 <b>afe-task-2.1.0-web.zip</b>，保留完整 afe-task/ 文件夹。它包含本指南、任务模板、构建流程和审核工具；不熟悉 AFE 或 Harbor 的共建者也可以从已有科研材料开始，由 agent 引导完善。</p>
 
 <p><b>构建或修改任务包：</b></p>
 
@@ -288,12 +307,12 @@ python3 自查工具/afe_contract.py result /path/to/afe_result.json --supports-
 
 <h2 id="downloads">附件</h2>
 
-<ul><li><b>AFE_task_package_template_v1.0.1.zip</b>：统一共建指南、最小任务、按需示例、接口校验工具和平台结果收集器。</li><li><b>afe-task-2.0.0.zip</b>：统一构建与审核 skill，内含同版指南、完整任务模板和自查工具；推荐交给 agent 使用。</li></ul>
+<ul><li><b>AFE_task_package_template_v1.1.0-web.zip</b>：统一共建指南、最小任务、按需示例、接口校验工具和平台结果收集器。</li><li><b>afe-task-2.1.0-web.zip</b>：统一构建与审核 skill，内含同版指南、完整任务模板和自查工具；推荐交给 agent 使用。</li></ul>
 
 <p>研究目标与评价说明.md：可选的出题填写参考；可把内容并入现有材料，无需重复填表。</p>
 
 <p class="blog-download"><a href="/assets/downloads/research-worksheet.zh.md" download="研究目标与评价说明.md">研究目标与评价说明.md</a></p>
 
-<p class="blog-download"><a href="/assets/downloads/AFE_task_package_template_v1.0.1.zip" download="AFE_task_package_template_v1.0.1.zip">AFE_task_package_template_v1.0.1.zip</a></p>
+<p class="blog-download"><a href="/assets/downloads/AFE_task_package_template_v1.1.0-web.zip" download="AFE_task_package_template_v1.1.0-web.zip">AFE_task_package_template_v1.1.0-web.zip</a></p>
 
-<p class="blog-download"><a href="/assets/downloads/afe-task-2.0.0.zip" download="afe-task-2.0.0.zip">afe-task-2.0.0.zip</a></p>
+<p class="blog-download"><a href="/assets/downloads/afe-task-2.1.0-web.zip" download="afe-task-2.1.0-web.zip">afe-task-2.1.0-web.zip</a></p>

@@ -1,4 +1,5 @@
 import path from 'node:path';
+import katex from 'katex';
 import MarkdownIt from 'markdown-it';
 import {escape} from './layout.mjs';
 
@@ -37,7 +38,15 @@ export function documentTitle(document,lang) {
 export function renderTaskMarkdown(content,{document,documents}) {
   const prefix=documentAnchor(document);
   const env={};
-  const tokens=md.parse(content,env);
+  const formulae=[];
+  // Reserve maths before Markdown escapes LaTeX delimiters. Render native MathML offline.
+  const source=content.replace(/(\$\$?)([^$\n]+?)\1/g,(all,mark,expression)=>{
+    try {
+      const html=katex.renderToString(expression,{displayMode:mark==='$$',output:'mathml',trust:false,strict:false,maxSize:30});
+      return 'AFEFORMULA'+formulae.push(html)+'END';
+    } catch {return all;}
+  });
+  const tokens=md.parse(source,env);
   const used=new Map();
   const links=new Map(documents.map(doc=>[doc.path,documentAnchor(doc)]));
   function visit(tokens) {
@@ -78,6 +87,7 @@ export function renderTaskMarkdown(content,{document,documents}) {
   }
   visit(tokens);
   return md.renderer.render(tokens,md.options,env)
+    .replace(/AFEFORMULA(\d+)END/g,(original,index)=>formulae[index-1]??original)
     .replaceAll('<table>','<div class="task-table" tabindex="0"><table>')
     .replaceAll('</table>','</table></div>');
 }
@@ -104,8 +114,6 @@ function structuredValue(value,lang) {
 export function taskDocuments(task,lang) {
   if (!task.documents?.length) return {contents:'',html:''};
   const zh=lang==='zh';
-  const contents=`<nav class="task-contents" aria-label="${zh?'题目内容':'Task contents'}"><h2>${zh?'本题内容':'On this task'}</h2><ol>${task.documents.map(document=>
-    `<li><a href="#${documentAnchor(document)}">${escape(documentTitle(document,lang))}</a></li>`).join('')}</ol></nav>`;
   const html=task.documents.map(document=>{
     const content=document.translations?.[lang] ?? document.content;
     const body=document.format==='markdown'
@@ -115,6 +123,11 @@ export function taskDocuments(task,lang) {
       <header class="task-document-heading"><div><h2 id="${documentAnchor(document)}">${escape(documentTitle(document,lang))}</h2><p>${escape(documentSourcePath(document,lang))}</p></div>
       <a class="text-link" href="${escape(documentHref(task,document,lang))}" download="${escape(path.posix.basename(documentSourcePath(document,lang)))}">${zh?'原文件':'Source file'} <span aria-hidden="true">↓</span></a></header>${body}</section>`;
   }).join('\n');
+  // Expose actual section headings for long, single-file briefs.
+  const sections=[...html.matchAll(/<h([234]) id="([^"]+)">([\s\S]*?)<\/h\1>/g)];
+  const links=sections.filter(([_,level])=>level!=='3'||sections.filter(([,n])=>n==='3').length>1)
+    .map(([,,id,title])=>`<li><a href="#${id}">${title.replace(/<[^>]*>/g,'')}</a></li>`).join('');
+  const contents=`<nav class="task-contents" aria-label="${zh?'题目内容':'Task contents'}"><h2>${zh?'本题内容':'On this task'}</h2><ol>${links}</ol></nav>`;
   return {contents,html};
 }
 

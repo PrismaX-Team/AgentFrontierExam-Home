@@ -16,7 +16,7 @@ for (const overview of document.querySelectorAll('.catalog-overview')) {
     const list = panel.querySelector('.distribution-keys');
     const keys = [...list.querySelectorAll('[data-entry]')];
     const stage = panel.querySelector('.distribution-stage');
-    const rim = stage.querySelector('.da-dish-face, .da-tray, .da-levels [data-art-index="0"]');
+    const rim = stage.querySelector('.da-dish-face, .da-tray, .da-access');
     for (const key of keys) {
       const shape = stage.querySelector('[data-art-index="' + key.dataset.entry + '"]');
       const entry = {key, shape, list, keys, count:key.querySelector('.distribution-count').textContent,

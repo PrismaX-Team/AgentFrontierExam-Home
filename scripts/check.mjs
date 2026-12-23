@@ -17,16 +17,24 @@ const referencedAssets = new Set();
 for (const route of routes) {
   const html = await readFile(path.join(output,route,'index.html'),'utf8');
   const zh = route.startsWith('/zh/');
+  for (const [,href] of html.matchAll(/\s(?:href|src)="([^"]+)"/g)) {
+    const host = new URL(href,fake+route).hostname;
+    assert.doesNotMatch(host,/(^|\.)(feishu\.cn|larksuite\.com|overleaf\.com)$/i,`Use published sources on ${route}`);
+  }
   assert.ok(html.includes(`<html lang="${zh ? 'zh-CN' : 'en'}"`), `Incorrect language on ${route}`);
   assert.equal((html.match(/<h1[ >]/g)||[]).length,1,`Missing or duplicate title on ${route}`);
-  assert.doesNotMatch(html,/\/mnt\/shared-storage|LiveSciResearchBench|original_archive|TODO|PLACEHOLDER/);
+  assert.doesNotMatch(html,/\/mnt\/(?:shared|cluster)[-_]|LiveSciResearchBench|original_archive|TODO|PLACEHOLDER/);
   const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);
   assert.equal(new Set(ids).size,ids.length,`Duplicate id on ${route}`);
   const other = zh ? route.slice(3) : '/zh' + route;
   const switcher = html.match(/data-language="(?:en|zh)" href="([^"]+)"/);
   assert.equal(new URL(switcher[1],fake+route).pathname, other, `Wrong language switch on ${route}`);
+  for (const key of ['tasks','leaderboard','replays','contribute','contributors','blogs']) {
+    const target=localizedPath('/'+key+'/',zh?'zh':'en');
+    assert.ok([...html.matchAll(/<a href="([^"]+)"/g)].some(([,href])=>new URL(href,fake+route).pathname===target),`Missing ${key} navigation on ${route}`);
+  }
   const contributorsPath = localizedPath('/contributors/',zh ? 'zh' : 'en');
-  const mainNav = html.match(/<div class="header-actions"><nav[^>]*>(.*?)<\/nav>/s)[1];
+  const mainNav = html.match(/<nav id="primary-nav"[^>]*>(.*?)<\/nav>/s)[1];
   const peopleLink = [...mainNav.matchAll(/<a href="([^"]+)"([^>]*)>/g)].find(([,href]) =>
     new URL(href,fake+route).pathname === contributorsPath);
   assert.ok(peopleLink, `Missing Contributors navigation on ${route}`);
@@ -74,7 +82,6 @@ for (const lang of ['en','zh']) {
   for (const route of ['/contribute/', '/contribute/task-package/', '/authorship/']) {
     const links = hrefs(localizedPath(route,lang));
     assert.ok(links.includes(fake + guideRoute));
-    assert.ok(links.every(url => !url.includes('aicarrier.feishu.cn')));
   }
   const homeRoute = localizedPath('/',lang);
   const home = pages.get(homeRoute).html;
@@ -110,38 +117,37 @@ for (const lang of ['en','zh']) {
       assert.doesNotMatch(card, /undefined|null/);
     });
   }
-  const config = JSON.parse(home.match(/<script type="application\/json" data-pyramid-content>([\s\S]*?)<\/script>/)[1]);
-  const pieceLevels = [1,1,1,1,1,1,1,2,2,2,2,3];
-  assert.equal(config.pieces.length,pieceLevels.length);
-  const cardImages = new Map([...home.matchAll(/<img data-task-art="([^"]+)" src="([^"]+)" alt="([^"]+)"/g)].map(hit => [hit[1],hit[2]]));
-  assert.equal(cardImages.size,new Set(config.pieces.filter(piece=>piece.task?.illustrated).map(piece=>piece.task.id)).size);
-  for (const [index,piece] of config.pieces.entries()) {
-    if (!piece.task) {
-      assert.equal(pieceLevels[index],1,'Only an empty workflow can omit its example');
-      const query=new URL(piece.browse.href,fake+homeRoute).searchParams;
-      assert.ok(scientificWorkflows.includes(query.get('workflow')));
-      assert.ok(!tasks.some(task=>task.workflow===query.get('workflow')));
-      continue;
-    }
-    const task = tasks.find(item=>item.id===piece.task.id);
-    assert.ok(task,`Missing selected task ${piece.task.id}`);
-    if(piece.task.illustrated) {
-      assert.ok(plates[task.id] && cardImages.has(task.id),`Missing pyramid artwork for ${task.id}`);
-      assert.equal(new URL(cardImages.get(task.id),fake+homeRoute).pathname,'/assets/plates/'+plates[task.id].file);
-    }
-    assert.equal(piece.task.related,task.level!==pieceLevels[index],`Incorrect level label for ${task.id}`);
-    for (const link of [piece.task.href,piece.browse.href]) {
-      const url = new URL(link,fake+homeRoute);
-      assert.ok(pages.has(url.pathname) && url.pathname.startsWith(localizedPath('/tasks/',lang)),`Broken pyramid link ${link}`);
-      if (url.searchParams.has('workflow')) assert.ok(tasks.some(t=>t.workflow===url.searchParams.get('workflow')));
-    }
+  assert.equal((home.match(/data-chapter="/g)??[]).length,3);
+  assert.equal((home.match(/class="showcase-card"/g)??[]).length,4);
+  assert.ok(!/pyramid/.test(home));
+  for(let k=0;k<3;k++)assert.ok(home.includes(`id="chapter-${k}"`));
+  for(const [key,entry] of Object.entries(plates)){
+    assert.ok(home.includes(`plates/${entry.file}`));
+    assert.ok(tasks.some(t=>t.id===key && t.access==='open'));
+  }
+  for(const kind of ['leaderboard','replays']){
+    const content=pages.get(localizedPath('/'+kind+'/',lang)).html;
+    const data=JSON.parse(content.match(/<script type="application\/json" id="study-data">([\s\S]*?)<\/script>/)[1]);
+    assert.equal(data.totalTasks,tasks.length);
+    assert.deepEqual(data.studies.map(x=>x.id),tasks.filter(t=>t.access==='open').map(t=>t.id));
+    assert.equal(Boolean(data.replays),kind==='replays');
+    assert.equal(Boolean(data.swarm),kind==='leaderboard');
+    assert.ok(content.includes('/assets/study.js'));
   }
   assert.equal([...directory.matchAll(/data-axis-domain=/g)].length,scientificFields.length);
   assert.equal([...directory.matchAll(/data-axis-workflow=/g)].length,scientificWorkflows.length);
   for (const task of tasks) {
     const text = lang === 'zh' ? task.zh : task;
     assert.ok(directory.includes(`id="brief-${task.id}"`),`Missing directory entry ${task.id}`);
-    const brief = pages.get(localizedPath(`/tasks/${task.id}/`,lang)).html;
+    const entry=pages.get(localizedPath(`/tasks/${task.id}/`,lang));
+    if(task.access==='brief'){
+      assert.equal(entry,undefined,`Private detail route for ${task.id}`);
+      assert.ok(!home.includes('/tasks/'+task.id+'/')&&!directory.includes('/tasks/'+task.id+'/'));
+      continue;
+    }
+    const brief=entry.html;
+    assert.ok(brief.includes('class="result-story"'));
+    assert.ok(brief.includes('replays/?task='+task.id));
     for (const [element, value] of [[/<h1>(.*?)<\/h1>/s, text.title], [/<p class="brief-lede">(.*?)<\/p>/s, text.summary]]) {
       const visible = brief.match(element)?.[1].replace(/<[^>]+>/g, '');
       assert.equal(visible, escape(value), `Missing brief text ${lang}/${task.id}`);
@@ -151,12 +157,17 @@ for (const lang of ['en','zh']) {
       const sourcePath=path.join(output,documentHref(task,document,lang));
       assert.equal(await readFile(sourcePath,'utf8'),document.translations?.[lang] ?? document.content,`Source document was altered: ${task.id}/${document.path}`);
     }
-    if (task.showcase) {
+    if (plates[task.id]) {
       assert.ok(home.includes(escape(text.title)),`Missing showcase ${task.id}`);
       assert.ok(plates[task.id],`Missing artwork ${task.id}`);
     }
   }
 }
+const expected=tasks.filter(t=>t.access==='open').map(t=>t.id).sort();
+const downloaded=path.join(output,'assets/downloads/tasks');
+assert.deepEqual((await readdir(downloaded)).sort(),expected);
+for(const id of expected)assert.deepEqual(await readdir(path.join(downloaded,id)),['instruction.md']);
+for(const dir of ['tasks','zh/tasks'])assert.deepEqual((await readdir(path.join(output,dir))).filter(f=>f!=='index.html').sort(),expected);
 const assets = path.join(output,'assets');
 for (const name of (await readdir(assets)).filter(n=>n.endsWith('.css'))) {
   const css = await readFile(path.join(assets,name),'utf8');
@@ -164,4 +175,4 @@ for (const name of (await readdir(assets)).filter(n=>n.endsWith('.css'))) {
     if (!ref.startsWith('data:')) assert.ok((await stat(path.resolve(assets,ref))).isFile());
   }
 }
-console.log(`Verified ${routes.length} English and Chinese pages, ${tasks.length} task pairs, pyramid destinations, local links, anchors, language switches and assets.`);
+console.log(`Verified ${routes.length} English and Chinese pages, ${tasks.length} briefs, ${expected.length} public tasks, experiments, chapter destinations, local links, anchors, language switches and assets.`);

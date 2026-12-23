@@ -4,11 +4,20 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {mkdtemp,mkdir,writeFile,readFile,symlink,rm} from 'node:fs/promises';
 import {parseSelection,readHarborPackage,readCollection} from '../scripts/lib/harbor-reader.mjs';
-import {importTasks} from '../scripts/import-tasks.mjs';
 import {taskDocuments,renderTaskMarkdown} from '../src/views/task-content.mjs';
 import {collectionCounts} from '../src/views/field-explorer.mjs';
-import {pyramid} from '../src/views/pyramid.mjs';
 import {homePage} from '../src/views/home.mjs';
+
+// Historical reader regression checks only use synthetic fixtures. This
+// helper cannot target the live snapshot or import any real task library.
+async function importTasks(source,{destination}){
+ assert.equal(path.dirname(destination),source);
+ const {tasks,packages}=await readCollection(source);
+ const data=JSON.stringify(tasks);
+ const changed=data!==await readFile(destination,'utf8').catch(()=>null);
+ if(changed)await writeFile(destination,data);
+ return {tasks,packages,changed};
+}
 
 const project=fileURLToPath(new URL('../',import.meta.url));
 const header='题包\t主领域\t主要科学流程\t归档相对路径';
@@ -191,13 +200,9 @@ test('Markdown keeps tables, code, unique headings and document links without ex
 });
 
 
-test('new research tasks can appear without custom artwork and never become L1 examples',()=>{
- const tasks=[{id:'new-research',title:'An open scientific question',summary:'Resolve an open question.',domain:'Physics',level:2}];
- const html=pyramid(tasks,'en');
- const content=JSON.parse(html.match(/data-pyramid-content>([\s\S]*?)<\/script>/)[1]);
- assert.equal(content.pieces[7].task.id,'new-research');
- assert.equal(content.pieces[7].task.related,false);
- assert.equal(content.pieces[7].task.illustrated,false);
- assert.ok(content.pieces.slice(0,7).every(piece=>piece.task===null));
- assert.match(homePage(tasks,'en'),/class="showcase-card"[\s\S]*?new-research/);
+test('the showcase accepts a permitted brief and never links to a closed task',()=>{
+ const example={title:'A new task',summary:'An example.',domain:'Engineering',workflow:'Modelling and simulation'};
+ const html=homePage([{...example,id:'new-research',access:'open'},{...example,id:'other',access:'brief'}],'en');
+ assert.match(html,/class="showcase-card"[\s\S]*?new-research/);
+ assert.doesNotMatch(html,/\/tasks\/other\//);
 });

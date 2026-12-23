@@ -1,5 +1,5 @@
 import {escape, taskHref, taskTypeLabel} from './layout.mjs';
-import {pyramid} from './pyramid.mjs';
+import {folio} from './folio.mjs';
 import {expertise} from './community.mjs';
 import {plateFor} from '../data/plates.mjs';
 
@@ -13,11 +13,13 @@ function showcaseCard(task, lang) {
 
 export function homePage(tasks, lang = 'en') {
   const zh = lang === 'zh';
-  const preferred = ['m13-surface-brightness','review-efficient-fine-tuning','western-cape-river-corridor','crystal-stability'];
+  const preferred = ['volcano-array','brain-signal-gating','mof-adsorption-energy','shared-carrying'];
+  const collection=tasks;
+  tasks=tasks.filter(t=>t.access==='open');
   const illustrated = tasks.filter(task => plateFor(task.id,lang));
   const selected = preferred.map(id=>illustrated.find(task=>task.id===id)).filter(Boolean);
   for (const task of [...illustrated,...tasks]) if(selected.length<4 && !selected.includes(task)) selected.push(task);
-  return `${pyramid(tasks, lang)}
+  return `${folio(collection,lang)}
   <section class="home-section site-frame" id="showcase" aria-labelledby="showcase-heading">
     <div class="section-heading"><h2 id="showcase-heading">${zh ? '任务展示' : 'Task showcase'}</h2>
       <a class="text-link" href="/tasks/">${zh ? '浏览全部任务' : 'Browse all tasks'}</a></div>

@@ -15,17 +15,14 @@
   const pageSize = 10;
   const section = root.querySelector('.matrix-section');
   const atlas = section.querySelector('.task-atlas');
-  const tiers = [...atlas.querySelectorAll('.atlas-level-link')];
-  const tierLinks = tiers.filter(tier => tier.matches('a[href]'));
-  const researchLists = [...atlas.querySelectorAll('.research-questions')];
   const coverage = section.querySelector('.coverage-body');
   const matrix = coverage.querySelector('.task-matrix');
   const fields = [...coverage.querySelectorAll('.coverage-detail')];
   const peak = Number(coverage.dataset.peak);
   const heading = root.querySelector('#directory-heading');
-  const filters = ['q','domain','workflow','level'];
+  const filters = ['q','domain','workflow','access'];
   const aliases = JSON.parse(root.dataset.typeAliases);
-  const levelNames = JSON.parse(root.dataset.levelNames);
+
   const breakdown = new Map([...coverage.querySelectorAll('.coverage-pair')].map(link => [link.hash.slice(1),link]));
   const strips = new Map([...coverage.querySelectorAll('[data-coverage-group]')].map(mark => [mark.dataset.coverageGroup,mark]));
   const cells = [...matrix.querySelectorAll('.matrix-cell')].map(link => ({
@@ -36,13 +33,13 @@
   const typeLabels = new Map([...form.elements.workflow.options].map(option => [option.value, option.text]));
   const normalize = value => value.normalize('NFKC').toLocaleLowerCase();
   const rows = [...root.querySelectorAll('.catalog-row')].map(element => {
-    const {domain,workflow,level} = element.dataset;
+    const {domain,workflow,access} = element.dataset;
     const text = normalize([
       element.querySelector('h3').textContent, element.querySelector('.catalog-copy p').textContent,
       element.dataset.translation, domain, workflow, fieldLabels.get(domain), typeLabels.get(workflow),
-      levelNames[level] ? 'L' + level + ' ' + levelNames[level] : '',
+      access,
     ].join(' '));
-    return {element, group:element.closest('.catalog-group').id, text, domain, workflow, level};
+    return {element, group:element.closest('.catalog-group').id, text, domain, workflow, access};
   }).sort((a,b)=>Number(a.element.dataset.order)-Number(b.element.dataset.order));
 
   // Keep native intersection links readable without scripts. Enhanced pagination
@@ -73,10 +70,6 @@
     return start < 0 ? '' : location.hash.slice(start);
   }
 
-  function levelAtAnchor(anchor) {
-    return tiers.find(tier => '#' + tier.getAttribute('aria-controls') === anchor)?.dataset.tier;
-  }
-
   function readQuery() {
     const query = params();
     const view = views.find(input => input.value === query.get('view')) ?? views[0];
@@ -87,8 +80,6 @@
       if (key === 'workflow' && !typeLabels.has(value) && Object.hasOwn(aliases,value)) value = aliases[value];
       control.value = control.options && ![...control.options].some(option => option.value === value) ? '' : value;
     }
-    const requested = levelAtAnchor(currentAnchor());
-    if (requested) form.elements.level.value = requested;
     const number = query.get('page');
     currentPage = /^\d+$/.test(number) ? Math.max(1,Number(number)) : 1;
   }
@@ -181,7 +172,7 @@
     const {domain,workflow} = form.elements;
     const address = new URLSearchParams(query);
     address.delete('page');
-    address.set('level','1');
+
     const breadth = new Map();
     for (const {link,group,detail,zero,numeral,strip} of cells) {
       const size = counts.groups.get(group) || 0;
@@ -227,14 +218,14 @@
 
   function apply() {
     const words = normalize(form.elements.q.value).trim().split(/\s+/).filter(Boolean);
-    const {domain,workflow,level} = form.elements;
+    const {domain,workflow,access} = form.elements;
     const counts = {groups:new Map(),fields:new Map(),types:new Map()};
     const matches = [];
     for (const row of rows) {
       row.element.hidden = true;
-      const inLevel = !level.value || (level.value === 'research' ? ['2','3'].includes(row.level) : row.level === level.value);
-      if (!inLevel || !words.every(word => row.text.includes(word))) continue;
-      if (row.level === '1') {
+      const inAccess = !access.value || row.access === access.value;
+      if (!inAccess || !words.every(word => row.text.includes(word))) continue;
+      {
         increment(counts.groups,row.group);
         increment(counts.fields,row.domain);
         increment(counts.types,row.workflow);
@@ -247,35 +238,14 @@
     for (const element of matches.slice(start,end)) element.hidden = false;
     const query = queryFromForm();
     if (query.toString() !== params().toString()) storeQuery(query,false);
-    for (const link of tierLinks) {
-      const target = new URLSearchParams(query);
-      target.delete('page');
-      if (level.value !== link.dataset.tier) {target.delete('domain'); target.delete('workflow');}
-      target.set('level',link.dataset.tier);
-      link.setAttribute('href','?' + target + '#level-' + link.dataset.tier);
-    }
-    if (researchLists.length) {
-      const matched = new Set(matches.map(item => item.dataset.taskId));
-      for (const block of researchLists) {
-        for (const item of block.querySelectorAll('li')) item.hidden = !matched.has(item.dataset.taskId);
-        for (const list of block.querySelectorAll('ul')) list.parentElement.hidden = !list.querySelector('li:not([hidden])');
-        block.hidden = !block.querySelector('li:not([hidden])');
-      }
-    }
     displayPager(last,query);
-    // Only L1 activities belong on the workflow map. Its two axes stay available
-    // when a particular field and activity are selected in the directory.
     updateMatrix(query,counts);
-    const tier = tiers.find(link => link.dataset.tier === level.value);
-    const uncollected = tier?.dataset.count === '0';
-    root.toggleAttribute('data-empty-tier',uncollected);
-    form.hidden = uncollected;
-    counter.textContent = uncollected ? (zh ? '本版共 0 道 L' + level.value + ' 任务' : '0 published L' + level.value + ' tasks')
-      : last <= 1 ? taskCount(n)
+    form.hidden = false;
+    counter.textContent = last <= 1 ? taskCount(n)
       : zh ? '第 ' + (start+1) + '–' + end + ' 条，共 ' + taskCount(n) : (start+1) + '–' + end + ' of ' + taskCount(n);
-    clear.hidden = !(words.length || domain.value || workflow.value || level.value);
-    clear.textContent = uncollected ? (zh ? '浏览全部任务' : 'Browse all tasks') : clearLabel;
-    empty.hidden = n > 0 || uncollected;
+    clear.hidden = !(words.length || domain.value || workflow.value || access.value);
+    clear.textContent = clearLabel;
+    empty.hidden = n > 0;
     if (!empty.hidden) {
       empty.querySelector('h2').textContent = zh ? '未找到匹配的任务' : 'No matching tasks';
       empty.querySelector('p').textContent = zh ? '可以更换搜索词或清除筛选条件。' : 'Try another search term or clear the filters to explore the collection.';
@@ -318,14 +288,6 @@
   function syncCoverageView() {
     const anchor = currentAnchor();
     const field = fields.find(panel => '#' + panel.id === anchor);
-    const explicit = levelAtAnchor(anchor);
-    const workflowView = field || anchor === '#coverage-map';
-    const selected = explicit || (!workflowView && ['2','3'].includes(form.elements.level.value) ? form.elements.level.value : '1');
-    atlas.dataset.level = selected;
-    for (const link of tiers) {
-      if (link.dataset.tier === selected) link.setAttribute('aria-current','location');
-      else link.removeAttribute('aria-current');
-    }
     for (const panel of fields) panel.toggleAttribute('data-open',panel === field);
     coverage.toggleAttribute('data-field',Boolean(field));
     coverage.toggleAttribute('data-map',anchor === '#coverage-map');
@@ -356,18 +318,6 @@
   matrix.addEventListener('focusout',event => {keyboardCell = event.relatedTarget?.closest('.matrix-cell'); refreshReading();});
 
   section.addEventListener('click',event => {
-    const tier = event.target.closest('a.atlas-level-link[href]');
-    if (tier && !modified(event)) {
-      event.preventDefault();
-      if (form.elements.level.value !== tier.dataset.tier) {
-        form.elements.domain.value = '';
-        form.elements.workflow.value = '';
-      }
-      form.elements.level.value = tier.dataset.tier;
-      writeQuery(true,tier.hash);
-      tier.focus({preventScroll:true});
-      return;
-    }
     const view = event.target.closest('.coverage-field-link,.coverage-back,.coverage-view');
     if (view && !modified(event)) {
       event.preventDefault();
@@ -386,7 +336,7 @@
     event.preventDefault();
     form.elements.domain.value = link.dataset.domain;
     form.elements.workflow.value = link.dataset.workflow;
-    form.elements.level.value = '1';
+
     writeQuery(true,link.hash);
     focusDirectory();
   });

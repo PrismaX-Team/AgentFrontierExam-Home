@@ -1,5 +1,8 @@
 const labels = new Map([
-  ['Life sciences', '生命科学'],
+  ['Biology', '生物学'],
+  ['Engineering','工程学'],
+  ['Finance','金融'],
+  ['Pharmaceutical sciences','药学'],
   ['Chemistry', '化学'],
   ['Materials science', '材料科学'],
   ['Physics', '物理学'],
@@ -27,7 +30,7 @@ const labels = new Map([
   ['Figure and analysis reproduction', '论文图表与分析复现'],
 ]);
 
-// Preserve shared filter URLs and the shorter labels on the homepage pyramid.
+// Preserve shared filter URLs and the shorter labels on compact charts.
 export const activityAliases = {
   'Literature review': 'Literature review and synthesis',
   'Evidence synthesis': 'Quantitative evidence synthesis',
@@ -59,12 +62,12 @@ export const scientificFields = [
   "Neuroscience",
   "Materials science",
   "Information science",
-  "Earth science",
+  "Engineering",
   "Physics",
-  "Energy",
+  "Finance",
   "Chemistry",
-  "Medicine",
-  "Life sciences"
+  "Pharmaceutical sciences",
+  "Biology"
 ];
 export const scientificWorkflows = [
   "Measurement and statistical analysis",

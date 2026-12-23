@@ -147,3 +147,13 @@ if (advisorViewport) {
   applyMotionPreference();
   new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; updateMotion(); }).observe(advisorViewport);
 }
+
+const navButton=document.querySelector('.nav-trigger');
+if(navButton){
+  const expanded=()=>navButton.getAttribute('aria-expanded')==='true';
+  const setOpen=open=>navButton.setAttribute('aria-expanded',String(open));
+  navButton.addEventListener('click',()=>setOpen(!expanded()));
+  document.addEventListener('click',e=>{if(!e.target.closest('.header-actions')||e.target.closest('nav a'))setOpen(false)});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&expanded()){setOpen(false);navButton.focus()}});
+  document.addEventListener('focusin',e=>{if(!e.target.closest('.header-actions'))setOpen(false)});
+}
