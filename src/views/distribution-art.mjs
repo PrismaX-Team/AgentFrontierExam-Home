@@ -11,7 +11,7 @@ function glassPaint(view, entries) {
   const colors = entries.map(({color}, i) => {
     const id = pigment(view,i);
     // The change of face is a broad roll through the corner of the square casting.
-    const corner = view === 'levels' ? .57 : .79;
+    const corner = .79;
     return `<g style="--sample:${escape(color)}">
       <linearGradient id="${id}-top" x1="0" y1=".03" x2=".85" y2="1">
         <stop class="da-lit"/><stop offset=".53" class="da-milk"/><stop offset="1" class="da-body"/>
@@ -25,7 +25,6 @@ function glassPaint(view, entries) {
     <linearGradient id="da-${view}-casting" x2=".85" y2="1"><stop class="da-cast-lit"/><stop offset=".53" class="da-cast-mid"/><stop offset="1" class="da-cast-dim"/></linearGradient>
     <linearGradient id="da-${view}-shoulder" x2=".24" y2="1"><stop class="da-soft-lit"/><stop offset=".55" class="da-soft-mid"/><stop offset="1" class="da-soft-foot"/></linearGradient>
     <radialGradient id="da-${view}-hollow" cx=".37" cy=".3" r=".76"><stop class="da-well-mid"/><stop offset=".72" class="da-well-fade"/><stop offset="1" class="da-well-edge"/></radialGradient>
-    ${view === 'levels' ? '<linearGradient id="da-levels-air" x1="0" y1=".78" x2=".7" y2=".14"><stop class="da-air-bottom"/><stop offset=".6" class="da-air-body"/><stop offset="1" class="da-air-tip"/></linearGradient>' : ''}
     <radialGradient id="da-${view}-shadow"><stop class="da-shadow"/><stop offset=".58" class="da-penumbra"/><stop offset="1" class="da-fade"/></radialGradient>
     <filter id="da-${view}-satin" color-interpolation-filters="sRGB" x="-3%" y="-4%" width="106%" height="108%">
       <feTurbulence type="fractalNoise" baseFrequency=".88" numOctaves="2" seed="19" stitchTiles="stitch"/>
@@ -163,57 +162,29 @@ function typePlate(entries) {
 }
 
 const heights=[0,.52,1.05,1.8];
-function levelPyramid(entries) {
-  const view='levels', total=entries.reduce((sum,e)=>sum+e.count,0);
-  const yaw=.64, pitch=.34, unit=89;
-  const widthAt=y=>Math.max(0,1-y/heights[3]);
-  const tiers=entries.map(({color,count},i)=>{
-    const low=heights[i], high=heights[i+1], cap=i===2;
-    function square(y, inset=0) {
-      const half=Math.max(.002,widthAt(y)-inset);
-      return section(roundedRectangle(2*half,2*half,half*.185).map(([x,z])=>[
-        178+unit*(x*Math.cos(yaw)-z*Math.sin(yaw)),
-        204+unit*(x*Math.sin(yaw)+z*Math.cos(yaw))*Math.sin(pitch)-72*y-27*i,
-      ]));
+// One sheet per task. The two stacks use the same sheet thickness.
+function stacks(entries) {
+  const view='access';
+  const peak=Math.max(1,...entries.map(e=>e.count));
+  return entries.map(({color,count},i)=>{
+    const cx=100+150*i,cy=183;
+    const plate=(y)=>section(roundedRectangle(123,140,6).map(([x,z])=>[cx+x-.215*z,cy+.12*x+.46*z-y]));
+    let sheets='';
+    const id=pigment(view,i), height=count*112/peak;
+    for(let j=0; j<count; j++){
+      const y=j*112/peak,a=plate(y),b=plate(y+103/peak);
+      sheets+=path(body(a,b),'da-tier-shell',id+'-wall')+path(loop(b.all),'da-liquid-surface',id+'-top');
     }
-    const foot=square(low,.041), shoulder=square(low+.032,.004);
-    const neck=square(high-(cap?.052:.033)), lip=square(high-(cap?.029:.005),cap?.009:.012);
-    const bore=square(high-.008,.055), id=pigment(view,i), share=total ? count/total : 0;
-    let liquid='';
-    if(count) {
-      // Homothetic rounded-square sections preserve the cubic frustum law.
-      const y0=low+.034, y1=high-.045, inset=.031;
-      const bottom=widthAt(y0)-inset, top=Math.max(0,widthAt(y1)-inset);
-      const filled=Math.cbrt(bottom**3+(top**3-bottom**3)*share);
-      liquid=contents(square(y0,inset),square(heights[3]*(1-filled-inset),inset),id,.67+.32*share);
-    }
-    const hit=body(foot,lip);
-    let shell;
-    if (cap) {
-      // The rear surface and the return around the open underside show through the two front faces.
-      const innerBase=square(low+.028,.034), innerTip=square(high-.075,.013);
-      const cavity=body(innerBase,innerTip);
-      shell=path(hit+cavity,'da-cap-shell',id+'-top') +
-        path(band(innerBase.back,innerTip.back),'da-cap-rear',id+'-wall') +
-        path(cavity,'da-cap-cavity','da-levels-air') +
-        path(rim(shoulder,innerBase),'da-cap-base',id+'-wall');
-    } else {
-      shell=path(hit,'da-tier-shell',id+'-top') + path(loop(bore.all),'da-tier-hollow','da-levels-hollow');
-    }
-    const glass=shell + liquid +
-      frostedWall(foot,shoulder,neck,lip,id,cap?.14:.33) +
-      (cap?path(loop(lip.all),'da-mouth',id+'-top'):path(rim(lip,bore),'da-mouth',id+'-top')) +
-      path(hit,cap?'da-inspect da-cap-inspect':'da-inspect',id+'-top');
-    return item(i,color,hit,glass);
+    const hit=body(plate(0),plate(height));
+    return shadow(view,cx,cy+22,82,29)+item(i,color,hit,sheets+path(hit,'da-inspect',id+'-top'));
   }).join('');
-  return shadow(view,190,207,140,36)+shadow(view,181,216,110,21)+tiers;
 }
 
 export function distributionArt(view,entries) {
   const {draw, frame} = {
     fields: {draw: fieldsDish, frame: '14 1 326 234'},
     types: {draw: typePlate, frame: '6 8 344 249'},
-    levels: {draw: levelPyramid, frame: '32 9 292 248'},
+    access: {draw: stacks, frame: '0 0 350 252'},
   }[view];
   return `<svg class="distribution-art da-${view}" viewBox="${frame}" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
     ${glassPaint(view,entries)}<g filter="url(#da-${view}-satin)">${draw(entries)}</g></svg>`;

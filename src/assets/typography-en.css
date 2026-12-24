@@ -1,0 +1,30 @@
+/* English interior pages share the home page's roman and bold italic faces.
+   Keep the navigation, tables, code and chart labels in their own fonts. */
+main :is(.section-landing,.cc-page,.task-page,.cc-expertise) {
+  --serif:var(--ascent-serif);
+  --cc-serif:var(--ascent-serif);
+  --page-title-size:clamp(2.15rem,4.65vw,4.3rem);
+  --section-heading-size:clamp(1.6rem,2.85vw,2.375rem);
+  --entry-heading-size:clamp(1.3rem,2.15vw,1.85rem);
+  --page-leading:1.05;--section-leading:1.14;--entry-leading:1.2;
+  --title-spacing:-.012em;
+  font-family:var(--serif);
+}
+main :is(.section-landing,.cc-page,.task-page,.cc-expertise) :is(h1,h2,h3) {
+  font-family:var(--serif);font-weight:700;font-style:italic;
+  transform:none;letter-spacing:-.012em;
+}
+main :is(.section-landing,.cc-page,.task-page) h1 {letter-spacing:-.021em}
+.task-page,.blog-prose {font-size:clamp(1.0625rem,1.45vw,1.125rem)}
+.task-page {line-height:1.5}
+main :is(table,.chart-tools,.distribution-panel,.catalog-controls,.coverage-body,.figure-key) {
+  font-family:var(--sans);
+}
+main :is(.mean-change dd,.coverage dd,.member-report .member-result,
+          .cc-sheet > span + span,.cc-folder-title,.cc-expert-name) {transform:none}
+main :is(.roster-name,.cc-expert-name) {
+  font:400 clamp(1.1875rem,1.72vw,1.375rem)/1.12 var(--ascent-serif);
+  letter-spacing:normal;
+}
+main :is(.roster-field,.cc-expert-field) {font:700 .875rem/1.3 var(--ascent-serif)}
+main :is(.roster-affiliations,.cc-expert-affiliation) {font:400 .9375rem/1.3 var(--ascent-serif)}

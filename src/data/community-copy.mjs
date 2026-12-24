@@ -71,7 +71,7 @@ export function guideCopy(lang) {
     files: t('Package files', '任务包文件'),
     layout: t('Archive layout', '压缩包结构'),
     before: t('Before uploading', '上传前核对'),
-    layoutIntro: t('Start with <code>AFE_task_package_template_v1.0.1.zip</code>, attached at the end of the contributor guide. It targets Harbor 0.25.0 on Linux, with an independent verifier. The folder below shows the files used in the forecasting example.', '从共建文档末尾下载 <code>AFE_task_package_template_v1.0.1.zip</code>。模板面向 Linux 上的 Harbor 0.25.0，评分在独立的验证环境中运行。以下是预报示例的文件结构。'),
+    layoutIntro: t('Start with <code>AFE_task_package_template_v1.1.0-web.zip</code>, attached at the end of the contributor guide. It targets Harbor 0.25.0 on Linux, with an independent verifier. The folder below shows the files used in the forecasting example.', '从共建文档末尾下载 <code>AFE_task_package_template_v1.1.0-web.zip</code>。模板面向 Linux 上的 Harbor 0.25.0，评分在独立的验证环境中运行。以下是预报示例的文件结构。'),
     treeLabel: t('Example ZIP contents', '示例 ZIP 的文件结构'),
     supplemental: t('Place the agent instructions, environment and verifier together under <code>task_package/</code>. An optional sibling folder, <code lang="zh-Hans">补充材料/</code>, can hold a background paper, explanatory figures or other supporting material.', '将题面、运行环境和验证程序都放在 <code>task_package/</code> 下。如有背景论文、说明图或其他参考资料，可在同级建立 <code>补充材料/</code> 目录。'),
     preflight: t('Read the instructions from the agent’s perspective. Does it receive the inputs the question promises? Can it write the requested artifact to the declared path? Does the verifier apply exactly the criteria in the instructions?', '从智能体的角度重读题面。它能否取得题目承诺的输入？能否把产物写到指定路径？验证程序执行的是否正是题面写明的标准？'),

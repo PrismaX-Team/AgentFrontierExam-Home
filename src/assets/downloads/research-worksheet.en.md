@@ -1,6 +1,6 @@
 # Research objective and evaluation worksheet
 
-Use this worksheet for an AFE L1 research challenge with a defined objective. Complete the parts that apply. You can incorporate your answers into the task instructions, scoring notes or supplementary materials. A separate worksheet is optional. Enter team and authorization information in the submission form. For an initial proposal, list any missing items. Complete the evaluation implementation and gather evidence before formal evaluation.
+Use this worksheet for AFE 1.1. Complete the parts that apply. You can incorporate your answers into the task instructions, scoring notes or supplementary materials. A separate worksheet is optional. Enter team and authorization information in the submission form. For an initial proposal, list any missing items. Complete the evaluation implementation and gather evidence before formal evaluation.
 
 ## Research objective and contribution
 
@@ -23,12 +23,12 @@ Use prose or the following table to record the evidence.
 | --- | --- | --- |
 | State the scientific claim for this task. | Point to the material or the expected output. | Give a decision rule a reviewer can apply. Terms such as “reasonable” or “innovative” need specific criteria. |
 
-## Scoring implementation
+## Measuring progress
 
-- Give the path to the scoring file and the function or entry point.
-- Explain how the raw results map to 0–100. Keep the parameters in the implementation. A separate JSON table of endpoints would duplicate this information.
-- Reference methods and scores are optional. You can leave them out if none are available.
-- If a result can exceed the target, specify the evidence required. The numeric score stays capped at 100. Declare support in `metadata.afe.supports_over_target` and use `target_exceeded` in the result when applicable. This flag does not change the task’s AFE level.
+- Describe the metric, units, direction and aggregation. Which output can be checked directly?
+- Record zero, human and full milestones. Explain the evidence, date and comparable conditions. Identify estimates and measurements. A runnable reference solution is optional.
+- Specify the scoring implementation. L2 may omit a finite full-score threshold. In that case, retain the original measure and report a null score.
+- Identify public sources available in both online rounds, additional material available in round two and evidence reserved for the offline verifier.
 
 ## Existing verification and remaining work
 

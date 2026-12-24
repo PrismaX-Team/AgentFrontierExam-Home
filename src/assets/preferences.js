@@ -1,6 +1,9 @@
 (() => {
   'use strict';
   const root = document.documentElement;
+  // Select the illustration before first paint, including in the offline viewer.
+  const query = new URLSearchParams((window.afePreviewAddress || location).search);
+  if (query.get('image') === 'field') root.setAttribute('data-field-photo', '');
   const media = window.matchMedia('(prefers-color-scheme: dark)');
   const themeKey = 'afe.home.theme';
   const languageKey = 'afe.home.language';

@@ -25,7 +25,7 @@
     };
     document.addEventListener('click',event=>{
       const link=event.target.closest('a[href]');
-      if(!link || event.defaultPrevented) return;
+      if(!link || event.defaultPrevented || link.hasAttribute('data-action') || link.hasAttribute('data-chapter')) return;
       const url=new URL(link.getAttribute('href'),base);
       if(url.origin!==origin) {
         if(url.protocol==='https:' || url.protocol==='http:') {link.target='_blank';link.rel='noopener noreferrer';}

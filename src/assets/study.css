@@ -1,0 +1,76 @@
+/* The study tables use the shared typescale, page frame and paper colours. */
+.experiment{padding-bottom:clamp(3rem,8vw,8rem);font-variant-numeric:tabular-nums;min-height:85vh;--rule:color-mix(in srgb,var(--line) 68%,transparent);--plot-green:light-dark(#30694f,#abd1ac);--plot-blue:light-dark(#456a86,#9ec4d8);--plot-gold:light-dark(#9a6226,#edbd78)}
+.experiment button,.experiment select{cursor:pointer}
+.experiment button{border:0;background:none;padding:0}
+.experiment :is(h2,h3){font-size:var(--section-heading-size);line-height:var(--section-leading);text-wrap:balance}
+.experiment h3{font-size:var(--entry-heading-size);line-height:var(--entry-leading)}
+.experiment p{color:var(--muted);line-height:1.56;text-wrap:pretty}
+.experiment :is(p,li){overflow-wrap:anywhere}
+.study-heading,.matrix-intro{display:flex;align-items:center;justify-content:space-between;gap:1.5rem}
+.study-heading{align-items:flex-start;gap:.75rem;padding-bottom:1.6rem}
+.study-heading p{font-size:.875rem;text-align:right;padding-top:.85em}
+.study-heading time{white-space:nowrap}
+.matrix-intro p{max-width:71ch;margin-top:.7rem;font-size:clamp(1rem,1.29cqi,1.125rem)}
+.experiment table{border-collapse:collapse;line-height:1.36;width:100%;text-align:right}
+.experiment th{font-weight:500}
+.experiment th[scope=row]{text-align:left}
+.experiment tbody tr+tr{border-top:1px solid var(--rule)}
+.research-table td,.research-table th{padding:.95rem clamp(.55rem,1.45cqi,1.3rem);white-space:nowrap}
+.research-table thead{background:var(--green-wash);color:var(--green);font-size:.91rem;border-bottom:1px solid var(--line)}
+.research-table thead th{padding-block:.68rem}
+.research-table th button{min-height:28px}
+.experiment :is(button,select):hover:not(:disabled){color:var(--link)}
+.research-table thead th[aria-sort]{font-weight:650}
+.experiment .delta{color:var(--plot-green);font-weight:550}
+.research-table tbody tr:hover,.plain-table tbody tr:hover{background:color-mix(in srgb,var(--green-wash) 52%,transparent)}
+.seg{display:flex;align-items:center}
+.model-short{display:none}
+.study-select{display:grid;gap:.45rem;font-size:.88rem;color:var(--muted);min-width:0}
+.study-select select{width:100%;min-width:0;padding:.7rem 2.15rem .7rem .8rem;line-height:1.4;color:var(--ink);background:var(--surface);border-radius:var(--control-radius);border:1px solid var(--line);font-size:1rem;text-overflow:ellipsis}
+.seg{border:1px solid var(--line);background:var(--surface);border-radius:var(--control-radius);padding:3px;flex:none;gap:1px}
+.seg button{border-radius:calc(var(--control-radius) - 2px);min-width:2.4rem;padding:.54rem .76rem;font-size:.93rem;line-height:1.25;color:var(--muted)}
+.seg button[aria-pressed=true]{background:var(--green-wash);color:var(--green);font-weight:600}
+.experiment .score-matrix{table-layout:fixed;text-align:center;min-width:0;border-collapse:separate;border-spacing:2px;font-size:.9rem}
+.score-matrix th:first-child{text-align:left;width:26%}
+.score-matrix thead th{padding:0 .45rem .75rem}
+.score-matrix button{width:100%;font-size:inherit;min-height:36px}
+.score-matrix th a{display:block;text-align:left;padding:.45rem .65rem;color:inherit;text-decoration:none}
+.score-matrix .picked th a{border-left:3px solid var(--green);color:var(--green);font-weight:600}
+.score-matrix .heat{font-variant-numeric:tabular-nums;background:color-mix(in srgb,var(--green-wash) var(--tint),var(--surface));color:var(--ink)}
+.score-matrix .rank-1{background:light-dark(#345c49,#aac5ac);color:var(--paper)}
+.score-matrix .rank-2{background:light-dark(#8fb2a0,#47634f);color:var(--ink)}
+.rank-3{--tint:95%}.rank-4{--tint:73%}.rank-5{--tint:54%}.rank-6{--tint:33%}.rank-7{--tint:8%}
+.score-matrix tbody tr:hover button,.score-matrix tbody button:focus-visible{box-shadow:inset 0 0 0 1px var(--green-edge)}
+.score-matrix .heat:hover:not(:disabled){color:inherit}
+.score-matrix .rank-1:hover:not(:disabled){color:var(--paper)}
+.plain-table caption{text-align:left;color:var(--ink);font-weight:550;padding-bottom:.6rem}
+.plain-table thead{background:var(--green-wash);font-size:.89rem;color:var(--green)}
+.plain-table :is(th,td){padding:.75rem .56rem;white-space:nowrap}
+.plain-table th:first-child{text-align:left}
+.score-matrix .brief{display:none}
+.heat{position:relative}
+.score-matrix .heat:focus-visible{outline-offset:-2px;z-index:1}
+.score-matrix thead th:first-child{padding-left:.75rem}
+@media(max-width:1020px){
+ .score-matrix .brief{display:inline}
+ .score-matrix .long{display:none}
+ .score-matrix th:first-child{width:22%}
+}
+@media(max-width:530px){
+ .experiment .score-matrix{border-spacing:1px;font-size:.795rem}
+ .score-matrix thead th:first-child{padding-left:.22rem}
+ .score-matrix th a{line-height:1.18;padding:.25rem .14rem .25rem .22rem}
+ .score-matrix .picked th a{padding-left:.25rem}
+ .score-matrix th:first-child{width:30%}
+}
+.col-tiny{display:none}
+.static-study{max-width:46rem}
+.static-study p,.static-study ul{margin-block:1.35rem}
+.static-study li{margin:.6rem 1.2rem}
+.static-study table{font-size:clamp(.78rem,2.6vw,1rem)}
+.static-study :is(td,th){padding-inline:.21rem}
+.score-matrix th a:hover{text-decoration:underline;text-underline-offset:.18em;color:var(--green)}
+.score-matrix .heat.marked{outline:2px solid var(--green);outline-offset:-2px}
+@container landing (max-width:800px){
+  .matrix-intro{align-items:flex-start;flex-direction:column;gap:1.1rem}
+}

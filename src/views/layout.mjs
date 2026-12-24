@@ -65,14 +65,16 @@ export function page({route, lang = 'en', title, description, body, home = false
   const source = localizedPath(route, lang);
   const otherLang = zh ? 'en' : 'zh';
   const otherHref = relativePath(source, localizedPath(route, otherLang));
-  const brand = `<a class="brand" href="/" aria-label="${zh ? 'Agent Frontier Exam 首页' : 'Agent Frontier Exam home'}"${home ? ' aria-current="page"' : ''}>
-    <img class="brand-emblem" src="/assets/afe-mark.svg" alt="" width="32" height="32">
-    <span class="brand-mark" aria-hidden="true">AFE</span>
-    <span class="brand-signature" aria-hidden="true"><span class="brand-name">Agent Frontier Exam</span><span class="brand-edition">Taskonomy</span></span>
+  const detail = route.startsWith('/tasks/') && route !== '/tasks/';
+  const brand = `<a class="brand ascent-brand" href="/"${home ? ' aria-current="page"' : ''} aria-label="${zh ? 'Agent Frontier Exam 首页' : 'Agent Frontier Exam home'}">
+    <svg viewBox="0 0 44 25" width="34" height="22" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round"><path d="M1 22L14 7l4 5L27 1l16 21M7 22l7-8 4 4L27 8l11 14M14 22h5l8-8 6 8M23 22l4-3 2 3"/></g></svg>AFE
   </a>`;
-  const css = ['pyramid', 'site', ...(community || home ? ['community'] : []), ...(route.startsWith('/tasks/') ? ['field-explorer'] : []), ...(route.startsWith('/tasks/') && route !== '/tasks/' ? ['task-content'] : []), ...(catalog ? ['distribution-art', 'coverage'] : []), ...(route.startsWith('/blogs/') ? ['blog'] : []), ...(zh ? ['typography'] : [])]
+  const study=route==='/leaderboard/';
+  const note = route === '/blogs/two-rounds/';
+  const figures = note || catalog ? ['report-figures'] : [];
+  const css = ['folio', 'site', ...(study ? ['study'] : []), ...(community || home ? ['community'] : []), ...(route.startsWith('/tasks/') ? ['field-explorer'] : []), ...(detail ? ['task-content'] : []), ...(route.startsWith('/blogs/') ? ['blog'] : []), ...(zh ? ['typography'] : home ? [] : ['typography-en']), ...(home || detail || catalog ? ['ascent-base'] : []), ...(home ? ['ascent', 'field-atlas'] : []), ...(route==='/leaderboard/' ? ['leaderboard'] : []), ...(catalog ? ['task-gallery', 'characteristics'] : []), ...figures, ...(note ? ['research-note'] : [])]
     .map(name => `<link rel="stylesheet" href="/assets/${name}.css">`).join('\n');
-  const js = ['site', ...(home ? ['pyramid'] : []), ...(catalog ? ['catalog', 'distribution'] : [])]
+  const js = ['site', ...(study ? ['study'] : []), ...(home ? ['ascent', 'field-atlas'] : []), ...(catalog ? ['catalog'] : []), ...figures, ...(note ? ['research-note'] : [])]
     .map(name => `<script src="/assets/${name}.js" defer></script>`).join('\n');
   const languageLabel = zh ? 'Read this page in English' : '用中文阅读本页';
   return relativeUrls(`<!doctype html>
@@ -87,7 +89,7 @@ ${js}</head>
 <body id="top">
 <a class="skip-link" href="#main-content">${zh ? '跳至正文' : 'Skip to content'}</a>
 <header class="site-header"><div class="site-frame header-inner">${brand}
-<div class="header-actions"><nav aria-label="${zh ? '主导航' : 'Main navigation'}">${navLink(route, '/tasks/', zh ? '任务' : 'Tasks')}${navLink(route, '/contribute/', zh ? '参与共建' : 'Contribute', ['/authorship/'])}${navLink(route, '/contributors/', zh ? '贡献者' : 'Contributors')}${navLink(route, '/blogs/', zh ? '博客' : 'Blogs')}</nav>
+<div class="header-actions"><button class="nav-trigger" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="${zh?'主导航':'Main menu'}"><span></span><span></span></button><nav id="primary-nav" aria-label="${zh ? '主导航' : 'Main navigation'}">${navLink(route, '/tasks/', zh ? '任务' : 'Tasks')}${navLink(route, '/leaderboard/', zh ? '榜单' : 'Leaderboard')}${navLink(route, '/contribute/', zh ? '参与共建' : 'Contribute', ['/authorship/'])}${navLink(route, '/contributors/', zh ? '贡献者' : 'Contributors')}${navLink(route, '/blogs/', zh ? '博客' : 'Blogs')}</nav>
 <div class="site-preferences"><a class="language-choice" data-language="${otherLang}" href="${otherHref}" lang="${zh ? 'en' : 'zh-CN'}" hreflang="${zh ? 'en' : 'zh-Hans'}" aria-label="${languageLabel}" title="${languageLabel}">${zh ? 'EN' : '中文'}</a>
 <button class="theme-choice" type="button" data-theme-toggle hidden aria-label="${zh ? '切换外观' : 'Switch colour theme'}">${icon('moon',moon)}${icon('sun',sun)}</button></div></div></div></header>
 <main id="main-content">${body}</main>

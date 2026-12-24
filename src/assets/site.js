@@ -70,14 +70,14 @@ if (advisorViewport) {
   const rail = advisorViewport.querySelector('.cc-expert-rail');
   const list = rail.firstElementChild;
   const controls = advisorViewport.closest('.cc-expertise').querySelector('.cc-expert-controls');
-  const motion = controls.querySelector('[data-expert-motion]');
+  const motion = controls?.querySelector('[data-expert-motion]');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   // Only the original list participates in keyboard and screen-reader navigation.
   const mirror = list.cloneNode(true);
   mirror.setAttribute('aria-hidden', 'true');
   mirror.querySelectorAll('a').forEach(link => { link.tabIndex = -1; });
   list.after(mirror);
-  controls.hidden = false;
+  if (controls) controls.hidden = false;
   advisorViewport.setAttribute('data-sliding', '');
 
   const speed = 22; // pixels per second
@@ -106,14 +106,16 @@ if (advisorViewport) {
 
   function setEnabled(value) {
     enabled = value;
-    motion.toggleAttribute('data-paused', !enabled);
-    motion.title = enabled ? motion.dataset.pause : motion.dataset.play;
-    motion.setAttribute('aria-label', motion.title);
+    if (motion) {
+      motion.toggleAttribute('data-paused', !enabled);
+      motion.title = enabled ? motion.dataset.pause : motion.dataset.play;
+      motion.setAttribute('aria-label', motion.title);
+    }
     updateMotion();
   }
 
   function step(direction) {
-    setEnabled(false);
+    if (motion) setEnabled(false);
     const cycle = list.getBoundingClientRect().width;
     const interval = cycle / list.children.length;
     const offset = advisorViewport.scrollLeft % cycle;
@@ -125,16 +127,29 @@ if (advisorViewport) {
   }
 
   function applyMotionPreference() {
-    motion.hidden = reduced.matches;
+    if (motion) motion.hidden = reduced.matches;
     updateMotion();
   }
-  controls.querySelector('[data-expert-prev]').addEventListener('click', () => step(-1));
-  controls.querySelector('[data-expert-next]').addEventListener('click', () => step(1));
-  motion.addEventListener('click', () => setEnabled(!enabled));
+  controls?.querySelector('[data-expert-prev]').addEventListener('click', () => step(-1));
+  controls?.querySelector('[data-expert-next]').addEventListener('click', () => step(1));
+  motion?.addEventListener('click', () => setEnabled(!enabled));
   advisorViewport.addEventListener('pointerenter', event => { hovered = event.pointerType === 'mouse'; updateMotion(); });
   advisorViewport.addEventListener('pointerleave', () => { hovered = false; updateMotion(); });
   advisorViewport.addEventListener('pointerdown', event => { if (event.pointerType === 'touch') setEnabled(false); });
   advisorViewport.addEventListener('wheel', event => { if (event.deltaX || event.shiftKey) setEnabled(false); }, {passive:true});
+  // On the homepage there is no play button. Resume after touch or trackpad scrolling settles.
+  if (!motion) {
+    let resume;
+    function resumeAfterScroll() {
+      if (enabled) return;
+      clearTimeout(resume);
+      resume = setTimeout(() => setEnabled(true), 1600);
+    }
+    advisorViewport.addEventListener('scroll', resumeAfterScroll);
+    advisorViewport.addEventListener('pointerup', resumeAfterScroll);
+    advisorViewport.addEventListener('pointercancel', resumeAfterScroll);
+    advisorViewport.addEventListener('wheel', resumeAfterScroll, {passive:true});
+  }
   advisorViewport.addEventListener('focusin', updateMotion);
   advisorViewport.addEventListener('focusout', () => queueMicrotask(updateMotion));
   advisorViewport.addEventListener('keydown', event => {
@@ -146,4 +161,14 @@ if (advisorViewport) {
   reduced.addEventListener('change', applyMotionPreference);
   applyMotionPreference();
   new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; updateMotion(); }).observe(advisorViewport);
+}
+
+const navButton=document.querySelector('.nav-trigger');
+if(navButton){
+  const expanded=()=>navButton.getAttribute('aria-expanded')==='true';
+  const setOpen=open=>navButton.setAttribute('aria-expanded',String(open));
+  navButton.addEventListener('click',()=>setOpen(!expanded()));
+  document.addEventListener('click',e=>{if(!e.target.closest('.header-actions')||e.target.closest('nav a'))setOpen(false)});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&expanded()){setOpen(false);navButton.focus()}});
+  document.addEventListener('focusin',e=>{if(!e.target.closest('.header-actions'))setOpen(false)});
 }

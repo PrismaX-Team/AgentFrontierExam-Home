@@ -1,10 +1,10 @@
-import {escape, levelLabels} from './layout.mjs';
+import {escape} from './layout.mjs';
 import {activityAliases, axisLabel, scientificFields, scientificWorkflows} from '../data/taxonomy.mjs';
 import {distributionArt} from './distribution-art.mjs';
 
-export function intersectionHref(domain, workflow, id, level) {
+export function intersectionHref(domain, workflow, id) {
   const query = new URLSearchParams({domain, workflow});
-  if (level) query.set('level',String(level));
+
   return '?' + query + '#' + id;
 }
 
@@ -19,7 +19,7 @@ function tally(tasks, key, values = []) {
 }
 
 export function collectionCounts(tasks) {
-  return {fields: tally(tasks, 'domain', scientificFields), types: tally(tasks, 'workflow', scientificWorkflows), levels: tally(tasks, 'level')};
+  return {fields: tally(tasks, 'domain', scientificFields), types: tally(tasks, 'workflow', scientificWorkflows), access: tally(tasks, 'access')};
 }
 
 function rankedEntries(counts, lang, sharedColor) {
@@ -41,14 +41,13 @@ shortTypes.set('Figure and analysis reproduction', 'Reproduction');
 function distributionPanel(view, entries, total, lang) {
   const zh = lang === 'zh';
   const rows = entries.map(({key, label, count, color}, index) => {
-    const code = view === 'levels' ? `<span class="distribution-code">L${key}</span> ` : '';
-    const short = view === 'levels' ? 'L' + key : view === 'types' && !zh ? shortTypes.get(key) : '';
-    const spoken = (code ? `L${key} · ` : '') + label + (zh ? `，${count} 道任务` : `, ${count} ${count === 1 ? 'task' : 'tasks'}`);
+    const short = view === 'types' && !zh ? shortTypes.get(key) : '';
+    const spoken = label + (zh ? `，${count} 道任务` : `, ${count} ${count === 1 ? 'task' : 'tasks'}`);
     return `<li><button type="button" class="distribution-key" data-entry="${index}"${short ? ` data-short="${escape(short)}"` : ''} aria-label="${escape(spoken)}" disabled style="--swatch:${color}">
-      <span class="distribution-name">${code}${escape(label)}</span><b class="distribution-count">${count}</b></button></li>`;
+      <span class="distribution-name">${escape(label)}</span><b class="distribution-count">${count}</b></button></li>`;
   }).join('');
-  const capacity = view === 'levels' ? total : Math.max(0,...entries.map(entry => entry.count));
-  const vessel = zh ? {fields:'满仓', types:'满格', levels:'满层'} : {fields:'Full sector', types:'Full well', levels:'Full tier'};
+  const capacity = Math.max(0,...entries.map(entry => entry.count));
+  const vessel = zh ? {fields:'满仓', types:'满格', access:'最高一摞'} : {fields:'Full sector', types:'Full well', access:'Tallest stack'};
   const scale = zh ? `${vessel[view]}为 ${capacity} 道题` : `${vessel[view]} · ${capacity} ${capacity === 1 ? 'task' : 'tasks'}`;
   return `<div class="distribution-panel" id="chart-${view}" data-view="${view}" role="group" aria-labelledby="label-${view}">
     <figure class="distribution-instrument" aria-hidden="true">
@@ -76,10 +75,11 @@ export function catalogueHero(tasks, counts, lang = 'en') {
       entries: rankedEntries(counts.types,lang,'var(--field-2)'),
     },
     {
-      key:'levels', label: zh ? '科学层级' : 'Levels', short: zh ? '层级' : 'Levels', unit: zh ? '个层级' : 'levels',
-      entries: Object.entries(levelLabels(lang)).map(([key,label]) => ({
-        key, label, count:counts.levels.get(Number(key)) ?? 0, color:`var(--field-${key})`,
-      })),
+      key:'access', label: zh ? '开放范围' : 'Access', short: zh ? '开放' : 'Access', unit: zh ? '类' : 'groups',
+      entries: [
+        {key:'open', label:zh?'开放题面':'Open tasks', count:counts.access.get('open')||0, color:'var(--field-1)'},
+        {key:'brief', label:zh?'仅简介':'Briefs only', count:counts.access.get('brief')||0, color:'var(--field-2)'},
+      ],
     },
   ];
   const radios = views.map(({key,label}, index) => `<input class="visually-hidden" type="radio" name="distribution"
@@ -88,9 +88,10 @@ export function catalogueHero(tasks, counts, lang = 'en') {
   const headings = views.map(({key,entries,unit,shortUnit=unit}) =>
     `<span class="register-count" id="count-${key}">${entries.length} ${compactText(unit,shortUnit)}</span>`).join('');
   return `<header class="section-hero tasks-hero">
-    <div class="tasks-hero-copy"><h1 class="section-title">${zh ? '任务目录' : 'Tasks'}</h1>
+    <div class="tasks-hero-copy"><h2 class="section-title">${zh ? '任务分布' : 'Task distribution'}</h2>
       <p>${zh ? '按研究领域或科研活动查找任务，了解每道题的科学问题与验收依据。' : 'Explore scientific tasks by field or activity, and see what evidence each one requires.'}</p>
       <a class="solid-link" href="#task-directory">${zh ? '浏览任务' : 'Browse task briefs'}</a>
+      <a class="text-link public-jump" href="#open-tasks">${zh?'阅读开放题面':'Read open tasks'} <span aria-hidden="true">↓</span></a>
     </div>
     <fieldset class="catalog-overview"><legend class="visually-hidden">${zh ? `任务分布，共 ${tasks.length} 道题` : `Distribution of ${tasks.length} ${tasks.length === 1 ? 'task' : 'tasks'}`}</legend>
       ${radios}

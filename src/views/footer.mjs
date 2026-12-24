@@ -14,8 +14,8 @@ export function footer(lang = 'en') {
       <a href="https://discovery-home.intern-ai.org.cn/home/"><img class="partner-duanyan" src="/assets/partners/duanyan.svg" width="115" height="32" alt="${zh ? '书生端砚' : 'Duanyan · 书生端砚'}"></a>
     </div>
     <div class="footer-resources">
-      <a href="https://github.com/PrismaX-Team/AgentFrontierExam-Home">GitHub</a>
-      <a href="https://huggingface.co/">Hugging Face</a>
+      <a href="https://github.com/PrismaX-Team/AgentFrontierExam-Home">${zh?'网站源码':'Website source'}</a>
+      <a href="https://huggingface.co/">${zh?'Hugging Face 首页':'Hugging Face home'}</a>
       <span class="footer-citation"><a data-citation href="data:application/x-bibtex;charset=utf-8,${encodeURIComponent(citation)}" download="agent-frontier-exam.bib">${zh ? '引用（.bib）' : 'Citation (.bib)'}</a><span class="visually-hidden" role="status" data-citation-status></span></span>
     </div>
   </div></footer>`;

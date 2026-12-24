@@ -1,5 +1,7 @@
 # 首页与金字塔
 
+> 旧版归档。当前候选稿使用[研究档案](research-notebook.md)。
+
 读者先看到完整名称 **Agent Frontier Exam** 和一句定义。右侧的磨砂金字塔说明科学目标如何分层。点选积木后，左栏原位换成类型、说明和进一步阅读的入口。
 
 > A benchmark for AI agents in science, from demanding research workflows to verifiable breakthroughs.

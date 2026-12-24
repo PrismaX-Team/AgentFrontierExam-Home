@@ -1,0 +1,92 @@
+[
+  {
+    "domain": "Mathematics",
+    "slug": "finance",
+    "en": "Stock market display in Yaesu, Tokyo",
+    "zh": "东京八重洲行情显示屏",
+    "author": "nappa",
+    "source": "https://commons.wikimedia.org/wiki/File:Electronic_stock_board_in_Yaesu%2C_Tokyo_2007.jpg",
+    "license": "CC BY 2.0"
+  },
+  {
+    "domain": "Energy and electrical engineering",
+    "slug": "engineering",
+    "en": "TOSY industrial robot arm",
+    "zh": "TOSY 工业机械臂",
+    "author": "Humanrobo",
+    "source": "https://commons.wikimedia.org/wiki/File:TOSY_Arm_Robot.JPG",
+    "license": "CC BY-SA 3.0"
+  },
+  {
+    "domain": "Information and computing sciences",
+    "slug": "information",
+    "en": "PIC16C505 microcontroller die",
+    "zh": "PIC16C505 微控制器裸片",
+    "author": "ZeptoBars",
+    "source": "https://commons.wikimedia.org/wiki/File:PIC16C505-HD.jpg",
+    "license": "CC BY 3.0"
+  },
+  {
+    "domain": "Materials science",
+    "slug": "materials",
+    "en": "Scanning electron micrograph of metal–organic framework crystals",
+    "zh": "金属有机框架晶体扫描电镜图",
+    "author": "Dr Paolo Falcaro and Dr Dario Buso, CSIRO",
+    "source": "https://commons.wikimedia.org/wiki/File:CSIRO_ScienceImage_11684_Scanning_electron_microscope_image_of_the_seed_inside_the_MOF_crystals.jpg",
+    "license": "CC BY 3.0"
+  },
+  {
+    "domain": "Chemistry",
+    "slug": "chemistry",
+    "en": "Illuminated reagent bottles",
+    "zh": "透光试剂瓶",
+    "author": "Joe Sullivan",
+    "source": "https://commons.wikimedia.org/wiki/File:Chemicals_in_flasks.jpg",
+    "license": "CC BY 2.0"
+  },
+  {
+    "domain": "Physics",
+    "slug": "physics",
+    "en": "Laser optics for experiments on diamond",
+    "zh": "金刚石量子光学实验装置",
+    "author": "Gavin Morley",
+    "source": "https://commons.wikimedia.org/wiki/File:Attocube_table_GWMorley.jpg",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "domain": "Life sciences",
+    "slug": "biology",
+    "en": "HeLa cells under multiphoton fluorescence microscopy",
+    "zh": "HeLa 细胞多光子荧光显微图",
+    "author": "National Institutes of Health (NIH)",
+    "source": "https://commons.wikimedia.org/wiki/File:HeLa-III.jpg",
+    "license": "Public domain"
+  },
+  {
+    "domain": "Astronomy and space science",
+    "slug": "astronomy",
+    "en": "A radio telescope in the Very Large Array",
+    "zh": "甚大阵射电望远镜",
+    "author": "Dicklyon",
+    "source": "https://commons.wikimedia.org/wiki/File:VLA_dish_and_arm.jpg",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "domain": "Neuroscience",
+    "slug": "neuroscience",
+    "en": "Fluorescence image of cerebellar Purkinje cells",
+    "zh": "小脑浦肯野细胞荧光显微图",
+    "author": "Margaret I. Davis / NIH",
+    "source": "https://commons.wikimedia.org/wiki/File:Cerebellum_Purkinje_nuclei.jpg",
+    "license": "Public domain"
+  },
+  {
+    "domain": "Medicine",
+    "slug": "pharmacy",
+    "en": "Tablets and capsules",
+    "zh": "多种药片与胶囊",
+    "author": "Christine Dela Cerna",
+    "source": "https://commons.wikimedia.org/wiki/File:Various_pills.JPG",
+    "license": "CC BY-SA 3.0"
+  }
+]

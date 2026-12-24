@@ -40,7 +40,7 @@ for(const route of routes){
   }
 }
 const runtime=await readFile(fileURLToPath(new URL('./portable-viewer.js',import.meta.url)),'utf8');
-const licenseFiles=['Instrument-Serif-LICENSE.txt','Noto-Serif-SC-LICENSE.txt'];
+const licenseFiles=['Instrument-Serif-LICENSE.txt','Noto-Serif-SC-LICENSE.txt','models/LICENSE.txt'];
 const fontLicenses=await Promise.all(licenseFiles.map(file=>readFile(path.join(output,'assets',file),'utf8')));
 const favicon=images['/assets/afe-mark.svg'];
 const archive=JSON.stringify({pages,images,css,js,downloads:Object.fromEntries([...resources].filter(([url]) => url.startsWith('/assets/downloads/')))}).replaceAll('<','\\u003c');

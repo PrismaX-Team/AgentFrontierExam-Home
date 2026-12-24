@@ -1,0 +1,221 @@
+/* Only the leaderboard loads this sheet. Keep the site masthead and reading faces. */
+:root {
+  --paper:light-dark(#f7f8f3,#151816);
+  --page-texture:none;
+  --surface:light-dark(#fff,#1e221f);
+  --line:light-dark(#dce1da,#373e39);
+  --muted:light-dark(#58665f,#afbdb4);
+  --green:light-dark(#235745,#abd3bc);
+  --green-wash:light-dark(#e5efe9,#283f34);
+}
+main .experiment[data-study=leaderboard] {
+  --frame:clamp(1rem,2.25cqi,2rem);
+  --radius:clamp(.95rem,1.7cqi,1.45rem);
+  --page-title-size:clamp(2.3rem,4vw,3.45rem);
+  --section-heading-size:clamp(1.55rem,2.38cqi,2rem);
+  --entry-heading-size:clamp(1.23rem,2cqi,1.58rem);
+  --board-shade:light-dark(#f4f7f4,#181d19);
+  --board-accent:light-dark(#153f33,#b5d6c5);
+  --board-soft:light-dark(#f0f5f1,#242f28);
+  --board-ink:light-dark(#1a3029,#edf3ec);
+  font-family:var(--sans);color:var(--board-ink);
+  padding-block-start:clamp(1.25rem,2.55vw,2.5rem);
+  padding-inline:min(4.7%,70px);max-width:1420px;
+}
+.experiment .study-heading {display:flex;align-items:center;padding-bottom:clamp(.7rem,1.75cqi,1.6rem)}
+.experiment .study-heading h1 {font-size:var(--page-title-size);line-height:1.07;color:var(--board-accent)}
+.experiment .study-heading p {margin:0;padding:0;font:400 .8rem/1.55 var(--sans);color:var(--muted)}
+.experiment :is(.board-panel,.matrix-panel) {
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:0 2px 5px light-dark(#17372b03,#0001);
+}
+.board-panel {margin-bottom:clamp(1.15rem,2cqi,1.7rem)}
+.board-bar,.board-options,.board-caption {display:flex;align-items:center;justify-content:space-between;gap:.85rem 1.25rem;flex-wrap:wrap}
+.board-bar {padding:var(--frame)}
+.board-bar p,.board-caption,.experiment .matrix-intro p {font-size:.875rem;line-height:1.52;color:var(--muted)}
+.board-bar h2,.experiment .matrix-intro h2 {font-size:var(--section-heading-size);line-height:1.15}
+.board-bar p {margin-top:.4rem}
+.board-options {gap:.85rem;align-items:flex-end}
+.experiment .seg {border-color:var(--line);border-radius:.7rem;padding:3px;gap:2px;background:var(--board-shade)}
+.experiment .seg button {border-radius:.5rem;font:500 .875rem/1.2 var(--sans);min-height:2.18rem}
+.experiment .seg button[aria-pressed=true] {background:var(--board-accent);color:var(--surface)}
+.experiment .study-select {font:500 .78rem/1.25 var(--sans);gap:.4rem}
+.experiment .study-select select {
+  appearance:none;min-height:2.7rem;font:500 .888rem/1.35 var(--sans);
+  padding:.65rem 2.3rem .65rem .95rem;border-radius:.65rem;
+  background:linear-gradient(45deg,transparent 50%,var(--muted) 50%) right 17px center/5px 5px no-repeat,
+    linear-gradient(135deg,var(--muted) 50%,transparent 50%) right 12px center/5px 5px no-repeat,var(--surface);
+}
+.board-options select {min-width:12.75rem}
+.board-options .study-select {position:relative}
+.board-options .study-select>span {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.experiment :is(.seg button,.study-select select):focus-visible {outline-offset:2px}
+.board-caption {padding:1rem var(--frame);border-top:1px solid var(--rule);font-size:.84rem}
+.board-caption a {white-space:nowrap;font-weight:500;text-decoration:none}
+.board-caption a:hover {text-decoration:underline}
+
+/* LobeHub icons, MIT. Keep each model's colour stable across both rounds. */
+:is(.model-icon,.score-bar)[data-model=GPT] {--fill:light-dark(#245e4f,#c7e4d6);--mark:url(models/openai.svg)}
+:is(.model-icon,.score-bar)[data-model=DeepSeek] {--fill:light-dark(#445ecb,#667deb);--mark:url(models/deepseek-color.svg)}
+:is(.model-icon,.score-bar)[data-model=Kimi] {--fill:light-dark(#287ab9,#4699d8);--mark:url(models/kimi-color.svg)}
+:is(.model-icon,.score-bar)[data-model=Gemini] {--fill:light-dark(#488fee,#649cf8);--mark:url(models/gemini-color.svg)}
+:is(.model-icon,.score-bar)[data-model=Qwen] {--fill:light-dark(#8361be,#9976d2);--mark:url(models/qwen-color.svg)}
+:is(.model-icon,.score-bar)[data-model=Claude] {--fill:light-dark(#c47456,#df9173);--mark:url(models/claude-color.svg)}
+:is(.model-icon,.score-bar)[data-model=MiniMax] {--fill:light-dark(#d45876,#e6748b);--mark:url(models/minimax-color.svg)}
+.model-icon {display:inline-block;width:1.65rem;aspect-ratio:1;flex:none;border-radius:.45rem;background:#fff var(--mark) center/75% no-repeat}
+.model-id {display:inline-flex;align-items:center;gap:.6rem;vertical-align:middle}
+.score-chart {
+  --chart-label:5.9rem;
+  height:calc(clamp(13rem,19cqi,18.5rem) + var(--chart-label));
+  margin:1.1rem calc(var(--frame) + .45rem) .8rem calc(var(--frame) + 2rem);
+  display:grid;grid-template-columns:repeat(7,minmax(0,1fr));position:relative;
+  padding-bottom:var(--chart-label);font-family:var(--sans);
+}
+.grid-lines {position:absolute;inset:0 0 var(--chart-label);pointer-events:none}
+.grid-lines span {position:absolute;bottom:var(--tick);width:100%;height:1px;background:var(--rule)}
+.grid-lines span:first-child {background:var(--line)}
+.grid-lines i {position:absolute;right:calc(100% + .76rem);top:50%;transform:translateY(-50%);color:var(--muted);font:400 .73rem/1 var(--sans)}
+.score-bar {position:relative;display:flex;align-items:end;justify-content:center;min-width:0;outline-offset:0}
+.round-key,.round-key span {display:flex;align-items:center}
+.round-key {flex-wrap:wrap;gap:.35rem 1.1rem;align-self:center;color:var(--muted);font:500 .84rem/1.45 var(--sans)}
+.round-key span {gap:.42rem;white-space:nowrap}
+.round-key span::before {content:'';width:.87rem;height:.87rem;border-radius:.21rem;background:var(--board-accent)}
+.round-key span+span::before {background:light-dark(#bedbd0,#567a6c)}
+.score-bar {--pale:color-mix(in srgb,var(--fill) 30%,var(--surface));font-variant-numeric:tabular-nums}
+.score-bar .column {
+  position:absolute;bottom:0;width:min(60%,5.1rem);height:var(--r2);
+  background:var(--pale);border-radius:.55rem .55rem 0 0;
+}
+.score-bar .column.independent {
+  height:var(--r1);
+  background:var(--fill);color:light-dark(white,#101917);
+}
+.score-bar .column b {position:absolute;bottom:calc(100% + .48rem);font-size:clamp(.82rem,1.26cqi,1.04rem);line-height:1.1;font-weight:600;left:50%;transform:translateX(-50%)}
+.score-bar .independent b {top:.52rem;bottom:auto}
+.score-bar:is(:hover,:focus-visible) .continuation {background:color-mix(in srgb,var(--fill) 47%,var(--surface))}
+.score-bar[data-model=Gemini] .independent {background:light-dark(#326fc8,#81b3ff)}
+.score-bar[data-model=Claude] .independent {background:light-dark(#ad5637,#df9173)}
+.score-bar[data-model=MiniMax] .independent {background:light-dark(#bd3658,#e6748b)}
+.score-bar[data-model=DeepSeek] .independent {background:light-dark(#445ecb,#92a4ff)}
+.score-bar[data-model=Qwen] .independent {background:light-dark(#7953b2,#b699e3)}
+.column-label {position:absolute;inset:100% 0 auto;padding:1.05rem .12rem 0;text-align:center}
+.column-label .model-id {font:500 clamp(.75rem,1.15cqi,.9rem)/1.24 var(--sans);display:flex;flex-direction:column;text-wrap:balance;gap:.58rem}
+.column-label .model-icon {width:2.1rem;box-shadow:inset 0 0 0 1px #0a312916,0 1px 3px #132b2210;border-radius:.58rem}
+.ranking-scroll {overflow:auto;overscroll-behavior-x:contain}
+.ranking-scroll:focus-visible {outline-offset:-3px}
+.experiment .research-table {font-size:.925rem;line-height:1.4}
+.experiment .research-table thead {background:var(--board-shade);font-size:.76rem;color:var(--muted);border-block:1px solid var(--line);letter-spacing:.035em}
+.experiment .research-table:lang(en) thead,.experiment .research-table thead button {text-transform:uppercase;letter-spacing:inherit}
+.experiment .research-table thead th {padding-block:.65rem;white-space:nowrap}
+.experiment .research-table th[aria-sort] {color:var(--board-accent)}
+.experiment .research-table td,.experiment .research-table th {padding-inline:clamp(.55rem,1.44cqi,1.45rem)}
+.experiment .board-table th:nth-child(2),.board-table .harness {text-align:left}
+.board-table .harness,.board-table td:first-child {color:var(--muted);font-size:.875rem}
+.experiment .board-table :is(td,th):first-child {text-align:center;width:3.6rem;padding-right:.2rem}
+.experiment .board-table :is(td,th):last-child {padding-right:var(--frame)}
+.board-table tbody td:not(.harness,:first-child,:last-child){font-size:1rem}
+.board-table tbody th .model-id {font-weight:550}
+.board-table:has([aria-sort]:nth-child(4)) td:nth-child(4),
+.board-table:has([aria-sort]:nth-child(5)) td:nth-child(5),
+.board-table:has([aria-sort]:nth-child(6)) td:nth-child(6),
+.board-table:has([aria-sort]:nth-child(7)) td:nth-child(7) {font-weight:700}
+.outcome-bar {display:inline-flex;vertical-align:middle;width:clamp(3.8rem,7.6cqi,7rem);gap:1px;margin-right:.85rem;height:.45rem;border-radius:.22rem;overflow:hidden}
+.outcome-bar i:first-child {background:var(--plot-green)}
+.outcome-bar i:nth-child(2) {background:var(--line)}
+.outcome-bar i:last-child {background:light-dark(#c57e64,#e69d81)}
+.outcomes span+span {display:inline-block;min-width:4.5rem}
+
+.experiment .matrix-intro {padding:var(--frame) var(--frame) 1.35rem}
+.experiment .matrix-intro p {margin-top:.55rem}
+.matrix-panel {scroll-margin-top:1.5rem;overflow:clip;padding-bottom:var(--frame)}
+.experiment .ranks {padding-inline:calc(var(--frame) - .5rem)}
+.score-matrix thead .model-icon {display:block;margin:0 auto .35rem}
+.experiment .score-matrix thead th {font-size:.825rem}
+.experiment .heat {border-radius:.3rem}
+@container landing (max-width:960px) {
+  .board-table .harness,.outcome-bar {display:none}
+  .board-bar,.board-options {gap:.85rem}
+  .board-options .seg button {font-size:.8rem;padding-inline:.6rem}
+  .board-options .study-select select {font-size:.82rem}
+  .score-matrix thead .model-icon {display:none}
+}
+@container landing (max-width:790px) {
+  .board-options {width:100%;justify-content:space-between}
+  .board-table .outcomes {display:none}
+  .experiment .research-table thead {font-size:.7rem}
+  .experiment .research-table :is(th,td) {padding-inline:.55rem}
+  .board-caption {font-size:.81rem}
+  .column-label .model-long {display:none}
+  .column-label .model-short {display:block}
+}
+@container landing (max-width:620px) {
+  .experiment .study-heading {align-items:center;gap:1rem}
+  .experiment .study-heading p {font-size:.7rem;text-align:right}
+  .experiment .study-heading time {display:block}
+  .experiment .board-bar {align-items:stretch;flex-direction:column}
+  .board-bar p {font-size:.8rem}
+  .experiment .board-options {align-items:stretch;gap:.6rem}
+  .board-options .study-select,.board-options .seg {flex:1 1 auto}
+  .experiment .board-bar .seg button {flex:1}
+  .board-options .study-select select {min-width:0}
+  .score-chart {--chart-label:4.6rem;margin:1.5rem .5rem .6rem 1.95rem}
+  .grid-lines i {right:calc(100% + .34rem);font-size:.65rem}
+  .score-bar .column {width:80%;border-radius:.32rem .32rem 0 0}
+  .score-bar .column b {font-size:clamp(.6rem,2.64cqi,.8rem);letter-spacing:-.025em}
+  .column-label .model-icon {width:1.65rem}
+  .column-label .model-id {font-size:.66rem}
+  .round-key {font-size:.78rem;gap:.35rem .92rem}
+  .experiment .board-table :is(th,td) {padding-inline:.32rem}
+  .experiment .board-table :is(th,td):first-child {width:2rem;padding-left:.6rem}
+  .experiment .board-table :is(th,td):last-child {padding-right:.75rem}
+  .board-table .model-id {gap:.3rem}
+  .board-table .model-icon {width:1.3rem}
+  .board-table .model-long {display:none}
+  .board-table .model-short,.board-table .col-tiny {display:inline}
+  .board-table .col-title {display:none}
+  .experiment .board-table,.board-table tbody td:not(.harness,:first-child,:last-child) {font-size:.82rem}
+  .experiment .matrix-intro {gap:1rem}
+  .experiment .ranks {padding-inline:0}
+}
+@container landing (max-width:400px) {
+  .experiment .study-heading {display:block}
+  .experiment .study-heading p {text-align:left}
+  .experiment .study-heading time {display:inline}
+  .experiment .board-bar .seg button {padding-inline:.28rem;font-size:.77rem}
+  .board-table .model-icon {display:none}
+  .experiment .board-table :is(th,td) {padding-inline:.25rem}
+  .experiment .board-table :is(th,td):first-child {width:1.5rem;padding-left:.35rem}
+}
+@container landing (max-width:330px) {
+  .experiment .board-table :is(th,td) {padding-inline:.15rem}
+  .experiment .board-table :is(th,td):last-child {padding-right:.4rem}
+  .board-table thead th:not([aria-sort]) button > span:last-child {display:none}
+}
+
+.experiment .ranks {max-height:min(67vh,43rem);overflow:auto;position:relative;scroll-padding-top:4.4rem}
+.experiment .score-matrix thead {position:sticky;top:0;background:var(--surface);z-index:2;box-shadow:0 2px var(--surface)}
+.score-matrix .rank-0,.score-matrix .held {background:var(--board-shade);color:var(--muted)}
+.matrix-key {display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap;padding:1rem var(--frame) 0;font-size:.81rem;color:var(--muted)}
+@container landing (max-width:740px) {
+  .experiment .ranks {margin-right:0;scroll-padding-top:3rem}
+  .experiment .score-matrix {min-width:18.25rem;border-spacing:2px;font-size:clamp(.73rem,3.4cqi,.84rem)}
+  .experiment .score-matrix th:first-child {width:31%;position:sticky;left:0;background:var(--surface);z-index:1}
+  .experiment .score-matrix thead th {position:static;height:auto;vertical-align:middle;padding:.45rem 0}
+  .experiment .score-matrix thead th:first-child {padding-left:.36rem}
+  .experiment .score-matrix thead th span {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .experiment .score-matrix thead .model-icon {display:block;width:clamp(1.25rem,6.2cqi,1.65rem);margin:auto}
+  .experiment .score-matrix th a {overflow-wrap:anywhere}
+  .experiment .score-matrix td {padding:0}
+  .experiment .score-matrix .heat {min-height:2.55rem}
+}
+@container landing (max-width:490px) {
+  .column-label .model-short {display:none}
+  .score-chart {--chart-label:3.4rem;margin-inline:1.45rem .25rem}
+  .column-label .model-icon {width:1.5rem}
+  .score-bar .column {width:84%}
+}
+.matrix-key output {font-weight:550;color:var(--board-accent)}
+.experiment .matrix-intro .seg button {white-space:nowrap}
+@container landing (max-width:350px) {
+  .experiment .matrix-intro .seg button {font-size:.75rem;padding-inline:.5rem}
+}

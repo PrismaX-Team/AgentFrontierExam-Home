@@ -2,7 +2,10 @@ import path from 'node:path';
 import {readFile, readdir, realpath, stat} from 'node:fs/promises';
 import {parse as parseToml} from 'smol-toml';
 import MarkdownIt from 'markdown-it';
-import {classificationKey} from '../../src/data/taxonomy.mjs';
+// Legacy fixture reader, no longer used by the website build or import CLI.
+import {classificationKey as currentKey} from '../../src/data/taxonomy.mjs';
+const legacyFields={生命:'Life sciences',生命科学:'Life sciences',Medicine:'Medicine',医学:'Medicine',地球:'Earth science',地球科学:'Earth science',能源:'Energy'};
+const classificationKey=(key,k)=>k==='domain'&&Object.hasOwn(legacyFields,key)?legacyFields[key]:currentKey(key,k);
 
 const markdown = new MarkdownIt({html:false});
 const inputRoots = ['environment/input', 'environment/data', 'docs/public'];

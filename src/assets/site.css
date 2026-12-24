@@ -19,6 +19,8 @@
   --panel-radius: clamp(.65rem,1.05vw,1rem);
   --control-radius: .42rem;
   --masthead-row: clamp(2.875rem,4vw,3.25rem);
+  --ascent-serif:"Times New Roman",Times,"Liberation Serif",serif;
+  --ascent-ink:light-dark(#132c27,#eae8dc);
   --serif: AFEInstrument, Baskerville, Georgia, serif;
   --display-height: .81;
   --title-spacing: .012em;
@@ -56,7 +58,7 @@ h1 {font-size:clamp(3.2rem,6.3vw,6rem);letter-spacing:var(--title-spacing)}
 h2 {font-size:clamp(2.25rem,3.65vw,3.75rem);letter-spacing:var(--title-spacing)}
 h3 {font-size:clamp(1.65rem,2.15vw,2.15rem);letter-spacing:.006em}
 /* Keep the original serif and its italic; only the display lettering takes a lower profile. */
-:where(h1,h2,.brand-mark,.brand-edition,.card-content h3,.task-card h3,.cc-choices h3,.cc-expert-name) {
+:where(h1,h2,.card-content h3,.task-card h3,.cc-choices h3,.cc-expert-name) {
   transform:scaleY(var(--display-height));
   transform-origin:left center;
 }
@@ -122,24 +124,12 @@ h3 {font-size:clamp(1.65rem,2.15vw,2.15rem);letter-spacing:.006em}
   width:100%;max-width:none;
   gap:1.25rem;min-height:var(--masthead-row);
 }
-.site-header .header-inner {padding-inline:clamp(.6rem,1.8vw,2.25rem)}
+.site-header .header-inner {max-width:1600px;padding-inline:4.7%}
 .brand {
-  display:inline-flex;align-items:center;flex:none;min-height:2.75rem;
-  gap:clamp(.35rem,.65vw,.6rem);color:var(--mast-ink);text-decoration:none;
+  display:inline-flex;align-items:center;flex:none;min-height:2.75rem;gap:7px;
+  font:italic 700 22px/1 var(--ascent-serif);letter-spacing:.01em;
+  color:var(--mast-ink);text-decoration:none;
 }
-.brand-emblem {width:clamp(1.55rem,2.2vw,2.04rem);height:auto;flex:none}
-.brand-mark {
-  font:400 clamp(1.95rem,2.45vw,2.35rem)/.87 var(--serif);
-  letter-spacing:.03em;
-  --display-height:.75;
-}
-.brand-signature {
-  display:grid;align-content:center;gap:.16rem;
-  padding-inline-start:clamp(.65rem,1.05vw,1rem);border-inline-start:1px solid var(--bar-divider);
-}
-.brand-name {font:600 .825rem/1.12 var(--sans);letter-spacing:.012em}
-.brand-edition {font:italic 400 1.17rem/1 var(--serif);letter-spacing:.017em;color:light-dark(var(--green),var(--bar-secondary))}
-.brand:hover .brand-name {text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
 .header-actions,.site-preferences {display:flex;align-items:center}
 .header-actions {align-self:stretch;gap:clamp(.85rem,2vw,1.9rem)}
 .site-preferences {position:relative;gap:.1rem;padding-inline-start:.55rem}
@@ -305,15 +295,11 @@ h3 {font-size:clamp(1.65rem,2.15vw,2.15rem);letter-spacing:.006em}
   .brief-facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
   .brief-figure{max-width:34rem}.related-section li{display:grid;gap:.25rem}
 }
-@media(max-width:44rem){.brand-signature{display:none}}
 @media(max-width:34rem) {
   :root {--masthead-row:2.875rem}
   .header-inner {gap:.3rem}
   .header-actions {gap:clamp(.35rem,2.2vw,.85rem)}
   .site-preferences {padding-inline-start:.18rem;gap:0}
-  .brand {gap:.32rem}
-  .brand-emblem {width:1.4rem}
-  .brand-mark {font-size:1.7rem}
   .header-inner nav {gap:clamp(.55rem,2.8vw,1rem)}
   .header-inner nav a {font-size:.88rem}
 }
@@ -329,15 +315,12 @@ h3 {font-size:clamp(1.65rem,2.15vw,2.15rem);letter-spacing:.006em}
   .site-preferences :is(a,button) {min-width:2rem}
 }
 @media(max-width:24rem) {
-  .brand-mark {display:none}
   .header-inner nav {gap:.38rem}
-  .site-header .header-inner {padding-inline:.45rem}
   .site-preferences :is(a,button) {min-width:1.75rem}
 }
 @media(max-width:21rem) {
   .header-inner nav {gap:.2rem}
   .header-actions,.header-inner {gap:.15rem}
-  .site-header .header-inner {padding-inline:.25rem}
 }
 @media(max-width:460px){
   .showcase-grid{grid-template-columns:1fr;gap:2.3rem}.card-content{padding-top:.85rem}
@@ -352,3 +335,32 @@ h3 {font-size:clamp(1.65rem,2.15vw,2.15rem);letter-spacing:.006em}
   .page-intro p{margin-top:.8rem}
 }
 @media(prefers-reduced-motion:reduce){.card-plate img{transition:none}}
+.nav-trigger{display:none}
+@media(max-width:70rem){.header-inner nav{gap:1.15rem}.site-header .header-inner{padding-inline:2.5%}}
+@media(max-width:53rem){
+ .site-header{position:relative;z-index:5}
+ .site-header .header-inner{padding-inline:4.7%}
+ .header-actions .site-preferences{order:-1;padding:0;gap:0}
+ .header-actions .site-preferences:before{display:none}
+ .nav-trigger{display:grid;place-content:center;gap:5px;background:none;cursor:pointer;border:none;width:44px;height:44px;color:var(--mast-ink)}
+ .nav-trigger span{display:block;height:1.5px;width:21px;background:currentColor}
+ .nav-trigger[aria-expanded=true] span:first-child{transform:translateY(3.25px) rotate(45deg)}
+ .nav-trigger[aria-expanded=true] span+span{transform:translateY(-3.25px) rotate(-45deg)}
+ .header-actions #primary-nav{position:absolute;top:100%;left:0;right:0;display:none;background:var(--navigation-wash);padding:.7rem 5% 1rem;border-block:1px solid var(--bar-rule);box-shadow:0 14px 18px #0b24150c}
+ .header-actions .nav-trigger[aria-expanded=true]+#primary-nav{display:grid;grid-template-columns:1fr 1fr;gap:.2rem 1rem}
+ .header-inner #primary-nav a{font-size:1rem;justify-content:start}
+}
+
+@media (scripting:none) and (max-width:53rem){
+ .header-inner{flex-wrap:wrap;position:relative}
+ .header-actions{flex-basis:100%}
+ .header-actions .site-preferences{position:absolute;top:0;right:4%}
+ .header-actions .nav-trigger{display:none}
+ .header-actions #primary-nav{display:flex;position:static;flex-wrap:wrap;gap:0 1rem;border:none;box-shadow:none;padding:0 0 .65rem}
+ .header-inner #primary-nav a{font-size:.92rem;min-height:2.3rem}
+}
+@media (scripting:none){
+ #taskonomy canvas{display:none}
+ #taskonomy .volume figcaption{flex-direction:column}
+ #taskonomy .volume a{min-width:11rem;justify-content:space-between}
+}

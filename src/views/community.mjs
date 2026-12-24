@@ -57,7 +57,7 @@ function expertProfile(member, lang) {
   return `<li class="cc-expert">${card}</li>`;
 }
 
-export function expertise(lang = 'en') {
+export function expertise(lang = 'en', {controls = true} = {}) {
   const zh = lang === 'zh';
   const members = areaCommittee.map(member => expertProfile(member, lang)).join('');
   const profiles = zh ? '领域委员会名录' : 'Area Committee members';
@@ -72,11 +72,11 @@ export function expertise(lang = 'en') {
       <header>
         <h2 id="expertise-heading">${zh ? '科学领域委员会' : 'Scientific expertise behind the benchmark'}</h2>
         <p>${zh ? '领域委员会参与任务遴选和<span class="text-phrase">科学审核，</span>确保评测依据充分、结果可信。' : 'The Area Committee supports task selection, scientific review and <span class="text-phrase">evaluation integrity.</span>'}</p>
-        <div class="cc-expert-controls" role="group" aria-label="${profiles}" hidden>
+        ${controls ? `<div class="cc-expert-controls" role="group" aria-label="${profiles}" hidden>
           <button type="button" data-expert-motion data-pause="${pause}" data-play="${play}" aria-controls="advisor-profiles" aria-label="${pause}" title="${pause}">${icon('<path class="cc-pause" d="M7.25 5v10m5.5-10v10"/><path class="cc-play" d="m7 4.5 8 5.5-8 5.5z"/>')}</button>
           <button type="button" data-expert-prev aria-controls="advisor-profiles" aria-label="${previous}" title="${previous}">${icon('<path d="m12 5-5 5 5 5"/>')}</button>
           <button type="button" data-expert-next aria-controls="advisor-profiles" aria-label="${next}" title="${next}">${icon('<path d="m8 5 5 5-5 5"/>')}</button>
-        </div>
+        </div>` : ''}
       </header>
       <div class="cc-expert-viewport" id="advisor-profiles" role="region" aria-label="${profiles}" tabindex="0">
         <div class="cc-expert-rail"><ul class="cc-expert-list" role="list">${members}</ul></div>

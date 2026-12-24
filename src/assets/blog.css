@@ -14,7 +14,7 @@
   font-size:var(--entry-heading-size);line-height:var(--entry-leading);
   text-wrap:pretty;overflow-wrap:anywhere;
 }
-.blog-entries time {flex:none;font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.blog-entries :is(time,.draft) {flex:none;font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums}
 .blog-entries p {
   max-inline-size:76ch;margin-top:.5rem;color:var(--muted);
   font-size:1rem;line-height:1.6;text-wrap:balance;
@@ -62,3 +62,11 @@
 @media(max-width:34rem) {
   .blog-contents ul {columns:1}
 }
+
+.blog-stage {
+  display:inline-flex;align-items:center;gap:.48rem;padding:.28rem .65rem;
+  border-radius:1rem;background:var(--green-wash);color:var(--green);
+  font:600 .78rem/1.35 var(--sans);letter-spacing:.015em;margin-bottom:.9rem;
+}
+.blog-stage::before {content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.blog-entries li+li .blog-stage {background:var(--blue-wash);color:var(--blue)}

@@ -1,3 +1,4 @@
+import {researchHeader, researchNote} from './research-note.mjs';
 import {readFile} from 'node:fs/promises';
 import {blogHref, blogPosts} from '../data/blog.mjs';
 import {escape} from './layout.mjs';
@@ -12,9 +13,10 @@ function indexPage(lang) {
     <h1 class="section-title">${label(lang)}</h1>
     <ul class="blog-entries">${blogPosts.map(post => `<li>
       <a href="${blogHref(post)}">
+        <span class="blog-stage">${escape(post[lang].stage)}</span>
         <div class="blog-entry-heading">
           <h2>${escape(post[lang].title)}</h2>
-          <time datetime="${escape(post.published)}">${dateFormat.format(new Date(post.published))}</time>
+          ${post.preview?`<span class="draft">${lang==='zh'?'研究预览':'Research preview'}</span>`:`<time datetime="${escape(post.updated??post.published)}">${post.updated?(lang==='zh'?'更新于 ':'Updated '):''}${dateFormat.format(new Date(post.updated??post.published))}</time>`}
         </div>
         <p>${escape(post[lang].description)}</p>
       </a></li>`).join('')}</ul>
@@ -22,15 +24,17 @@ function indexPage(lang) {
 }
 
 async function articlePage(post, lang) {
-  const body = await readFile(new URL(`../data/blog/${post.slug}/${lang}.html`, import.meta.url), 'utf8');
+  const research = post.slug === 'two-rounds';
+  const body = research ? researchNote(lang) : await readFile(new URL(`../data/blog/${post.slug}/${lang}.html`, import.meta.url), 'utf8');
   const zh = lang === 'zh';
   const contents = zh ? '文章目录' : 'On this page';
   const chapters = [...body.matchAll(/<h2 id="([a-z0-9-]+)">([^<]+)<\/h2>/g)];
   const toc = chapters.map(([,id,title]) => `<li><a href="#${id}">${title}</a></li>`).join('');
-  return `<article class="site-frame section-landing blog-article">
-    <header class="blog-head"><a class="blog-parent" href="/blogs/"><span aria-hidden="true">←</span> ${label(lang)}</a>
+  const header = research ? researchHeader(lang, post[lang]) : `<header class="blog-head"><a class="blog-parent" href="/blogs/"><span aria-hidden="true">←</span> ${label(lang)}</a>
       <h1 class="section-title">${escape(post[lang].title)}</h1><p>${escape(post[lang].description)}</p>
-    </header>
+    </header>`;
+  return `<article class="site-frame section-landing blog-article${research ? ' research-article' : ''}">
+    ${header}
     <div class="blog-reading">
       ${toc ? `<nav class="blog-contents" aria-label="${contents}"><details open><summary>${contents}</summary><ul>${toc}</ul></details></nav>` : ''}
       <div class="blog-prose">${body}</div>
