@@ -1,6 +1,7 @@
 import results from '../data/results.json' with {type:'json'};
 import {evidence} from '../data/evidence.mjs';
 import {escape} from './layout.mjs';
+import {scoreMatrix} from '../data/score-matrix.mjs';
 import {reportRankings} from '../data/report-rankings.mjs';
 
 // The score and the underlying scientific measurement belong to the same
@@ -39,7 +40,8 @@ export function resultStory(task,lang){
 
 export function experimentPages(tasks,lang){
   const zh=lang==='zh';
-  const catalogue=tasks.map(({id,title})=>({id,title}));
+  const scores=scoreMatrix(tasks,results);
+  const catalogue=tasks.map(({id,title})=>({id,title,rounds:scores[id]}));
   const fallback=()=>{
     const tr=(a,b)=>zh?b:a;
     const count=tasks.length;

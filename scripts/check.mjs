@@ -180,6 +180,14 @@ for (const lang of ['en','zh']) {
     assert.deepEqual(Object.keys(data.results.public).sort(),tasks.filter(t=>t.access==='open').map(t=>t.id).sort());
     assert.ok(!data.replays && !data.localScores);
     assert.deepEqual(data.catalogue.map(t=>t.id),tasks.map(t=>t.id));
+    for(const task of data.catalogue){
+      assert.deepEqual(task.rounds.map(row=>row.length),[7,7],task.id);
+    }
+    for(const [p,scored,zeros] of [[0,219,2],[1,234,3]]){
+      const cells=data.catalogue.flatMap(task=>task.rounds[p]);
+      assert.equal(cells.filter(([score])=>score!==null).length,scored);
+      assert.equal(cells.filter(([score])=>score==='0*').length,zeros);
+    }
     assert.ok(!data.swarm && !data.studies && !data.matched);
     assert.doesNotMatch(content,/view=swarm|Agent Swarm|Explore Agent Swarm/);
     assert.equal(content.includes('/assets/leaderboard.css'),kind==='leaderboard');

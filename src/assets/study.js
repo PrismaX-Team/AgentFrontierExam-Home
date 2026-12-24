@@ -3,7 +3,7 @@
   const root=document.querySelector('.experiment');
   if(!root) return;
   const view=root.querySelector('#study-view');
-  const {results,catalogue,localScores={},totalTasks,reportRankings}=JSON.parse(document.querySelector('#study-data').textContent);
+  const {results,catalogue,totalTasks,reportRankings}=JSON.parse(document.querySelector('#study-data').textContent);
   const zh=document.documentElement.lang.startsWith('zh');
   const tr=(a,b)=>zh?b:a;
   const word={first:tr('R-Indep','独立探索'),second:tr('R-Cont','接续研究'),change:tr('Change','变化'),
@@ -129,24 +129,23 @@
     'chromatin-contacts':tr('Chromatin','染色质'),
     'dna-barcodes':tr('DNA barcodes','DNA 条码')
   };
-  // Keep unreleased briefs in the static matrix without bundling their scores.
   function taskRows(round){
     const selected=query().get('task'), highlight=query().get('highlight');
-    return catalogue.map(({id,title})=>{
+    const phase=round===1?'R-Indep':'R-Cont';
+    return catalogue.map(({id,title,rounds})=>{
       const open=results.public[id];
-      const entries=open?.scores.map(pair=>pair[round-1].value) ?? localScores[id]?.map(pair=>pair[round-1]);
-      const values=entries?.map(x=>x==='zero'?0:x);
       const href='../tasks/'+(open?id+'/':'#brief-'+id);
-      const cells=values?.map((value,i)=>{
-        // Average the occupied positions for equal scores, excluding missing scores.
-        const rank=value===null?null:1+values.filter(x=>x!==null && x>value).length+(values.filter(x=>x===value).length-1)/2;
-        const rule=entries[i]==='zero';
-        const d=['insurance-risk','shared-carrying'].includes(id)?4:2;
-        const score=value>0 && value<10**-d ? '<'+(10**-d).toFixed(d) : roundAmount(value,d);
-        const detail=rule?tr('Rule-based zero','按规则判零'):value===null?tr('Unscored','无成绩'):score+' / 100';
-        const label=esc(`${title} · ${models[i]} · ${round===1?'R-Indep':'R-Cont'} · ${detail}`);
-        return `<td><button type="button" class="heat rank-${Math.round(rank)}${id===selected && models[i]===highlight?' marked':''}" title="${label}" aria-label="${label}">${rank??'—'}${rule?'*':''}</button></td>`;
-      }).join('')??`<td colspan="${models.length}" class="held">${tr('Task brief','任务简介')}</td>`;
+      const cells=rounds[round-1].map(([score,rank],i)=>{
+        const missing=score===null;
+        const rule=score==='0*';
+        const precise=['insurance-risk','shared-carrying'].includes(id);
+        const points=precise ? roundAmount(open.scores[i][round-1].value,4) : score;
+        const detail=rule?tr('0 / 100 (rule-based zero)','0 / 100（按规则判零）'):missing?tr('Unscored','无成绩'):points+' / 100';
+        const label=esc(`${title} · ${models[i]} · ${phase} · ${detail} · ${tr('Rank','名次')} ${rank}`);
+        const color=missing?'unscored':'rank-'+Math.round(rank);
+        const marked=id===selected && models[i]===highlight?' marked':'';
+        return `<td><button type="button" class="heat ${color}${marked}" title="${label}" aria-label="${label}"><span class="points">${esc(score??'—')}</span><span class="place">#${rank}</span></button></td>`;
+      }).join('');
       return `<tr class="${selected===id?'picked':''}"><th scope="row"><a href="${href}" title="${esc(title)}"><span class="brief">${briefTitle[id]??esc(title)}</span><span class="long">${esc(title)}</span></a></th>${cells}</tr>`;
     }).join('');
   }
@@ -155,7 +154,7 @@
     return `<section class="matrix-panel" id="task-ranks" aria-labelledby="matrix-title">
       <div class="matrix-intro"><div>
         <h2 id="matrix-title">${tr(`All ${totalTasks} tasks`,`全部 ${totalTasks} 道题`)}</h2>
-        <p>${tr('Select a rank to see the score. Tied models share the average rank.','点选名次查看得分。并列时取平均名次。')}</p>
+        <p>${tr('Score and rank by task. Ranks use unrounded scores and average exact ties.','每格显示得分与名次。按未舍入的分数排名，并列时取平均名次。')}</p>
       </div>${roundSwitch(round===1?'first':'second')}</div>
       <div class="ranks" tabindex="0" role="region" aria-labelledby="matrix-title">
         <table class="score-matrix">
@@ -163,17 +162,17 @@
           <tbody>${taskRows(round)}</tbody>
         </table>
       </div>
-      <p class="matrix-key"><span>${tr('1 = best rank　 — Unscored　 * Rule-based zero','1 为最优名次　 — 无成绩　 * 按规则判零')}</span><output></output></p>
+      <p class="matrix-key"><span>${tr('#1 Best rank　 — Unscored, ranked last　 0* Rule-based zero','#1 第一名　 — 无成绩，排在末位　 0* 按规则判零')}</span><output></output></p>
     </section>`;
   }
 
   function render(){
     const previous=view.querySelector('.ranks');
-    const scroll=previous?.scrollTop;
+    const scroll=previous?.scrollTop, left=previous?.scrollLeft;
     const round=currentRound();
     view.innerHTML=overview(round)+matrix(round);
     const ranks=view.querySelector('.ranks');
-    if(previous)ranks.scrollTop=scroll;
+    if(previous){ranks.scrollTop=scroll;ranks.scrollLeft=left;}
     else if(query().has('task') || query().get('view')==='tasks' || addr().hash==='#task-ranks'){
       const row=ranks.querySelector('.picked');
       if(row)ranks.scrollTop=row.offsetTop-ranks.clientHeight/2;

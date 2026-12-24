@@ -194,16 +194,26 @@ main .experiment[data-study=leaderboard] {
 
 .experiment .ranks {max-height:min(67vh,43rem);overflow:auto;position:relative;scroll-padding-top:4.4rem}
 .experiment .score-matrix thead {position:sticky;top:0;background:var(--surface);z-index:2;box-shadow:0 2px var(--surface)}
-.score-matrix .rank-0,.score-matrix .held {background:var(--board-shade);color:var(--muted)}
+.score-matrix .heat.unscored {background:var(--board-shade);color:var(--muted)}
+.experiment .score-matrix .heat {
+  display:flex;align-items:baseline;justify-content:center;gap:.65rem;
+  padding:.58rem .1rem;line-height:1.2;white-space:nowrap;
+}
+.score-matrix .points {font-weight:600;min-width:4.25ch;text-align:right}
+.score-matrix .place {font-size:.875em;min-width:2.5ch;text-align:left;opacity:.84}
+@container landing (max-width:1050px) {
+  .experiment .score-matrix .heat {flex-direction:column;align-items:center;gap:.16rem;padding:.4rem .1rem}
+  .score-matrix :is(.points,.place) {text-align:center;min-width:0}
+}
 .matrix-key {display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap;padding:1rem var(--frame) 0;font-size:.81rem;color:var(--muted)}
 @container landing (max-width:740px) {
   .experiment .ranks {margin-right:0;scroll-padding-top:3rem}
-  .experiment .score-matrix {min-width:18.25rem;border-spacing:2px;font-size:clamp(.73rem,3.4cqi,.84rem)}
-  .experiment .score-matrix th:first-child {width:31%;position:sticky;left:0;background:var(--surface);z-index:1}
+  .experiment .score-matrix {min-width:36rem;border-spacing:2px;font-size:.84rem}
+  .experiment .score-matrix th:first-child {width:8.6rem;position:sticky;left:0;background:var(--surface);z-index:1}
   .experiment .score-matrix thead th {position:static;height:auto;vertical-align:middle;padding:.45rem 0}
   .experiment .score-matrix thead th:first-child {padding-left:.36rem}
-  .experiment .score-matrix thead th span {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
-  .experiment .score-matrix thead .model-icon {display:block;width:clamp(1.25rem,6.2cqi,1.65rem);margin:auto}
+  .experiment .score-matrix thead th span {font-size:.7rem}
+  .experiment .score-matrix thead .model-icon {display:block;width:1.35rem;margin:0 auto .2rem}
   .experiment .score-matrix th a {overflow-wrap:anywhere}
   .experiment .score-matrix td {padding:0}
   .experiment .score-matrix .heat {min-height:2.55rem}
